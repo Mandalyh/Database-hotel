@@ -1,16 +1,3 @@
--- -----------------------------------------------------
--- Table Pengguna
--- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS pengguna (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    nama VARCHAR(100) NOT NULL,
-    email VARCHAR(100) UNIQUE NOT NULL,
-    password_hash VARCHAR(255) NOT NULL,
-    no_telp VARCHAR(20),
-    jenis_kelamin ENUM('Laki-laki', 'Perempuan', 'Lainnya'),
-    role ENUM('pelanggan', 'pemilik', 'admin') NOT NULL DEFAULT 'pelanggan',
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
 
 -- -----------------------------------------------------
 -- Table Hotel (Hanya Hotel Liliath)
@@ -143,9 +130,3 @@ INSERT INTO fasilitas_hotel (hotel_id, nama_fasilitas, deskripsi, foto) VALUES
 (1, 'Business Center & Meeting Rooms', 'Ruang meeting dengan teknologi presentasi terkini, high-speed internet, dan layanan concierge bisnis untuk kesuksesan bisnis Anda.', 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=800'),
 (1, 'Concierge Service Premium', 'Layanan concierge 24/7 untuk membantu segala kebutuhan Anda dari reservasi restoran hingga city tour pribadi dengan panduan berpengalaman.', 'https://images.unsplash.com/photo-1556740738-b6a63e27c4df?w=800'),
 (1, 'Valet Parking', 'Layanan valet parking gratis dengan area parkir aman dan luas. Cuci mobil gratis untuk tamu menginap.', 'https://images.unsplash.com/photo-1590674899484-d5640e854abe?w=800');
-
--- -----------------------------------------------------
--- Data Pengguna
--- -----------------------------------------------------
-INSERT INTO pengguna (nama, email, password_hash, no_telp, jenis_kelamin, role) VALUES
-('Admin Liliath', 'admin@hotelliliath.com', SHA2('Liliath2025', 256), '081234567890', 'Laki-laki', 'admin');
