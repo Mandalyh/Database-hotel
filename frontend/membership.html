@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Membership - Hotel Liliath</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="membership.css" />
+
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  </head>
+  <body class="page-membership">
+    <!-- Navigation -->
+    <nav
+      class="navbar navbar-expand-lg navbar-dark fixed-top scrolled"
+      id="mainNav"
+    >
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <span class="brand-icon">✦</span> LILIATH
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#about">Tentang</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="rooms.html">Kamar</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#facilities">Fasilitas</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="membership.html">Membership</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#contact">Kontak</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link btn-book" href="index.html#booking"
+                >Reservasi</a
+              >
+            </li>
+
+            <li class="nav-item" id="guestMenu">
+              <button
+                class="btn btn-outline-light btn-sm ms-3"
+                onclick="showLoginModal()"
+              >
+                <i class="fas fa-user me-1"></i> Login
+              </button>
+            </li>
+
+            <li class="nav-item dropdown" id="userMenu" style="display: none">
+              <a
+                class="nav-link dropdown-toggle d-flex align-items-center"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+              >
+                <img
+                  id="userAvatar"
+                  src=""
+                  alt="Avatar"
+                  class="rounded-circle me-2"
+                  style="width: 32px; height: 32px; object-fit: cover"
+                />
+                <span id="userName">User</span>
+                <span class="user-tier-badge ms-2" id="navTierBadge"
+                  >Bronze</span
+                >
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark">
+                <li class="dropdown-header">
+                  <div class="d-flex align-items-center">
+                    <i class="fas fa-coins text-warning me-2"></i>
+                    <span id="navPoints">0</span> Poin
+                  </div>
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <a class="dropdown-item" href="#" onclick="showProfileModal()"
+                    ><i class="fas fa-user me-2"></i> Profil Saya</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="#"
+                    onclick="showMyVouchersModal()"
+                    ><i class="fas fa-ticket-alt me-2"></i> Voucher Saya</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="#"
+                    onclick="showBookingHistoryModal()"
+                    ><i class="fas fa-history me-2"></i> Riwayat Booking</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="#" onclick="showPointsModal()"
+                    ><i class="fas fa-coins me-2"></i> Poin Saya</a
+                  >
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <a
+                    class="dropdown-item text-danger"
+                    href="#"
+                    onclick="logoutUser()"
+                    ><i class="fas fa-sign-out-alt me-2"></i> Logout</a
+                  >
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header page-header-membership">
+      <div class="page-header-overlay"></div>
+      <div class="container">
+        <div class="page-header-content" data-aos="fade-up">
+          <h1>Liliath Rewards</h1>
+          <p>Program membership eksklusif dengan berbagai keuntungan menarik</p>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center">
+              <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+              <li class="breadcrumb-item active">Membership</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- User Status (if logged in) -->
+    <section
+      class="user-status-section py-4 bg-dark"
+      id="userStatusSection"
+      style="display: none"
+    >
+      <div class="container">
+        <div class="user-status-card">
+          <div class="row align-items-center">
+            <div class="col-md-3 text-center border-end">
+              <img
+                id="statusAvatar"
+                src=""
+                alt="Avatar"
+                class="rounded-circle mb-2"
+                style="width: 80px; height: 80px; object-fit: cover"
+              />
+              <h5 id="statusName" class="text-white mb-1">User</h5>
+              <div class="member-tier-badge" id="statusTierBadge">Bronze</div>
+            </div>
+            <div class="col-md-3 text-center">
+              <h2 class="text-gold mb-0" id="statusPoints">0</h2>
+              <p class="text-muted mb-0">Total Poin</p>
+            </div>
+            <div class="col-md-3 text-center">
+              <h2 class="text-white mb-0" id="statusBookings">0</h2>
+              <p class="text-muted mb-0">Total Booking</p>
+            </div>
+            <div class="col-md-3 text-center">
+              <h2 class="text-white mb-0" id="statusSpending">Rp 0</h2>
+              <p class="text-muted mb-0">Total Spending</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Membership Tiers -->
+    <section id="tiers" class="section-padding">
+      <div class="container">
+        <div class="section-header text-center" data-aos="fade-up">
+          <span class="section-subtitle">TIER MEMBERSHIP</span>
+          <h2 class="section-title">Pilih Level Anda</h2>
+          <p class="section-description">
+            Semakin tinggi tier, semakin banyak keuntungan!
+          </p>
+        </div>
+
+        <div class="row g-4 mt-4">
+          <!-- Bronze Tier -->
+          <div class="col-lg-3 col-md-6" data-aos="fade-up">
+            <div class="tier-card bronze">
+              <div class="tier-header">
+                <div class="tier-icon"><i class="fas fa-medal"></i></div>
+                <h4>Bronze</h4>
+                <p class="tier-points">0 - 999 Poin</p>
+              </div>
+              <div class="tier-body">
+                <ul class="tier-benefits">
+                  <li><i class="fas fa-check"></i> Voucher Welcome 5%</li>
+                  <li><i class="fas fa-check"></i> Birthday Surprise</li>
+                  <li><i class="fas fa-check"></i> Poin 1x Lipat</li>
+                  <li><i class="fas fa-check"></i> Newsletter Eksklusif</li>
+                </ul>
+              </div>
+              <div class="tier-footer">
+                <span class="tier-multiplier">1x Poin</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Silver Tier -->
+          <div
+            class="col-lg-3 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            <div class="tier-card silver">
+              <div class="tier-header">
+                <div class="tier-icon"><i class="fas fa-medal"></i></div>
+                <h4>Silver</h4>
+                <p class="tier-points">1,000 - 4,999 Poin</p>
+              </div>
+              <div class="tier-body">
+                <ul class="tier-benefits">
+                  <li><i class="fas fa-check"></i> Semua benefit Bronze</li>
+                  <li><i class="fas fa-check"></i> Voucher MEMBER10 (10%)</li>
+                  <li><i class="fas fa-check"></i> Free Late Checkout</li>
+                  <li><i class="fas fa-check"></i> Poin 1.5x Lipat</li>
+                  <li><i class="fas fa-check"></i> Priority Email Support</li>
+                </ul>
+              </div>
+              <div class="tier-footer">
+                <span class="tier-multiplier">1.5x Poin</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gold Tier -->
+          <div
+            class="col-lg-3 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
+            <div class="tier-card gold featured">
+              <div class="tier-badge">POPULER</div>
+              <div class="tier-header">
+                <div class="tier-icon"><i class="fas fa-crown"></i></div>
+                <h4>Gold</h4>
+                <p class="tier-points">5,000 - 14,999 Poin</p>
+              </div>
+              <div class="tier-body">
+                <ul class="tier-benefits">
+                  <li><i class="fas fa-check"></i> Semua benefit Silver</li>
+                  <li><i class="fas fa-check"></i> Voucher GOLD15 (15%)</li>
+                  <li><i class="fas fa-check"></i> Free Room Upgrade</li>
+                  <li><i class="fas fa-check"></i> Poin 2x Lipat</li>
+                  <li><i class="fas fa-check"></i> Priority Booking</li>
+                  <li><i class="fas fa-check"></i> Lounge Access</li>
+                </ul>
+              </div>
+              <div class="tier-footer">
+                <span class="tier-multiplier">2x Poin</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Platinum Tier -->
+          <div
+            class="col-lg-3 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="300"
+          >
+            <div class="tier-card platinum">
+              <div class="tier-header">
+                <div class="tier-icon"><i class="fas fa-gem"></i></div>
+                <h4>Platinum</h4>
+                <p class="tier-points">15,000+ Poin</p>
+              </div>
+              <div class="tier-body">
+                <ul class="tier-benefits">
+                  <li><i class="fas fa-check"></i> Semua benefit Gold</li>
+                  <li><i class="fas fa-check"></i> Voucher PLATINUM20 (20%)</li>
+                  <li><i class="fas fa-check"></i> Free Airport Transfer</li>
+                  <li><i class="fas fa-check"></i> Poin 3x Lipat</li>
+                  <li><i class="fas fa-check"></i> Personal Concierge</li>
+                  <li><i class="fas fa-check"></i> Suite Upgrade</li>
+                  <li><i class="fas fa-check"></i> Exclusive Events</li>
+                </ul>
+              </div>
+              <div class="tier-footer">
+                <span class="tier-multiplier">3x Poin</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How Points Work -->
+    <section id="howItWorks" class="section-padding bg-light">
+      <div class="container">
+        <div class="section-header text-center" data-aos="fade-up">
+          <span class="section-subtitle">CARA KERJA</span>
+          <h2 class="section-title">Cara Mendapatkan & Menggunakan Poin</h2>
+        </div>
+
+        <div class="row g-4 mt-4">
+          <div class="col-md-4" data-aos="fade-up">
+            <div class="how-card">
+              <div class="how-number">1</div>
+              <div class="how-icon"><i class="fas fa-user-plus"></i></div>
+              <h5>Daftar & Login</h5>
+              <p>
+                Login dengan Google untuk menjadi member dan langsung dapatkan
+                voucher WELCOME5!
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="how-card">
+              <div class="how-number">2</div>
+              <div class="how-icon"><i class="fas fa-bed"></i></div>
+              <h5>Booking & Kumpulkan Poin</h5>
+              <p>
+                Setiap <strong>Rp 10.000</strong> spending =
+                <strong>1 poin</strong>. Multiplier berdasarkan tier Anda!
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="how-card">
+              <div class="how-number">3</div>
+              <div class="how-icon"><i class="fas fa-gift"></i></div>
+              <h5>Tukarkan Reward</h5>
+              <p>
+                Tukarkan poin dengan berbagai reward menarik: breakfast, spa,
+                free night, upgrade!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Points Calculator -->
+        <div class="points-calculator-card mt-5" data-aos="fade-up">
+          <div class="row align-items-center">
+            <div class="col-md-8">
+              <h5><i class="fas fa-calculator me-2"></i> Kalkulator Poin</h5>
+              <p class="mb-0">
+                Hitung berapa poin yang akan Anda dapatkan dari pemesanan Anda
+              </p>
+            </div>
+            <div class="col-md-4 text-md-end mt-3 mt-md-0">
+              <button class="btn btn-luxury" onclick="showPointsCalculator()">
+                <i class="fas fa-calculator me-2"></i> Hitung Sekarang
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spending Vouchers -->
+    <section id="spendingVouchers" class="section-padding">
+      <div class="container">
+        <div class="section-header text-center" data-aos="fade-up">
+          <span class="section-subtitle">VOUCHER EKSKLUSIF</span>
+          <h2 class="section-title">Voucher Berdasarkan Spending</h2>
+          <p class="section-description">
+            Semakin banyak Anda menginap, semakin besar voucher yang Anda
+            dapatkan!
+          </p>
+        </div>
+
+        <div class="spending-timeline mt-5" data-aos="fade-up">
+          <div class="spending-milestone">
+            <div class="milestone-amount">Rp 5 Juta</div>
+            <div class="milestone-voucher">
+              <span class="voucher-code">LOYAL15</span>
+              <span class="voucher-discount">15% OFF</span>
+            </div>
+          </div>
+          <div class="spending-milestone">
+            <div class="milestone-amount">Rp 10 Juta</div>
+            <div class="milestone-voucher">
+              <span class="voucher-code">VIP20</span>
+              <span class="voucher-discount">20% OFF</span>
+            </div>
+          </div>
+          <div class="spending-milestone">
+            <div class="milestone-amount">Rp 25 Juta</div>
+            <div class="milestone-voucher">
+              <span class="voucher-code">ELITE25</span>
+              <span class="voucher-discount">25% OFF</span>
+            </div>
+          </div>
+          <div class="spending-milestone">
+            <div class="milestone-amount">Rp 50 Juta</div>
+            <div class="milestone-voucher">
+              <span class="voucher-code">SUPREME30</span>
+              <span class="voucher-discount">30% OFF</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rewards Catalog -->
+    <section id="rewards" class="section-padding bg-light">
+      <div class="container">
+        <div class="section-header text-center" data-aos="fade-up">
+          <span class="section-subtitle">TUKAR POIN</span>
+          <h2 class="section-title">Katalog Reward</h2>
+          <p class="section-description">
+            Tukarkan poin Anda dengan berbagai reward menarik
+          </p>
+        </div>
+
+        <div class="row g-4 mt-4">
+          <div class="col-lg-3 col-md-6" data-aos="fade-up">
+            <div class="reward-catalog-card">
+              <div class="reward-icon"><i class="fas fa-coffee"></i></div>
+              <h5>Free Breakfast</h5>
+              <p>Breakfast untuk 2 orang</p>
+              <div class="reward-points">500 Poin</div>
+            </div>
+          </div>
+          <div
+            class="col-lg-3 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            <div class="reward-catalog-card">
+              <div class="reward-icon"><i class="fas fa-spa"></i></div>
+              <h5>Spa Voucher</h5>
+              <p>60 menit spa treatment</p>
+              <div class="reward-points">1,000 Poin</div>
+            </div>
+          </div>
+          <div
+            class="col-lg-3 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
+            <div class="reward-catalog-card">
+              <div class="reward-icon"><i class="fas fa-bed"></i></div>
+              <h5>Free Night</h5>
+              <p>1 malam Deluxe Room</p>
+              <div class="reward-points">2,500 Poin</div>
+            </div>
+          </div>
+          <div
+            class="col-lg-3 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="300"
+          >
+            <div class="reward-catalog-card">
+              <div class="reward-icon"><i class="fas fa-crown"></i></div>
+              <h5>Room Upgrade</h5>
+              <p>Upgrade ke tier berikutnya</p>
+              <div class="reward-points">5,000 Poin</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section section-padding bg-luxury-gradient">
+      <div class="container text-center">
+        <h2 class="text-white mb-3">
+          Siap Memulai Perjalanan Membership Anda?
+        </h2>
+        <p class="text-white-80 mb-4">
+          Login sekarang dan dapatkan voucher WELCOME5 secara gratis!
+        </p>
+        <button
+          class="btn btn-luxury btn-lg"
+          onclick="showLoginModal()"
+          id="ctaLoginBtn"
+        >
+          <i class="fab fa-google me-2"></i> Login dengan Google
+        </button>
+        <a
+          href="index.html#booking"
+          class="btn btn-outline-luxury-light btn-lg ms-3"
+          id="ctaBookBtn"
+          style="display: none"
+        >
+          <i class="fas fa-bed me-2"></i> Booking Sekarang
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 mb-4">
+            <h3 class="footer-brand">
+              <span class="brand-icon">✦</span> LILIATH
+            </h3>
+            <p>
+              Hotel mewah di jantung Jakarta dengan standar pelayanan tertinggi.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-4 mb-4">
+            <h5 class="footer-title">Menu</h5>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="rooms.html">Kamar</a></li>
+              <li><a href="membership.html">Membership</a></li>
+              <li><a href="index.html#booking">Reservasi</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-2 col-md-4 mb-4">
+            <h5 class="footer-title">Membership</h5>
+            <ul class="footer-links">
+              <li><a href="#tiers">Tier</a></li>
+              <li><a href="#howItWorks">Cara Kerja</a></li>
+              <li><a href="#spendingVouchers">Voucher</a></li>
+              <li><a href="#rewards">Rewards</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-4 col-md-4 mb-4">
+            <h5 class="footer-title">Newsletter</h5>
+            <p>Dapatkan penawaran spesial dari kami</p>
+            <form class="newsletter-form">
+              <input type="email" placeholder="Email Anda" />
+              <button type="submit"><i class="fas fa-paper-plane"></i></button>
+            </form>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2025 Hotel Liliath. All Rights Reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content modal-luxury">
+          <div class="modal-header border-0">
+            <h5 class="modal-title">
+              <i class="fas fa-user-circle me-2"></i>Login Member
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body text-center py-4">
+            <div class="login-illustration">
+              <i class="fas fa-crown fa-4x text-gold mb-3"></i>
+            </div>
+            <h4>Bergabung dengan Liliath Rewards</h4>
+            <p class="text-muted mb-4">
+              Login untuk mendapatkan voucher eksklusif dan mulai kumpulkan
+              poin!
+            </p>
+            <div class="login-benefits mb-4">
+              <div class="benefit-item">
+                <i class="fas fa-check-circle text-success"></i> Voucher Welcome
+                5%
+              </div>
+              <div class="benefit-item">
+                <i class="fas fa-check-circle text-success"></i> Kumpulkan Poin
+                Setiap Booking
+              </div>
+              <div class="benefit-item">
+                <i class="fas fa-check-circle text-success"></i> Multiplier
+                hingga 3x
+              </div>
+            </div>
+            <button
+              class="btn btn-google btn-lg w-100"
+              onclick="loginWithGoogle()"
+            >
+              <img
+                src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                alt="Google"
+                class="me-2"
+                style="width: 20px"
+              />
+              Masuk dengan Google
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal fade" id="profileModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content modal-luxury">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              <i class="fas fa-user me-2"></i>Profil Saya
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="row">
+              <div class="col-md-4 text-center border-end">
+                <img
+                  id="profileAvatar"
+                  src=""
+                  alt="Avatar"
+                  class="rounded-circle mb-3 profile-avatar"
+                />
+                <h5 id="profileName">User</h5>
+                <p class="text-muted small" id="profileEmail">user@email.com</p>
+                <div class="member-tier-badge" id="profileTierBadge">
+                  Bronze
+                </div>
+              </div>
+              <div class="col-md-8">
+                <div class="profile-stats">
+                  <div class="stat-card">
+                    <i class="fas fa-coins"></i>
+                    <div>
+                      <h3 id="profilePoints">0</h3>
+                      <p>Total Poin</p>
+                    </div>
+                  </div>
+                  <div class="stat-card">
+                    <i class="fas fa-bed"></i>
+                    <div>
+                      <h3 id="profileBookings">0</h3>
+                      <p>Total Booking</p>
+                    </div>
+                  </div>
+                  <div class="stat-card">
+                    <i class="fas fa-wallet"></i>
+                    <div>
+                      <h3 id="profileSpending">Rp 0</h3>
+                      <p>Total Spending</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="tier-progress-card mt-4">
+                  <h6>
+                    <i class="fas fa-chart-line me-2"></i>Progress ke Tier
+                    Berikutnya
+                  </h6>
+                  <div class="progress">
+                    <div
+                      class="progress-bar bg-gold"
+                      id="tierProgressBar"
+                      style="width: 0%"
+                    ></div>
+                  </div>
+                  <small id="tierProgressText"
+                    >0 / 1000 poin untuk Silver</small
+                  >
+                </div>
+                <div class="spending-progress-card mt-3">
+                  <h6>
+                    <i class="fas fa-gift me-2"></i>Progress Voucher Eksklusif
+                  </h6>
+                  <div class="progress">
+                    <div
+                      class="progress-bar bg-success"
+                      id="spendingProgressBar"
+                      style="width: 0%"
+                    ></div>
+                  </div>
+                  <small id="spendingProgressText"
+                    >Rp 0 / Rp 5.000.000 untuk unlock voucher LOYAL15</small
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- My Vouchers Modal -->
+    <div class="modal fade" id="myVouchersModal" tabindex="-1">
+      <div
+        class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable"
+      >
+        <div class="modal-content modal-luxury">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              <i class="fas fa-ticket-alt me-2"></i>Voucher Saya
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div id="vouchersList" class="vouchers-grid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Booking History Modal -->
+    <div class="modal fade" id="bookingHistoryModal" tabindex="-1">
+      <div
+        class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable"
+      >
+        <div class="modal-content modal-luxury">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              <i class="fas fa-history me-2"></i>Riwayat Booking
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div id="bookingHistoryList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Points Modal - SAMA DENGAN ROOMS -->
+    <div class="modal fade" id="pointsModal" tabindex="-1">
+      <div
+        class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable"
+      >
+        <div class="modal-content modal-luxury">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              <i class="fas fa-coins me-2"></i>Poin Saya
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <!-- Points Summary Section -->
+            <div class="points-summary-card mb-4">
+              <div class="row align-items-center">
+                <div class="col-md-5">
+                  <div class="saldo-poin-section">
+                    <div class="saldo-icon">
+                      <i class="fas fa-coins"></i>
+                    </div>
+                    <div class="saldo-info">
+                      <span class="saldo-label">SALDO POIN</span>
+                      <span class="saldo-value" id="modalSaldoPoin">0</span>
+                      <span class="saldo-sublabel"
+                        >Dapat ditukarkan dengan reward</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-7">
+                  <div class="points-stats-list">
+                    <div class="stat-row">
+                      <div class="stat-icon trophy">
+                        <i class="fas fa-trophy"></i>
+                      </div>
+                      <div class="stat-info">
+                        <span class="stat-value" id="modalLifetimePoin">0</span>
+                        <span class="stat-label">Lifetime Poin</span>
+                      </div>
+                    </div>
+                    <div class="stat-row">
+                      <div class="stat-icon tier">
+                        <i class="fas fa-medal"></i>
+                      </div>
+                      <div class="stat-info">
+                        <span class="stat-value" id="modalTierName"
+                          >Bronze</span
+                        >
+                        <span class="stat-label">Tier Anda</span>
+                      </div>
+                    </div>
+                    <div class="stat-row">
+                      <div class="stat-icon multiplier">
+                        <i class="fas fa-times"></i>
+                      </div>
+                      <div class="stat-info">
+                        <span class="stat-value" id="modalMultiplier">1x</span>
+                        <span class="stat-label">Multiplier</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="tier-info-notice">
+                <i class="fas fa-shield-alt"></i>
+                <span
+                  >Tier ditentukan oleh <strong>Lifetime Poin</strong>. Menukar
+                  poin tidak akan menurunkan tier Anda.</span
+                >
+              </div>
+            </div>
+
+            <!-- Tabs -->
+            <ul class="nav nav-tabs points-tabs mb-4" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link active"
+                  data-bs-toggle="tab"
+                  data-bs-target="#tabTukarPoin"
+                  type="button"
+                >
+                  <i class="fas fa-exchange-alt me-2"></i>Tukar Poin
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link"
+                  data-bs-toggle="tab"
+                  data-bs-target="#tabRewardSaya"
+                  type="button"
+                >
+                  <i class="fas fa-box-open me-2"></i>Reward Saya
+                  <span
+                    class="reward-count-badge"
+                    id="rewardCountBadge"
+                    style="display: none"
+                    >0</span
+                  >
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link"
+                  data-bs-toggle="tab"
+                  data-bs-target="#tabRiwayat"
+                  type="button"
+                >
+                  <i class="fas fa-history me-2"></i>Riwayat
+                </button>
+              </li>
+            </ul>
+
+            <!-- Tab Content -->
+            <div class="tab-content">
+              <div
+                class="tab-pane fade show active"
+                id="tabTukarPoin"
+                role="tabpanel"
+              >
+                <div id="rewardsCatalogContainer"></div>
+              </div>
+              <div class="tab-pane fade" id="tabRewardSaya" role="tabpanel">
+                <div id="myRewardsContainer"></div>
+              </div>
+              <div class="tab-pane fade" id="tabRiwayat" role="tabpanel">
+                <div id="pointsHistoryContainer"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="script.js"></script>
+    <script>
+      // Update UI untuk membership page
+      function updateMembershipPageUI() {
+        if (!userData) return;
+
+        const tier = getUserTier();
+        const tierConfig = membershipTiers[tier];
+
+        // Update user status section
+        const statusSection = document.getElementById("userStatusSection");
+        if (statusSection) {
+          statusSection.style.display = "block";
+
+          // Avatar
+          const statusAvatar = document.getElementById("statusAvatar");
+          if (statusAvatar) statusAvatar.src = currentUser?.photoURL || "";
+
+          // Name
+          const statusName = document.getElementById("statusName");
+          if (statusName)
+            statusName.textContent = userData.displayName || "Member";
+
+          // Tier badge
+          const statusTierBadge = document.getElementById("statusTierBadge");
+          if (statusTierBadge) {
+            statusTierBadge.textContent = tier;
+            statusTierBadge.className = `member-tier-badge ${tier.toLowerCase()}`;
+          }
+
+          // Points - GUNAKAN lifetimePoints untuk tampilan utama
+          const statusPoints = document.getElementById("statusPoints");
+          if (statusPoints) {
+            // Tampilkan saldo poin (yang bisa ditukar)
+            statusPoints.textContent = (userData.points || 0).toLocaleString(
+              "id-ID"
+            );
+          }
+
+          // Bookings
+          const statusBookings = document.getElementById("statusBookings");
+          if (statusBookings) {
+            statusBookings.textContent = userData.totalBookings || 0;
+          }
+
+          // Spending
+          const statusSpending = document.getElementById("statusSpending");
+          if (statusSpending) {
+            statusSpending.textContent = formatCurrency(
+              userData.totalSpending || 0
+            );
+          }
+        }
+
+        // Highlight current tier
+        document.querySelectorAll(".tier-card").forEach((card) => {
+          card.classList.remove("current-tier");
+
+          if (card.classList.contains(tier.toLowerCase())) {
+            card.classList.add("current-tier");
+          }
+        });
+
+        // Update CTA buttons
+        const ctaLoginBtn = document.getElementById("ctaLoginBtn");
+        const ctaBookBtn = document.getElementById("ctaBookBtn");
+        if (ctaLoginBtn) ctaLoginBtn.style.display = "none";
+        if (ctaBookBtn) ctaBookBtn.style.display = "inline-block";
+      }
+      // ============================================================
+      // MEMBERSHIP PAGE SPECIFIC CODE
+      // ============================================================
+
+      document.addEventListener("DOMContentLoaded", function () {
+        // Initialize AOS for this page
+        if (typeof AOS !== "undefined") {
+          AOS.init({
+            duration: 800,
+            easing: "ease-in-out",
+            once: true,
+            offset: 100,
+          });
+        }
+
+        // Make tier cards clickable for details
+        document.querySelectorAll(".tier-card").forEach((card) => {
+          card.style.cursor = "pointer";
+          card.addEventListener("click", function () {
+            const tierClass = this.classList;
+            if (tierClass.contains("bronze")) showTierDetails("bronze");
+            else if (tierClass.contains("silver")) showTierDetails("silver");
+            else if (tierClass.contains("gold")) showTierDetails("gold");
+            else if (tierClass.contains("platinum"))
+              showTierDetails("platinum");
+          });
+        });
+      });
+
+      // Override auth state observer untuk membership page
+      auth.onAuthStateChanged(async function (user) {
+        if (user) {
+          currentUser = user;
+          try {
+            const userDoc = await db.collection("users").doc(user.uid).get();
+            if (userDoc.exists) {
+              userData = userDoc.data();
+
+              // Update navbar
+              updateUIForLoggedInUser();
+
+              // Update membership page specific UI
+              updateMembershipPageUI();
+
+              console.log("✅ User data loaded:", {
+                points: userData.points,
+                tier: getUserTier(),
+                spending: userData.totalSpending,
+                bookings: userData.totalBookings,
+              });
+            }
+          } catch (error) {
+            console.error("Error loading user data:", error);
+          }
+        } else {
+          currentUser = null;
+          userData = null;
+          updateUIForGuest();
+
+          // Hide user status section
+          const statusSection = document.getElementById("userStatusSection");
+          if (statusSection) statusSection.style.display = "none";
+
+          // Show login CTA
+          const ctaLoginBtn = document.getElementById("ctaLoginBtn");
+          const ctaBookBtn = document.getElementById("ctaBookBtn");
+          if (ctaLoginBtn) ctaLoginBtn.style.display = "inline-block";
+          if (ctaBookBtn) ctaBookBtn.style.display = "none";
+        }
+      });
+    </script>
+  </body>
+</html>

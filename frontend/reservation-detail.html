@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detail Reservasi - Hotel Liliath</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --gold: #c9a961;
+        --gold-light: #d4af37;
+        --dark: #1a1a2e;
+        --dark-light: #16213e;
+        --cream: #f8f5f0;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(
+          135deg,
+          #1a1a2e 0%,
+          #16213e 50%,
+          #0f0f23 100%
+        );
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .reservation-container {
+        max-width: 800px;
+        width: 100%;
+        animation: fadeInUp 0.6s ease;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Success Header */
+      .success-header {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .success-icon {
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(135deg, #28a745, #20c997);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        animation: scaleIn 0.5s ease 0.3s both,
+          pulse 2s ease-in-out infinite 0.8s;
+      }
+
+      @keyframes scaleIn {
+        from {
+          transform: scale(0);
+        }
+        to {
+          transform: scale(1);
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.4);
+        }
+        50% {
+          box-shadow: 0 0 0 20px rgba(40, 167, 69, 0);
+        }
+      }
+
+      .success-icon i {
+        font-size: 3rem;
+        color: #fff;
+      }
+
+      .success-header h1 {
+        font-family: "Playfair Display", serif;
+        color: #fff;
+        font-size: 2rem;
+        margin-bottom: 10px;
+      }
+
+      .success-header p {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 1rem;
+      }
+
+      /* Reservation Card */
+      .reservation-card {
+        background: #fff;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Card Header */
+      .card-header-custom {
+        background: linear-gradient(135deg, var(--dark), var(--dark-light));
+        padding: 25px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .booking-id {
+        color: #fff;
+      }
+
+      .booking-id label {
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.6);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        display: block;
+        margin-bottom: 5px;
+      }
+
+      .booking-id span {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--gold);
+        font-family: "Courier New", monospace;
+        letter-spacing: 2px;
+      }
+
+      .booking-status {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(40, 167, 69, 0.2);
+        padding: 10px 20px;
+        border-radius: 30px;
+        border: 1px solid rgba(40, 167, 69, 0.3);
+      }
+
+      .status-dot {
+        width: 10px;
+        height: 10px;
+        background: #28a745;
+        border-radius: 50%;
+        animation: blink 1.5s ease-in-out infinite;
+      }
+
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.4;
+        }
+      }
+
+      .booking-status span {
+        color: #28a745;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+
+      /* Card Body */
+      .card-body-custom {
+        padding: 30px;
+      }
+
+      /* Info Sections */
+      .info-section {
+        margin-bottom: 25px;
+        padding-bottom: 25px;
+        border-bottom: 1px solid #eee;
+      }
+
+      .info-section:last-child {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: none;
+      }
+
+      .section-title {
+        font-size: 0.8rem;
+        color: #888;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .section-title i {
+        color: var(--gold);
+      }
+
+      /* Guest Info */
+      .guest-info {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+      }
+
+      .guest-item label {
+        display: block;
+        font-size: 0.75rem;
+        color: #999;
+        margin-bottom: 5px;
+      }
+
+      .guest-item span {
+        font-size: 1rem;
+        color: var(--dark);
+        font-weight: 500;
+      }
+
+      /* Room Info */
+      .room-info-box {
+        background: linear-gradient(135deg, var(--cream), #fff);
+        border-radius: 15px;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .room-icon {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, var(--gold), var(--gold-light));
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .room-icon i {
+        font-size: 1.8rem;
+        color: #fff;
+      }
+
+      .room-details h4 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.2rem;
+        color: var(--dark);
+        margin-bottom: 5px;
+      }
+
+      .room-details p {
+        color: #666;
+        font-size: 0.9rem;
+        margin: 0;
+      }
+
+      .room-details .room-meta {
+        display: flex;
+        gap: 15px;
+        margin-top: 8px;
+        font-size: 0.85rem;
+        color: #888;
+      }
+
+      .room-details .room-meta span {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .room-details .room-meta i {
+        color: var(--gold);
+        font-size: 0.8rem;
+      }
+
+      /* Date Info */
+      .date-grid {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .date-box {
+        text-align: center;
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 12px;
+      }
+
+      .date-box label {
+        display: block;
+        font-size: 0.7rem;
+        color: #888;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+
+      .date-box .day {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--dark);
+        line-height: 1;
+      }
+
+      .date-box .month-year {
+        font-size: 0.85rem;
+        color: #666;
+        margin-top: 5px;
+      }
+
+      .date-arrow {
+        text-align: center;
+      }
+
+      .date-arrow i {
+        font-size: 1.5rem;
+        color: var(--gold);
+      }
+
+      .date-arrow span {
+        display: block;
+        font-size: 0.8rem;
+        color: #888;
+        margin-top: 5px;
+      }
+
+      /* Add-ons List */
+      .addons-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .addon-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 15px;
+        background: linear-gradient(
+          135deg,
+          rgba(201, 169, 97, 0.1),
+          rgba(212, 175, 55, 0.15)
+        );
+        border: 1px solid rgba(201, 169, 97, 0.3);
+        border-radius: 20px;
+        font-size: 0.85rem;
+        color: var(--dark);
+      }
+
+      .addon-tag i {
+        color: var(--gold);
+      }
+
+      .no-addons {
+        color: #999;
+        font-style: italic;
+      }
+
+      /* Used Rewards Section */
+      .used-rewards-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .used-reward-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 15px;
+        background: linear-gradient(
+          135deg,
+          rgba(102, 126, 234, 0.1),
+          rgba(118, 75, 162, 0.05)
+        );
+        border: 1px solid rgba(102, 126, 234, 0.3);
+        border-radius: 12px;
+      }
+
+      .used-reward-icon {
+        width: 45px;
+        height: 45px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .used-reward-icon i {
+        font-size: 1.2rem;
+        color: #fff;
+      }
+
+      .used-reward-info {
+        flex: 1;
+      }
+
+      .used-reward-info h5 {
+        font-size: 0.95rem;
+        color: var(--dark);
+        margin: 0 0 3px 0;
+        font-weight: 600;
+      }
+
+      .used-reward-info p {
+        font-size: 0.8rem;
+        color: #666;
+        margin: 0;
+      }
+
+      .used-reward-value {
+        text-align: right;
+      }
+
+      .reward-badge {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 15px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      .reward-badge.discount {
+        background: linear-gradient(135deg, #28a745, #20c997);
+        color: #fff;
+      }
+
+      .reward-badge.value {
+        background: linear-gradient(135deg, var(--gold), var(--gold-light));
+        color: #fff;
+      }
+
+      .reward-badge.special {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: #fff;
+      }
+
+      /* Price Summary */
+      .price-summary-detail {
+        background: linear-gradient(135deg, #f8f9fa, #fff);
+        border-radius: 15px;
+        padding: 20px;
+      }
+
+      .price-row-detail {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px dashed #eee;
+      }
+
+      .price-row-detail:last-child {
+        border-bottom: none;
+      }
+
+      .price-row-detail.total {
+        margin-top: 10px;
+        padding-top: 15px;
+        border-top: 2px solid var(--gold);
+        border-bottom: none;
+      }
+
+      .price-row-detail span:first-child {
+        color: #666;
+      }
+
+      .price-row-detail span:last-child {
+        font-weight: 600;
+        color: var(--dark);
+      }
+
+      .price-row-detail.total span:last-child {
+        font-size: 1.4rem;
+        color: var(--gold);
+      }
+
+      .price-row-detail.discount span {
+        color: #28a745;
+      }
+
+      .price-row-detail.reward span {
+        color: #667eea;
+      }
+
+      .price-row-detail.reward span:first-child i {
+        color: #667eea;
+      }
+
+      /* Points Earned */
+      .points-earned-box {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border-radius: 12px;
+        padding: 15px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 15px;
+      }
+
+      .points-earned-box span:first-child {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 0.9rem;
+      }
+
+      .points-earned-box span:last-child {
+        color: #fff;
+        font-weight: 700;
+        font-size: 1.1rem;
+      }
+
+      /* Special Requests */
+      .special-requests-box {
+        background: #fff8e7;
+        border-left: 4px solid var(--gold);
+        padding: 15px;
+        border-radius: 0 10px 10px 0;
+      }
+
+      .special-requests-box p {
+        margin: 0;
+        color: #666;
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+
+      /* Card Footer */
+      .card-footer-custom {
+        background: #f8f9fa;
+        padding: 25px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .footer-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #666;
+        font-size: 0.85rem;
+      }
+
+      .footer-info i {
+        color: var(--gold);
+      }
+
+      /* Buttons */
+      .action-buttons {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      .btn-print {
+        padding: 12px 25px;
+        background: transparent;
+        border: 2px solid var(--dark);
+        color: var(--dark);
+        border-radius: 30px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+      }
+
+      .btn-print:hover {
+        background: var(--dark);
+        color: #fff;
+      }
+
+      .btn-home {
+        padding: 12px 30px;
+        background: linear-gradient(135deg, var(--gold), var(--gold-light));
+        border: none;
+        color: #fff;
+        border-radius: 30px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+      }
+
+      .btn-home:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(201, 169, 97, 0.4);
+        color: #fff;
+      }
+
+      /* Email Notice */
+      .email-notice {
+        background: linear-gradient(
+          135deg,
+          rgba(40, 167, 69, 0.1),
+          rgba(32, 201, 151, 0.1)
+        );
+        border: 1px solid rgba(40, 167, 69, 0.2);
+        border-radius: 12px;
+        padding: 15px 20px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .email-notice i {
+        font-size: 1.5rem;
+        color: #28a745;
+      }
+
+      .email-notice div p {
+        margin: 0;
+        font-size: 0.9rem;
+        color: #333;
+      }
+
+      .email-notice div p:last-child {
+        font-size: 0.8rem;
+        color: #666;
+        margin-top: 3px;
+      }
+
+      /* No Reservation State */
+      .no-reservation {
+        text-align: center;
+        padding: 60px 30px;
+        background: #fff;
+        border-radius: 20px;
+      }
+
+      .no-reservation i {
+        font-size: 4rem;
+        color: #ddd;
+        margin-bottom: 20px;
+      }
+
+      .no-reservation h2 {
+        font-family: "Playfair Display", serif;
+        color: var(--dark);
+        margin-bottom: 10px;
+      }
+
+      .no-reservation p {
+        color: #888;
+        margin-bottom: 25px;
+      }
+
+      /* Print Styles */
+      @media print {
+        body {
+          background: #fff;
+          padding: 0;
+        }
+        .action-buttons,
+        .btn-print,
+        .btn-home {
+          display: none !important;
+        }
+        .reservation-card {
+          box-shadow: none;
+        }
+        .success-header {
+          display: none;
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .date-grid {
+          grid-template-columns: 1fr;
+          gap: 15px;
+        }
+        .date-arrow {
+          transform: rotate(90deg);
+        }
+        .card-header-custom,
+        .card-footer-custom {
+          flex-direction: column;
+          text-align: center;
+        }
+        .action-buttons {
+          width: 100%;
+          justify-content: center;
+        }
+        .guest-info {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="reservation-container">
+      <!-- Success Header -->
+      <div class="success-header">
+        <div class="success-icon">
+          <i class="fas fa-check"></i>
+        </div>
+        <h1>Reservasi Berhasil!</h1>
+        <p>Terima kasih telah memilih Hotel Liliath</p>
+      </div>
+
+      <!-- Reservation Card -->
+      <div class="reservation-card" id="reservationCard">
+        <!-- Card Header -->
+        <div class="card-header-custom">
+          <div class="booking-id">
+            <label>Kode Booking</label>
+            <span id="displayBookingId">-</span>
+          </div>
+          <div class="booking-status">
+            <div class="status-dot"></div>
+            <span>Dikonfirmasi</span>
+          </div>
+        </div>
+
+        <!-- Card Body -->
+        <div class="card-body-custom">
+          <!-- Guest Information -->
+          <div class="info-section">
+            <div class="section-title">
+              <i class="fas fa-user"></i>
+              <span>Informasi Tamu</span>
+            </div>
+            <div class="guest-info">
+              <div class="guest-item">
+                <label>Nama Lengkap</label>
+                <span id="displayGuestName">-</span>
+              </div>
+              <div class="guest-item">
+                <label>Email</label>
+                <span id="displayEmail">-</span>
+              </div>
+              <div class="guest-item">
+                <label>Nomor Telepon</label>
+                <span id="displayPhone">-</span>
+              </div>
+              <div class="guest-item">
+                <label>Jumlah Tamu</label>
+                <span id="displayGuests">-</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Room Information -->
+          <div class="info-section">
+            <div class="section-title">
+              <i class="fas fa-bed"></i>
+              <span>Detail Kamar</span>
+            </div>
+            <div class="room-info-box">
+              <div class="room-icon">
+                <i class="fas fa-door-open"></i>
+              </div>
+              <div class="room-details">
+                <h4 id="displayRoomType">-</h4>
+                <p id="displayRoomPrice">-</p>
+                <div class="room-meta" id="roomMetaInfo" style="display: none">
+                  <span
+                    ><i class="fas fa-hashtag"></i> Kamar
+                    <span id="displayRoomNumber">-</span></span
+                  >
+                  <span
+                    ><i class="fas fa-layer-group"></i> Lantai
+                    <span id="displayFloor">-</span></span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Date Information -->
+          <div class="info-section">
+            <div class="section-title">
+              <i class="fas fa-calendar-alt"></i>
+              <span>Tanggal Menginap</span>
+            </div>
+            <div class="date-grid">
+              <div class="date-box">
+                <label>Check-in</label>
+                <div class="day" id="displayCheckinDay">-</div>
+                <div class="month-year" id="displayCheckinDate">-</div>
+              </div>
+              <div class="date-arrow">
+                <i class="fas fa-arrow-right"></i>
+                <span id="displayNights">- malam</span>
+              </div>
+              <div class="date-box">
+                <label>Check-out</label>
+                <div class="day" id="displayCheckoutDay">-</div>
+                <div class="month-year" id="displayCheckoutDate">-</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Add-ons -->
+          <div class="info-section" id="addonsSection">
+            <div class="section-title">
+              <i class="fas fa-concierge-bell"></i>
+              <span>Tambahan Layanan & Event</span>
+            </div>
+            <div class="addons-list" id="displayAddons">
+              <span class="no-addons">Tidak ada tambahan</span>
+            </div>
+          </div>
+
+          <!-- USED REWARDS SECTION -->
+          <div class="info-section" id="rewardsSection" style="display: none">
+            <div class="section-title">
+              <i class="fas fa-gift"></i>
+              <span>Reward yang Digunakan</span>
+            </div>
+            <div class="used-rewards-list" id="displayUsedRewards"></div>
+          </div>
+
+          <!-- Special Requests -->
+          <div class="info-section" id="requestsSection" style="display: none">
+            <div class="section-title">
+              <i class="fas fa-comment-alt"></i>
+              <span>Permintaan Khusus</span>
+            </div>
+            <div class="special-requests-box">
+              <p id="displayRequests">-</p>
+            </div>
+          </div>
+
+          <!-- Price Summary -->
+          <div class="info-section">
+            <div class="section-title">
+              <i class="fas fa-receipt"></i>
+              <span>Ringkasan Pembayaran</span>
+            </div>
+            <div class="price-summary-detail">
+              <div class="price-row-detail">
+                <span>Harga Kamar</span>
+                <span id="displayBasePrice">Rp 0</span>
+              </div>
+              <div
+                class="price-row-detail"
+                id="experienceRow"
+                style="display: none"
+              >
+                <span>Tambahan Pengalaman</span>
+                <span id="displayExperiencePrice">Rp 0</span>
+              </div>
+              <div class="price-row-detail" id="eventRow" style="display: none">
+                <span>Tambahan Event</span>
+                <span id="displayEventPrice">Rp 0</span>
+              </div>
+              <div
+                class="price-row-detail discount"
+                id="voucherDiscountRow"
+                style="display: none"
+              >
+                <span id="displayVoucherLabel">Diskon Voucher</span>
+                <span id="displayVoucherDiscount">- Rp 0</span>
+              </div>
+              <!-- REWARD DISCOUNT ROW -->
+              <div
+                class="price-row-detail reward"
+                id="rewardDiscountRow"
+                style="display: none"
+              >
+                <span><i class="fas fa-gift me-1"></i>Potongan Reward</span>
+                <span id="displayRewardDiscount">- Rp 0</span>
+              </div>
+              <div class="price-row-detail total">
+                <span>Total Pembayaran</span>
+                <span id="displayTotalPrice">Rp 0</span>
+              </div>
+            </div>
+
+            <!-- Points Earned -->
+            <div class="points-earned-box" id="pointsBox" style="display: none">
+              <span><i class="fas fa-coins me-2"></i>Poin yang Didapat</span>
+              <span id="displayPointsEarned">+0 Poin</span>
+            </div>
+          </div>
+
+          <!-- Email Notice -->
+          <div class="email-notice">
+            <i class="fas fa-envelope-circle-check"></i>
+            <div>
+              <p>
+                Email konfirmasi telah dikirim ke
+                <strong id="displayEmailConfirm">-</strong>
+              </p>
+              <p>Silakan periksa inbox atau folder spam Anda</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Footer -->
+        <div class="card-footer-custom">
+          <div class="footer-info">
+            <i class="fas fa-clock"></i>
+            <span>Check-in: 14:00 WIB | Check-out: 12:00 WIB</span>
+          </div>
+          <div class="action-buttons">
+            <button class="btn-print" onclick="window.print()">
+              <i class="fas fa-print"></i>
+              Cetak
+            </button>
+            <a href="index.html" class="btn-home">
+              <i class="fas fa-home"></i>
+              Kembali ke Beranda
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- No Reservation State -->
+      <div class="no-reservation" id="noReservation" style="display: none">
+        <i class="fas fa-calendar-xmark"></i>
+        <h2>Tidak Ada Reservasi</h2>
+        <p>
+          Anda belum melakukan reservasi atau data reservasi tidak ditemukan.
+        </p>
+        <a href="index.html" class="btn-home">
+          <i class="fas fa-home"></i>
+          Kembali ke Beranda
+        </a>
+      </div>
+    </div>
+
+    <script>
+      // Room Prices
+      const roomPrices = {
+        "Deluxe Room": 850000,
+        "Deluxe Twin": 900000,
+        "Superior Deluxe": 1100000,
+        "Executive Suite": 1500000,
+        "Executive Family": 2200000,
+        "Junior Suite": 1800000,
+        "Honeymoon Suite": 2800000,
+        "Presidential Suite": 3500000,
+        "Royal Presidential": 5500000,
+        "Ambassador Suite": 4500000,
+        "Sky Penthouse": 15000000,
+        "Royal Penthouse": 35000000,
+      };
+
+      // Load Reservation Data
+      document.addEventListener("DOMContentLoaded", function () {
+        const reservationData = localStorage.getItem("lastReservation");
+
+        if (!reservationData) {
+          document.getElementById("reservationCard").style.display = "none";
+          document.querySelector(".success-header").style.display = "none";
+          document.getElementById("noReservation").style.display = "block";
+          return;
+        }
+
+        const data = JSON.parse(reservationData);
+        displayReservationData(data);
+      });
+
+      // Display Reservation Data
+      function displayReservationData(data) {
+        // Booking ID
+        document.getElementById("displayBookingId").textContent =
+          data.bookingId || "-";
+
+        // Guest Information
+        document.getElementById("displayGuestName").textContent =
+          data.guestName || "-";
+        document.getElementById("displayEmail").textContent = data.email || "-";
+        document.getElementById("displayEmailConfirm").textContent =
+          data.email || "-";
+        document.getElementById("displayPhone").textContent = data.phone || "-";
+        document.getElementById("displayGuests").textContent = data.guests
+          ? `${data.guests} orang`
+          : "-";
+
+        // Room Information
+        const roomType = data.roomType || "-";
+        const pricePerNight = data.pricePerNight || roomPrices[roomType] || 0;
+
+        document.getElementById("displayRoomType").textContent = roomType;
+        document.getElementById(
+          "displayRoomPrice"
+        ).textContent = `Rp ${pricePerNight.toLocaleString("id-ID")} / malam`;
+
+        if (data.roomNumber && data.floor) {
+          document.getElementById("roomMetaInfo").style.display = "flex";
+          document.getElementById("displayRoomNumber").textContent =
+            data.roomNumber;
+          document.getElementById("displayFloor").textContent = data.floor;
+        }
+
+        // Dates
+        if (data.checkinDate && data.checkoutDate) {
+          const checkin = new Date(data.checkinDate);
+          const checkout = new Date(data.checkoutDate);
+          const nights =
+            data.nights ||
+            Math.ceil((checkout - checkin) / (1000 * 60 * 60 * 24));
+
+          const months = [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "Mei",
+            "Jun",
+            "Jul",
+            "Agu",
+            "Sep",
+            "Okt",
+            "Nov",
+            "Des",
+          ];
+
+          document.getElementById("displayCheckinDay").textContent =
+            checkin.getDate();
+          document.getElementById("displayCheckinDate").textContent = `${
+            months[checkin.getMonth()]
+          } ${checkin.getFullYear()}`;
+
+          document.getElementById("displayCheckoutDay").textContent =
+            checkout.getDate();
+          document.getElementById("displayCheckoutDate").textContent = `${
+            months[checkout.getMonth()]
+          } ${checkout.getFullYear()}`;
+
+          document.getElementById(
+            "displayNights"
+          ).textContent = `${nights} malam`;
+        }
+
+        // Add-ons
+        const addonsContainer = document.getElementById("displayAddons");
+        const allAddons = [...(data.experiences || []), ...(data.events || [])];
+
+        if (allAddons.length > 0) {
+          addonsContainer.innerHTML = allAddons
+            .map(
+              (addon) => `
+            <span class="addon-tag">
+              <i class="fas fa-check-circle"></i>
+              ${addon}
+            </span>
+          `
+            )
+            .join("");
+        } else {
+          addonsContainer.innerHTML =
+            '<span class="no-addons">Tidak ada tambahan layanan</span>';
+        }
+
+        // USED REWARDS - NEW!
+        if (data.usedRewards && data.usedRewards.length > 0) {
+          document.getElementById("rewardsSection").style.display = "block";
+          const rewardsContainer =
+            document.getElementById("displayUsedRewards");
+
+          rewardsContainer.innerHTML = data.usedRewards
+            .map((reward) => {
+              let badgeClass = "special";
+              let badgeContent = '<i class="fas fa-star"></i>';
+
+              if (reward.isDiscount) {
+                badgeClass = "discount";
+                badgeContent = `-${reward.discountPercent}%`;
+              } else if (reward.value > 0) {
+                badgeClass = "value";
+                badgeContent = `Rp ${(reward.value / 1000).toLocaleString(
+                  "id-ID"
+                )}K`;
+              }
+
+              return `
+              <div class="used-reward-item">
+                <div class="used-reward-icon">
+                  <i class="fas fa-gift"></i>
+                </div>
+                <div class="used-reward-info">
+                  <h5>${reward.name}</h5>
+                  <p>ID: ${reward.id}</p>
+                </div>
+                <div class="used-reward-value">
+                  <span class="reward-badge ${badgeClass}">${badgeContent}</span>
+                </div>
+              </div>
+            `;
+            })
+            .join("");
+        }
+
+        // Special Requests
+        if (data.specialRequests && data.specialRequests.trim()) {
+          document.getElementById("requestsSection").style.display = "block";
+          document.getElementById("displayRequests").textContent =
+            data.specialRequests;
+        }
+
+        // Price Summary
+        document.getElementById("displayBasePrice").textContent = `Rp ${(
+          data.basePrice || 0
+        ).toLocaleString("id-ID")}`;
+
+        if (data.experiencePrice > 0) {
+          document.getElementById("experienceRow").style.display = "flex";
+          document.getElementById(
+            "displayExperiencePrice"
+          ).textContent = `Rp ${data.experiencePrice.toLocaleString("id-ID")}`;
+        }
+
+        if (data.eventPrice > 0) {
+          document.getElementById("eventRow").style.display = "flex";
+          document.getElementById(
+            "displayEventPrice"
+          ).textContent = `Rp ${data.eventPrice.toLocaleString("id-ID")}`;
+        }
+
+        // Voucher Discount
+        if (data.voucherDiscountAmount > 0) {
+          document.getElementById("voucherDiscountRow").style.display = "flex";
+          document.getElementById("displayVoucherLabel").textContent =
+            data.voucherCode
+              ? `Diskon (${data.voucherCode})`
+              : "Diskon Voucher";
+          document.getElementById(
+            "displayVoucherDiscount"
+          ).textContent = `- Rp ${data.voucherDiscountAmount.toLocaleString(
+            "id-ID"
+          )}`;
+        }
+
+        // REWARD DISCOUNT - NEW!
+        if (data.rewardDiscountAmount > 0) {
+          document.getElementById("rewardDiscountRow").style.display = "flex";
+          document.getElementById(
+            "displayRewardDiscount"
+          ).textContent = `- Rp ${data.rewardDiscountAmount.toLocaleString(
+            "id-ID"
+          )}`;
+        }
+
+        document.getElementById("displayTotalPrice").textContent = `Rp ${(
+          data.totalPrice || 0
+        ).toLocaleString("id-ID")}`;
+
+        // Points
+        if (data.pointsEarned > 0) {
+          document.getElementById("pointsBox").style.display = "flex";
+          document.getElementById(
+            "displayPointsEarned"
+          ).textContent = `+${data.pointsEarned.toLocaleString("id-ID")} Poin`;
+        }
+      }
+    </script>
+  </body>
+</html>

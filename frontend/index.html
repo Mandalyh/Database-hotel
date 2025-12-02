@@ -1,0 +1,2429 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hotel Liliath - Luxury Redefined</title>
+
+    <!-- CSS Libraries -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="index.css" />
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+    <!-- Other Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  </head>
+
+  <body>
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <span class="brand-icon">✦</span> LILIATH
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item">
+              <a class="nav-link active" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">Tentang</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="rooms.html">Kamar</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#facilities">Fasilitas</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="membership.html">Membership</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Kontak</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link btn-book" href="#booking">Reservasi</a>
+            </li>
+
+            <!-- Guest Menu -->
+            <li class="nav-item" id="guestMenu">
+              <button
+                class="btn btn-outline-light btn-sm ms-3"
+                onclick="showLoginModal()"
+              >
+                <i class="fas fa-user me-1"></i> Login
+              </button>
+            </li>
+
+            <!-- User Menu (Dropdown) -->
+            <li class="nav-item dropdown" id="userMenu" style="display: none">
+              <a
+                class="nav-link dropdown-toggle d-flex align-items-center"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+              >
+                <img
+                  id="userAvatar"
+                  src=""
+                  alt="Avatar"
+                  class="rounded-circle me-2"
+                  style="width: 32px; height: 32px; object-fit: cover"
+                />
+                <span id="userName">User</span>
+                <span class="user-tier-badge ms-2" id="navTierBadge"
+                  >Bronze</span
+                >
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark">
+                <li class="dropdown-header">
+                  <div class="d-flex align-items-center">
+                    <i class="fas fa-coins text-warning me-2"></i>
+                    <span id="navPoints">0</span> Poin
+                  </div>
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="#"
+                    onclick="showProfileModal()"
+                  >
+                    <i class="fas fa-user me-2"></i> Profil Saya
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="#"
+                    onclick="showMyVouchersModal()"
+                  >
+                    <i class="fas fa-ticket-alt me-2"></i> Voucher Saya
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="#"
+                    onclick="showBookingHistoryModal()"
+                  >
+                    <i class="fas fa-history me-2"></i> Riwayat Booking
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="#" onclick="showPointsModal()">
+                    <i class="fas fa-coins me-2"></i> Poin & Rewards
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="membership.html">
+                    <i class="fas fa-crown me-2"></i> Membership
+                  </a>
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <a
+                    class="dropdown-item text-danger"
+                    href="#"
+                    onclick="logoutUser()"
+                  >
+                    <i class="fas fa-sign-out-alt me-2"></i> Logout
+                  </a>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="hero-section">
+      <div class="hero-overlay"></div>
+      <div class="hero-content" data-aos="fade-up">
+        <h1 class="hero-title">HOTEL LILIATH</h1>
+        <p class="hero-subtitle">Where Luxury Meets Elegance</p>
+        <div class="hero-divider"></div>
+        <p class="hero-description">
+          Rasakan kemewahan tak terbatas di jantung Jakarta
+        </p>
+        <div class="hero-buttons">
+          <a href="#booking" class="btn btn-luxury">Reservasi Sekarang</a>
+          <a href="rooms.html" class="btn btn-outline-luxury-light"
+            >Lihat Kamar</a
+          >
+        </div>
+      </div>
+      <div class="scroll-indicator">
+        <i class="fas fa-chevron-down"></i>
+      </div>
+    </section>
+
+    <!-- ==================== MEMBER BENEFITS BANNER ==================== -->
+    <section id="memberBenefits" class="member-benefits-section">
+      <div class="container">
+        <div class="member-benefits-card">
+          <div class="member-benefits-icon">
+            <i class="fas fa-crown"></i>
+          </div>
+          <div class="member-benefits-content">
+            <h4>Jadi Member Liliath!</h4>
+            <p>
+              Login dengan Google untuk mendapatkan
+              <strong>voucher WELCOME5</strong> (diskon 5%), kumpulkan poin, dan
+              nikmati berbagai keuntungan eksklusif!
+            </p>
+          </div>
+          <div class="member-benefits-action">
+            <button
+              class="btn btn-member-login"
+              onclick="showLoginModal()"
+              id="memberCTA"
+            >
+              <i class="fab fa-google me-2"></i> Login Sekarang
+            </button>
+            <a href="membership.html" class="btn btn-member-info">
+              <i class="fas fa-info-circle me-2"></i> Pelajari
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT SECTION ==================== -->
+    <section id="about" class="section-padding bg-light">
+      <div class="container">
+        <div class="row align-items-center">
+          <!-- Image Column -->
+          <div class="col-lg-6" data-aos="fade-right">
+            <div class="about-image-wrapper">
+              <img
+                src="/frontend/assets/lobbyy.avif"
+                alt="Hotel Liliath"
+                class="img-fluid rounded-luxury"
+              />
+              <div class="floating-badge">
+                <div class="badge-content">
+                  <i class="fas fa-star"></i>
+                  <span class="badge-rating">4.9</span>
+                  <p class="badge-text">Rating</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Content Column -->
+          <div class="col-lg-6" data-aos="fade-left">
+            <div class="section-header">
+              <span class="section-subtitle">Tentang Kami</span>
+              <h2 class="section-title">
+                Hotel Bintang Lima di Jantung Jakarta
+              </h2>
+            </div>
+            <p class="section-text">
+              Hotel Liliath berdiri megah di pusat kota Jakarta, menawarkan
+              pengalaman menginap yang tak terlupakan dengan perpaduan sempurna
+              antara <strong>kemewahan modern</strong> dan keanggunan klasik.
+            </p>
+            <p class="section-text">
+              Dengan <strong>250+ kamar dan suite</strong> yang dirancang oleh
+              arsitek internasional, setiap sudut Hotel Liliath memancarkan
+              kemewahan dan kenyamanan.
+            </p>
+            <div class="about-features">
+              <div class="feature-item">
+                <i class="fas fa-award"></i>
+                <div>
+                  <h5>Best Luxury Hotel 2024</h5>
+                  <p>Indonesia Travel Awards</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <i class="fas fa-concierge-bell"></i>
+                <div>
+                  <h5>24/7 Butler Service</h5>
+                  <p>Layanan Premium Non-Stop</p>
+                </div>
+              </div>
+            </div>
+            <a href="rooms.html" class="btn btn-luxury mt-3"
+              >Lihat Semua Kamar</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ROOM PREVIEW SECTION ==================== -->
+    <section id="roomPreview" class="section-padding">
+      <div class="container">
+        <div class="section-header text-center" data-aos="fade-up">
+          <span class="section-subtitle">AKOMODASI</span>
+          <h2 class="section-title">Kamar Unggulan Kami</h2>
+          <p class="section-description">
+            Pilihan kamar terbaik dengan fasilitas premium untuk kenyamanan Anda
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Deluxe Room -->
+          <div class="col-lg-4 col-md-6" data-aos="fade-up">
+            <div class="room-card-new">
+              <div class="room-image-wrapper">
+                <img
+                  src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600"
+                  alt="Deluxe Room"
+                />
+                <div class="room-overlay">
+                  <a href="rooms.html#deluxe" class="btn btn-view-room">
+                    <i class="fas fa-eye me-2"></i> Lihat Detail
+                  </a>
+                </div>
+                <span class="room-category">Deluxe</span>
+              </div>
+              <div class="room-info">
+                <h4 class="room-name">Deluxe Room</h4>
+                <div class="room-features">
+                  <span><i class="fas fa-bed"></i> 1 King Bed</span>
+                  <span><i class="fas fa-ruler-combined"></i> 45m²</span>
+                  <span><i class="fas fa-users"></i> 2 Tamu</span>
+                </div>
+                <div class="room-amenities">
+                  <span><i class="fas fa-wifi"></i></span>
+                  <span><i class="fas fa-snowflake"></i></span>
+                  <span><i class="fas fa-tv"></i></span>
+                  <span><i class="fas fa-coffee"></i></span>
+                </div>
+                <div class="room-bottom">
+                  <div class="room-price-new">
+                    <span class="price-label">Mulai dari</span>
+                    <span class="price-value">Rp 850.000</span>
+                    <span class="price-per">/malam</span>
+                  </div>
+                  <a
+                    href="#booking"
+                    class="btn btn-book-room"
+                    onclick="selectRoom('Deluxe Room')"
+                    >Pesan</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Executive Suite (Featured) -->
+          <div
+            class="col-lg-4 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            <div class="room-card-new featured">
+              <div class="room-popular-badge">
+                <i class="fas fa-fire me-1"></i> Paling Populer
+              </div>
+              <div class="room-image-wrapper">
+                <img
+                  src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600"
+                  alt="Executive Suite"
+                />
+                <div class="room-overlay">
+                  <a href="rooms.html#executive" class="btn btn-view-room">
+                    <i class="fas fa-eye me-2"></i> Lihat Detail
+                  </a>
+                </div>
+                <span class="room-category premium">Executive</span>
+              </div>
+              <div class="room-info">
+                <h4 class="room-name">Executive Suite</h4>
+                <div class="room-features">
+                  <span><i class="fas fa-bed"></i> 1 King Bed</span>
+                  <span><i class="fas fa-ruler-combined"></i> 75m²</span>
+                  <span><i class="fas fa-users"></i> 3 Tamu</span>
+                </div>
+                <div class="room-amenities">
+                  <span><i class="fas fa-wifi"></i></span>
+                  <span><i class="fas fa-snowflake"></i></span>
+                  <span><i class="fas fa-tv"></i></span>
+                  <span><i class="fas fa-coffee"></i></span>
+                  <span><i class="fas fa-bath"></i></span>
+                </div>
+                <div class="room-bottom">
+                  <div class="room-price-new">
+                    <span class="price-label">Mulai dari</span>
+                    <span class="price-value">Rp 1.500.000</span>
+                    <span class="price-per">/malam</span>
+                  </div>
+                  <a
+                    href="#booking"
+                    class="btn btn-book-room"
+                    onclick="selectRoom('Executive Suite')"
+                    >Pesan</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Presidential Suite -->
+          <div
+            class="col-lg-4 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
+            <div class="room-card-new">
+              <div class="room-image-wrapper">
+                <img
+                  src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600"
+                  alt="Presidential Suite"
+                />
+                <div class="room-overlay">
+                  <a href="rooms.html#presidential" class="btn btn-view-room">
+                    <i class="fas fa-eye me-2"></i> Lihat Detail
+                  </a>
+                </div>
+                <span class="room-category exclusive">Presidential</span>
+              </div>
+              <div class="room-info">
+                <h4 class="room-name">Presidential Suite</h4>
+                <div class="room-features">
+                  <span><i class="fas fa-bed"></i> 2 King Beds</span>
+                  <span><i class="fas fa-ruler-combined"></i> 150m²</span>
+                  <span><i class="fas fa-users"></i> 4 Tamu</span>
+                </div>
+                <div class="room-amenities">
+                  <span><i class="fas fa-wifi"></i></span>
+                  <span><i class="fas fa-snowflake"></i></span>
+                  <span><i class="fas fa-tv"></i></span>
+                  <span><i class="fas fa-coffee"></i></span>
+                  <span><i class="fas fa-bath"></i></span>
+                  <span><i class="fas fa-concierge-bell"></i></span>
+                </div>
+                <div class="room-bottom">
+                  <div class="room-price-new">
+                    <span class="price-label">Mulai dari</span>
+                    <span class="price-value">Rp 3.500.000</span>
+                    <span class="price-per">/malam</span>
+                  </div>
+                  <a
+                    href="#booking"
+                    class="btn btn-book-room"
+                    onclick="selectRoom('Presidential Suite')"
+                    >Pesan</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-5" data-aos="fade-up">
+          <a href="rooms.html" class="btn btn-outline-luxury btn-lg">
+            <i class="fas fa-door-open me-2"></i> Lihat Semua Kamar (12 Tipe)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FACILITIES SECTION ==================== -->
+    <section id="facilities" class="section-padding bg-dark">
+      <div class="container">
+        <div class="section-header text-center" data-aos="fade-up">
+          <span class="section-subtitle text-gold">FASILITAS</span>
+          <h2 class="section-title text-white">Fasilitas Kelas Dunia</h2>
+          <p class="section-description text-white-50">
+            Nikmati berbagai fasilitas premium untuk pengalaman menginap terbaik
+          </p>
+        </div>
+
+        <!-- Scroll Buttons -->
+        <div class="facilities-nav" data-aos="fade-up">
+          <button class="scroll-btn scroll-left" onclick="scrollFacilities(-1)">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <button class="scroll-btn scroll-right" onclick="scrollFacilities(1)">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+
+        <!-- Scrollable Container -->
+        <div class="facilities-scroll-wrapper" data-aos="fade-up">
+          <div class="facilities-scroll" id="facilitiesScroll">
+            <!-- Infinity Pool -->
+            <div class="facility-card-new">
+              <div class="facility-image">
+                <img src="/frontend/assets/pool.jpg" alt="Infinity Pool" />
+                <div class="facility-overlay">
+                  <i class="fas fa-swimming-pool"></i>
+                </div>
+              </div>
+              <div class="facility-content">
+                <h5>Infinity Pool</h5>
+                <p>
+                  Kolam renang rooftop dengan pemandangan spektakuler kota
+                  Jakarta di lantai 25.
+                </p>
+                <div class="facility-hours">
+                  <i class="fas fa-clock"></i> 06:00 - 22:00 WIB
+                </div>
+              </div>
+            </div>
+
+            <!-- Luxury Spa -->
+            <div class="facility-card-new">
+              <div class="facility-image">
+                <img
+                  src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600"
+                  alt="Luxury Spa"
+                />
+                <div class="facility-overlay">
+                  <i class="fas fa-spa"></i>
+                </div>
+              </div>
+              <div class="facility-content">
+                <h5>Luxury Spa & Wellness</h5>
+                <p>
+                  Treatment premium dari terapis profesional bersertifikat
+                  internasional.
+                </p>
+                <div class="facility-hours">
+                  <i class="fas fa-clock"></i> 09:00 - 21:00 WIB
+                </div>
+              </div>
+            </div>
+
+            <!-- Fine Dining -->
+            <div class="facility-card-new">
+              <div class="facility-image">
+                <img src="/frontend/assets/eatt.avif" alt="Fine Dining" />
+                <div class="facility-overlay">
+                  <i class="fas fa-utensils"></i>
+                </div>
+              </div>
+              <div class="facility-content">
+                <h5>Fine Dining Restaurant</h5>
+                <p>
+                  Restaurant mewah dengan chef bintang Michelin dan menu
+                  internasional.
+                </p>
+                <div class="facility-hours">
+                  <i class="fas fa-clock"></i> 11:00 - 23:00 WIB
+                </div>
+              </div>
+            </div>
+
+            <!-- Fitness Center -->
+            <div class="facility-card-new">
+              <div class="facility-image">
+                <img src="/frontend/assets/gym.jpg" alt="Fitness Center" />
+                <div class="facility-overlay">
+                  <i class="fas fa-dumbbell"></i>
+                </div>
+              </div>
+              <div class="facility-content">
+                <h5>Fitness Center</h5>
+                <p>
+                  Gym modern dengan peralatan terbaru dan personal trainer
+                  profesional.
+                </p>
+                <div class="facility-hours">
+                  <i class="fas fa-clock"></i> 24 Jam
+                </div>
+              </div>
+            </div>
+
+            <!-- Sky Bar -->
+            <div class="facility-card-new">
+              <div class="facility-image">
+                <img src="/frontend/assets/barr.jpg" alt="Sky Bar" />
+                <div class="facility-overlay">
+                  <i class="fas fa-cocktail"></i>
+                </div>
+              </div>
+              <div class="facility-content">
+                <h5>Sky Bar & Lounge</h5>
+                <p>
+                  Bar eksklusif di lantai 28 dengan panorama malam Jakarta yang
+                  memukau.
+                </p>
+                <div class="facility-hours">
+                  <i class="fas fa-clock"></i> 17:00 - 02:00 WIB
+                </div>
+              </div>
+            </div>
+
+            <!-- Business Center -->
+            <div class="facility-card-new">
+              <div class="facility-image">
+                <img src="/frontend/assets/bisnis.jpg" alt="Business Center" />
+                <div class="facility-overlay">
+                  <i class="fas fa-briefcase"></i>
+                </div>
+              </div>
+              <div class="facility-content">
+                <h5>Business Center</h5>
+                <p>
+                  Ruang meeting modern dengan teknologi canggih untuk keperluan
+                  bisnis Anda.
+                </p>
+                <div class="facility-hours">
+                  <i class="fas fa-clock"></i> 24 Jam
+                </div>
+              </div>
+            </div>
+
+            <!-- Kids Club -->
+            <div class="facility-card-new">
+              <div class="facility-image">
+                <img src="/frontend/assets/kids.avif" alt="Kids Club" />
+                <div class="facility-overlay">
+                  <i class="fas fa-child"></i>
+                </div>
+              </div>
+              <div class="facility-content">
+                <h5>Kids Club</h5>
+                <p>
+                  Area bermain anak dengan pengawasan profesional dan kegiatan
+                  edukatif.
+                </p>
+                <div class="facility-hours">
+                  <i class="fas fa-clock"></i> 08:00 - 20:00 WIB
+                </div>
+              </div>
+            </div>
+
+            <!-- Ballroom -->
+            <div class="facility-card-new">
+              <div class="facility-image">
+                <img
+                  src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=600"
+                  alt="Grand Ballroom"
+                />
+                <div class="facility-overlay">
+                  <i class="fas fa-crown"></i>
+                </div>
+              </div>
+              <div class="facility-content">
+                <h5>Grand Ballroom</h5>
+                <p>
+                  Ballroom mewah kapasitas 1000 tamu untuk wedding dan corporate
+                  events.
+                </p>
+                <div class="facility-hours">
+                  <i class="fas fa-clock"></i> By Reservation
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scroll Indicator Dots -->
+        <div class="facilities-dots" id="facilitiesDots"></div>
+      </div>
+    </section>
+
+    <!-- ==================== EVENTS SECTION ==================== -->
+    <section id="events" class="section-padding bg-light">
+      <div class="container">
+        <div class="section-header text-center" data-aos="fade-up">
+          <span class="section-subtitle">EVENTS</span>
+          <h2 class="section-title">Event & Acara Mendatang</h2>
+          <p class="section-description">
+            Jangan lewatkan berbagai acara spesial di Hotel Liliath
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Event 1: New Year's Eve Gala -->
+          <div class="col-lg-6" data-aos="fade-up">
+            <div class="event-card featured">
+              <div class="event-image">
+                <img
+                  src="https://images.unsplash.com/photo-1467810563316-b5476525c0f9?w=800"
+                  alt="New Year's Eve Gala"
+                />
+                <div class="event-date-badge">
+                  <span class="day">31</span>
+                  <span class="month">DES</span>
+                </div>
+                <span class="event-tag hot">🔥 Hot Event</span>
+              </div>
+              <div class="event-content">
+                <div class="event-meta">
+                  <span><i class="fas fa-calendar"></i> 31 Desember 2025</span>
+                  <span><i class="fas fa-clock"></i> 19:00 - 01:00 WIB</span>
+                </div>
+                <h4 class="event-title">New Year's Eve Gala Dinner 2026</h4>
+                <p class="event-description">
+                  Rayakan malam pergantian tahun dengan kemewahan! Nikmati gala
+                  dinner eksklusif dengan live music, unlimited champagne, dan
+                  pesta kembang api spektakuler dari rooftop.
+                </p>
+                <div class="event-details">
+                  <div class="event-price">
+                    <span class="label">Mulai dari</span>
+                    <span class="price">Rp 2.500.000</span>
+                    <span class="per">/orang</span>
+                  </div>
+                  <div class="event-location">
+                    <i class="fas fa-map-marker-alt"></i> Grand Ballroom &
+                    Rooftop
+                  </div>
+                </div>
+                <div class="event-actions">
+                  <a
+                    href="#booking"
+                    class="btn btn-luxury"
+                    onclick="selectEvent('newyear')"
+                    >Reservasi</a
+                  >
+                  <button
+                    class="btn btn-outline-luxury"
+                    onclick="showEventDetails('newyear')"
+                  >
+                    <i class="fas fa-info-circle"></i> Detail
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Event 2: Christmas Celebration -->
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="event-card">
+              <div class="event-image">
+                <img
+                  src="https://images.unsplash.com/photo-1482517967863-00e15c9b44be?w=800"
+                  alt="Christmas Celebration"
+                />
+                <div class="event-date-badge">
+                  <span class="day">25</span>
+                  <span class="month">DES</span>
+                </div>
+                <span class="event-tag">🎄 Seasonal</span>
+              </div>
+              <div class="event-content">
+                <div class="event-meta">
+                  <span><i class="fas fa-calendar"></i> 25 Desember 2025</span>
+                  <span><i class="fas fa-clock"></i> 12:00 - 22:00 WIB</span>
+                </div>
+                <h4 class="event-title">
+                  Christmas Celebration Brunch & Dinner
+                </h4>
+                <p class="event-description">
+                  Rayakan Natal bersama keluarga dengan Christmas Brunch &
+                  Dinner buffet mewah. Sajian spesial, dekorasi meriah, dan
+                  kunjungan Santa Claus untuk si kecil!
+                </p>
+                <div class="event-details">
+                  <div class="event-price">
+                    <span class="label">Mulai dari</span>
+                    <span class="price">Rp 750.000</span>
+                    <span class="per">/orang</span>
+                  </div>
+                  <div class="event-location">
+                    <i class="fas fa-map-marker-alt"></i> Liliath Restaurant
+                  </div>
+                </div>
+                <div class="event-actions">
+                  <a
+                    href="#booking"
+                    class="btn btn-luxury"
+                    onclick="selectEvent('christmas')"
+                    >Reservasi</a
+                  >
+                  <button
+                    class="btn btn-outline-luxury"
+                    onclick="showEventDetails('christmas')"
+                  >
+                    <i class="fas fa-info-circle"></i> Detail
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Event 3: Weekend Jazz Night -->
+          <div class="col-lg-4" data-aos="fade-up">
+            <div class="event-card compact">
+              <div class="event-image">
+                <img
+                  src="https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?w=600"
+                  alt="Jazz Night"
+                />
+                <div class="event-date-badge small">
+                  <span class="day">SAB</span>
+                  <span class="month">Weekly</span>
+                </div>
+              </div>
+              <div class="event-content">
+                <div class="event-meta">
+                  <span><i class="fas fa-calendar"></i> Setiap Sabtu</span>
+                  <span><i class="fas fa-clock"></i> 20:00 WIB</span>
+                </div>
+                <h5 class="event-title">Weekend Jazz Night</h5>
+                <p class="event-description">
+                  Live jazz performance dari musisi ternama setiap Sabtu malam
+                  di Sky Bar.
+                </p>
+                <div class="event-price-inline">
+                  <span class="price">Rp 350.000</span>
+                  <span class="note">termasuk 2 cocktails</span>
+                </div>
+                <a
+                  href="#booking"
+                  class="btn btn-sm btn-luxury w-100 mt-3"
+                  onclick="selectEvent('jazz')"
+                  >Reservasi</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Event 4: Wine Tasting -->
+          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="event-card compact">
+              <div class="event-image">
+                <img
+                  src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=600"
+                  alt="Wine Tasting"
+                />
+                <div class="event-date-badge small">
+                  <span class="day">20</span>
+                  <span class="month">DES</span>
+                </div>
+              </div>
+              <div class="event-content">
+                <div class="event-meta">
+                  <span><i class="fas fa-calendar"></i> 20 Desember 2025</span>
+                  <span><i class="fas fa-clock"></i> 19:00 WIB</span>
+                </div>
+                <h5 class="event-title">Premium Wine Tasting Night</h5>
+                <p class="event-description">
+                  Eksplorasi wine premium dari berbagai negara bersama sommelier
+                  profesional.
+                </p>
+                <div class="event-price-inline">
+                  <span class="price">Rp 1.200.000</span>
+                  <span class="note">8 premium wines</span>
+                </div>
+                <a
+                  href="#booking"
+                  class="btn btn-sm btn-luxury w-100 mt-3"
+                  onclick="selectEvent('wine')"
+                  >Reservasi</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Event 5: Spa Package -->
+          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="event-card compact">
+              <div class="event-image">
+                <img
+                  src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600"
+                  alt="Holiday Spa"
+                />
+                <div class="event-date-badge small">
+                  <span class="day">DES</span>
+                  <span class="month">Promo</span>
+                </div>
+                <span class="event-tag promo">💝 Promo</span>
+              </div>
+              <div class="event-content">
+                <div class="event-meta">
+                  <span
+                    ><i class="fas fa-calendar"></i> 1-31 Desember 2025</span
+                  >
+                </div>
+                <h5 class="event-title">Holiday Spa Retreat Package</h5>
+                <p class="event-description">
+                  Paket spa lengkap selama bulan Desember dengan diskon hingga
+                  30%!
+                </p>
+                <div class="event-price-inline">
+                  <span class="price-old">Rp 2.000.000</span>
+                  <span class="price">Rp 1.400.000</span>
+                </div>
+                <a
+                  href="#booking"
+                  class="btn btn-sm btn-luxury w-100 mt-3"
+                  onclick="selectEvent('spa')"
+                  >Reservasi</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Event 6: New Year Staycation -->
+          <div class="col-lg-6" data-aos="fade-up">
+            <div class="event-card horizontal">
+              <div class="event-image">
+                <img
+                  src="/frontend/assets/stay.avif"
+                  alt="Staycation Package"
+                />
+                <span class="event-tag">🏨 Staycation</span>
+              </div>
+              <div class="event-content">
+                <div class="event-meta">
+                  <span
+                    ><i class="fas fa-calendar"></i> 30 Des 2025 - 2 Jan
+                    2026</span
+                  >
+                </div>
+                <h5 class="event-title">New Year Staycation Package</h5>
+                <p class="event-description">
+                  Paket menginap spesial dengan akses ke New Year's Eve Party,
+                  breakfast, dan late checkout.
+                </p>
+                <div class="event-price-inline">
+                  <span class="price">Rp 5.500.000</span>
+                  <span class="note">2 malam di Executive Suite</span>
+                </div>
+                <a
+                  href="#booking"
+                  class="btn btn-sm btn-luxury mt-2"
+                  onclick="selectEvent('staycation')"
+                  >Reservasi</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Event 7: January Preview -->
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="event-card horizontal">
+              <div class="event-image">
+                <img src="/frontend/assets/detox.jpg" alt="January Detox" />
+                <span class="event-tag new">✨ Coming Soon</span>
+              </div>
+              <div class="event-content">
+                <div class="event-meta">
+                  <span><i class="fas fa-calendar"></i> Januari 2026</span>
+                </div>
+                <h5 class="event-title">January Wellness Detox Program</h5>
+                <p class="event-description">
+                  Program detox dan wellness setelah liburan. Termasuk healthy
+                  meals, yoga sessions, dan spa treatments.
+                </p>
+                <div class="event-price-inline">
+                  <span class="price">Rp 8.500.000</span>
+                  <span class="note">3D2N package</span>
+                </div>
+                <a
+                  href="#booking"
+                  class="btn btn-sm btn-luxury mt-2"
+                  onclick="selectEvent('wellness')"
+                  >Reservasi</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Event 8: Valentine Preview -->
+          <div class="col-12" data-aos="fade-up">
+            <div class="event-banner">
+              <div class="event-banner-bg">
+                <img
+                  src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=1200"
+                  alt="Valentine Preview"
+                />
+              </div>
+              <div class="event-banner-content">
+                <span class="event-tag upcoming">💕 Coming in February</span>
+                <h3>Valentine's Day Special 2026</h3>
+                <p>
+                  Romantic dinner, couple spa, dan rose petal turndown service.
+                  Pre-book sekarang dan dapatkan early bird discount 15%!
+                </p>
+                <div class="event-banner-details">
+                  <span><i class="fas fa-calendar"></i> 14 Februari 2026</span>
+                  <span
+                    ><i class="fas fa-tag"></i> Early Bird: Rp
+                    3.500.000/couple</span
+                  >
+                </div>
+                <a
+                  href="#booking"
+                  class="btn btn-luxury mt-3"
+                  onclick="selectEvent('valentine')"
+                >
+                  <i class="fas fa-heart me-2"></i> Reservasi Valentine Package
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- View More Events -->
+        <div class="text-center mt-5" data-aos="fade-up">
+          <a href="#" class="btn btn-outline-luxury btn-lg">
+            <i class="fas fa-calendar-alt me-2"></i> Lihat Semua Event
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MEMBERSHIP PREVIEW SECTION ==================== -->
+    <section id="membershipPreview" class="section-padding bg-luxury-gradient">
+      <div class="container">
+        <div class="row align-items-center">
+          <!-- Content Column -->
+          <div class="col-lg-6" data-aos="fade-right">
+            <span class="section-subtitle text-gold">LILIATH REWARDS</span>
+            <h2 class="section-title text-white">
+              Dapatkan Lebih Banyak Keuntungan
+            </h2>
+            <p class="text-white-80 mb-4">
+              Bergabunglah dengan program membership kami dan nikmati berbagai
+              keuntungan eksklusif:
+            </p>
+
+            <div class="membership-benefits-list">
+              <div class="benefit-item-preview">
+                <i class="fas fa-check-circle text-gold"></i>
+                <span class="text-white"
+                  >Voucher Welcome 5% untuk member baru</span
+                >
+              </div>
+              <div class="benefit-item-preview">
+                <i class="fas fa-check-circle text-gold"></i>
+                <span class="text-white">Kumpulkan poin setiap pemesanan</span>
+              </div>
+              <div class="benefit-item-preview">
+                <i class="fas fa-check-circle text-gold"></i>
+                <span class="text-white">Multiplier poin hingga 3x lipat</span>
+              </div>
+              <div class="benefit-item-preview">
+                <i class="fas fa-check-circle text-gold"></i>
+                <span class="text-white"
+                  >Voucher eksklusif berdasarkan spending</span
+                >
+              </div>
+              <div class="benefit-item-preview">
+                <i class="fas fa-check-circle text-gold"></i>
+                <span class="text-white">Akses prioritas dan room upgrade</span>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <a href="membership.html" class="btn btn-luxury me-2">
+                Pelajari Selengkapnya
+              </a>
+              <button
+                class="btn btn-outline-luxury-light"
+                onclick="showLoginModal()"
+                id="joinNowBtn"
+              >
+                Gabung Sekarang
+              </button>
+            </div>
+          </div>
+
+          <!-- Tier Cards Column -->
+          <div class="col-lg-6" data-aos="fade-left">
+            <div class="tier-preview-cards">
+              <div class="tier-mini bronze">
+                <i class="fas fa-medal"></i> Bronze
+              </div>
+              <div class="tier-mini silver">
+                <i class="fas fa-medal"></i> Silver
+              </div>
+              <div class="tier-mini gold">
+                <i class="fas fa-crown"></i> Gold
+              </div>
+              <div class="tier-mini platinum">
+                <i class="fas fa-gem"></i> Platinum
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== REVIEWS SECTION ==================== -->
+    <section id="reviews" class="section-padding">
+      <div class="container">
+        <div class="section-header text-center" data-aos="fade-up">
+          <span class="section-subtitle">TESTIMONI</span>
+          <h2 class="section-title">Review Tamu Kami</h2>
+        </div>
+
+        <div class="row g-4">
+          <!-- Review 1 -->
+          <div class="col-md-4" data-aos="fade-up">
+            <div class="review-card">
+              <div class="review-header">
+                <img
+                  src="https://randomuser.me/api/portraits/men/32.jpg"
+                  alt="User"
+                  class="review-avatar"
+                />
+                <div>
+                  <h6 class="review-name">John Doe</h6>
+                  <div class="review-stars">★★★★★</div>
+                </div>
+              </div>
+              <p class="review-text">
+                "Pengalaman terbaik! Kamar mewah dan pelayanan top-notch. Sistem
+                membership-nya juga sangat menguntungkan!"
+              </p>
+              <span class="review-tier">Gold Member</span>
+            </div>
+          </div>
+
+          <!-- Review 2 -->
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="review-card">
+              <div class="review-header">
+                <img
+                  src="https://randomuser.me/api/portraits/women/44.jpg"
+                  alt="User"
+                  class="review-avatar"
+                />
+                <div>
+                  <h6 class="review-name">Jane Smith</h6>
+                  <div class="review-stars">★★★★★</div>
+                </div>
+              </div>
+              <p class="review-text">
+                "Spa-nya luar biasa! Poin yang terkumpul bisa ditukar spa
+                treatment gratis. Pasti kembali lagi!"
+              </p>
+              <span class="review-tier">Platinum Member</span>
+            </div>
+          </div>
+
+          <!-- Review 3 -->
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="review-card">
+              <div class="review-header">
+                <img
+                  src="https://randomuser.me/api/portraits/men/67.jpg"
+                  alt="User"
+                  class="review-avatar"
+                />
+                <div>
+                  <h6 class="review-name">Alex Johnson</h6>
+                  <div class="review-stars">★★★★★</div>
+                </div>
+              </div>
+              <p class="review-text">
+                "Lokasi strategis, makanan enak. Voucher dari membership sangat
+                membantu untuk business trip!"
+              </p>
+              <span class="review-tier">Silver Member</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BOOKING SECTION ==================== -->
+    <section id="booking" class="section-padding bg-light">
+      <div class="container">
+        <div class="section-header text-center" data-aos="fade-up">
+          <span class="section-subtitle">RESERVASI</span>
+          <h2 class="section-title">Pesan Kamar & Event Anda</h2>
+        </div>
+
+        <!-- Login Reminder -->
+        <div class="login-reminder mb-4" id="loginReminder" data-aos="fade-up">
+          <div class="alert alert-gold">
+            <div
+              class="d-flex align-items-center justify-content-between flex-wrap gap-3"
+            >
+              <div>
+                <i class="fas fa-gift me-2"></i>
+                <strong>Belum login?</strong> Login sekarang untuk mendapatkan
+                voucher WELCOME5 (diskon 5%) dan mulai kumpulkan poin!
+              </div>
+              <button class="btn btn-sm btn-dark" onclick="showLoginModal()">
+                Login
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-lg-10">
+            <div class="booking-form" data-aos="fade-up">
+              <form id="reservationForm">
+                <div class="row g-4">
+                  <!-- ========== PERSONAL INFO ========== -->
+                  <div class="col-12">
+                    <h5 class="form-section-title">
+                      <i class="fas fa-user me-2"></i>Informasi Tamu
+                    </h5>
+                  </div>
+
+                  <div class="col-md-4">
+                    <label class="form-label">Nama Lengkap *</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="guestName"
+                      required
+                    />
+                  </div>
+
+                  <div class="col-md-4">
+                    <label class="form-label">Email *</label>
+                    <input
+                      type="email"
+                      class="form-control"
+                      id="guestEmail"
+                      required
+                    />
+                  </div>
+
+                  <div class="col-md-4">
+                    <label class="form-label">No. Telepon *</label>
+                    <input
+                      type="tel"
+                      class="form-control"
+                      id="guestPhone"
+                      required
+                    />
+                  </div>
+
+                  <!-- ========== ROOM SELECTION ========== -->
+                  <div class="col-12 mt-4">
+                    <h5 class="form-section-title">
+                      <i class="fas fa-bed me-2"></i>Pilihan Kamar
+                    </h5>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label">Tipe Kamar *</label>
+                    <select class="form-select" id="roomType" required>
+                      <option value="">Pilih Tipe Kamar</option>
+                      <optgroup label="🏠 Deluxe (Lantai 5-12)">
+                        <option value="Deluxe Room" data-price="850000">
+                          Deluxe Room - Rp 850.000/malam
+                        </option>
+                        <option value="Deluxe Twin" data-price="900000">
+                          Deluxe Twin - Rp 900.000/malam
+                        </option>
+                        <option value="Superior Deluxe" data-price="1100000">
+                          Superior Deluxe - Rp 1.100.000/malam
+                        </option>
+                      </optgroup>
+                      <optgroup label="⭐ Executive (Lantai 12-20)">
+                        <option value="Executive Suite" data-price="1500000">
+                          Executive Suite - Rp 1.500.000/malam
+                        </option>
+                        <option value="Executive Family" data-price="2200000">
+                          Executive Family - Rp 2.200.000/malam
+                        </option>
+                        <option value="Junior Suite" data-price="1800000">
+                          Junior Suite - Rp 1.800.000/malam
+                        </option>
+                        <option value="Honeymoon Suite" data-price="2800000">
+                          Honeymoon Suite - Rp 2.800.000/malam
+                        </option>
+                      </optgroup>
+                      <optgroup label="👑 Presidential (Lantai 20-25)">
+                        <option value="Presidential Suite" data-price="3500000">
+                          Presidential Suite - Rp 3.500.000/malam
+                        </option>
+                        <option value="Royal Presidential" data-price="5500000">
+                          Royal Presidential - Rp 5.500.000/malam
+                        </option>
+                        <option value="Ambassador Suite" data-price="4500000">
+                          Ambassador Suite - Rp 4.500.000/malam
+                        </option>
+                      </optgroup>
+                      <optgroup label="💎 Penthouse (Lantai 28-30)">
+                        <option value="Sky Penthouse" data-price="15000000">
+                          Sky Penthouse - Rp 15.000.000/malam
+                        </option>
+                        <option value="Royal Penthouse" data-price="35000000">
+                          Royal Penthouse - Rp 35.000.000/malam
+                        </option>
+                      </optgroup>
+                    </select>
+                    <a
+                      href="rooms.html"
+                      class="small text-gold mt-1 d-inline-block"
+                    >
+                      <i class="fas fa-info-circle me-1"></i>Lihat detail semua
+                      kamar
+                    </a>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label">Jumlah Tamu *</label>
+                    <input
+                      type="number"
+                      class="form-control"
+                      id="guestCount"
+                      min="1"
+                      max="10"
+                      value="2"
+                      required
+                    />
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label">Check-in *</label>
+                    <input
+                      type="date"
+                      class="form-control"
+                      id="checkinDate"
+                      required
+                    />
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label">Check-out *</label>
+                    <input
+                      type="date"
+                      class="form-control"
+                      id="checkoutDate"
+                      required
+                    />
+                  </div>
+
+                  <!-- Special Request -->
+                  <div class="col-12">
+                    <label class="form-label">Permintaan Khusus</label>
+                    <textarea
+                      class="form-control"
+                      id="specialRequest"
+                      rows="2"
+                      placeholder="Contoh: Kamar lantai tinggi, extra pillow, dll"
+                    ></textarea>
+                  </div>
+
+                  <!-- ========== ADD-ONS (EXPERIENCES) ========== -->
+                  <div class="col-12 mt-4">
+                    <h5 class="form-section-title">
+                      <i class="fas fa-plus-circle me-2"></i>Tambahan Pengalaman
+                      (Opsional)
+                    </h5>
+                  </div>
+
+                  <div class="col-12">
+                    <div class="addons-grid">
+                      <div class="addon-item">
+                        <input
+                          class="addon-checkbox"
+                          type="checkbox"
+                          value="150000"
+                          id="expYoga"
+                          data-name="Sunrise Yoga"
+                        />
+                        <label for="expYoga">
+                          <span class="addon-icon">🧘</span>
+                          <span class="addon-name">Sunrise Yoga</span>
+                          <span class="addon-price">Rp 150.000</span>
+                        </label>
+                      </div>
+
+                      <div class="addon-item">
+                        <input
+                          class="addon-checkbox"
+                          type="checkbox"
+                          value="500000"
+                          id="expSpa"
+                          data-name="Couple Spa"
+                        />
+                        <label for="expSpa">
+                          <span class="addon-icon">💆</span>
+                          <span class="addon-name">Couple Spa</span>
+                          <span class="addon-price">Rp 500.000</span>
+                        </label>
+                      </div>
+
+                      <div class="addon-item">
+                        <input
+                          class="addon-checkbox"
+                          type="checkbox"
+                          value="750000"
+                          id="expCar"
+                          data-name="City Tour"
+                        />
+                        <label for="expCar">
+                          <span class="addon-icon">🚗</span>
+                          <span class="addon-name">City Tour</span>
+                          <span class="addon-price">Rp 750.000</span>
+                        </label>
+                      </div>
+
+                      <div class="addon-item">
+                        <input
+                          class="addon-checkbox"
+                          type="checkbox"
+                          value="350000"
+                          id="expDinner"
+                          data-name="Romantic Dinner"
+                        />
+                        <label for="expDinner">
+                          <span class="addon-icon">🍽️</span>
+                          <span class="addon-name">Romantic Dinner</span>
+                          <span class="addon-price">Rp 350.000</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- ========== EVENT ADD-ONS ========== -->
+                  <div class="col-12 mt-4">
+                    <h5 class="form-section-title">
+                      <i class="fas fa-calendar-star me-2"></i>Tambahan Event
+                      (Opsional)
+                    </h5>
+                    <p class="text-muted small mb-3">
+                      Tambahkan event spesial ke reservasi Anda
+                    </p>
+                  </div>
+
+                  <div class="col-12">
+                    <div class="event-addons-grid">
+                      <!-- New Year's Eve Gala -->
+                      <div class="event-addon-item">
+                        <input
+                          class="event-addon-checkbox"
+                          type="checkbox"
+                          value="2500000"
+                          id="eventNewyear"
+                          data-name="New Year's Eve Gala Dinner"
+                          data-perperson="true"
+                        />
+                        <label for="eventNewyear">
+                          <div class="event-addon-header">
+                            <span class="event-addon-icon">🎉</span>
+                            <div class="event-addon-info">
+                              <span class="event-addon-name"
+                                >New Year's Eve Gala Dinner 2026</span
+                              >
+                              <span class="event-addon-date"
+                                >31 Desember 2025 | 19:00 WIB</span
+                              >
+                            </div>
+                          </div>
+                          <div class="event-addon-price">
+                            <span class="price">Rp 2.500.000</span>
+                            <span class="per">/orang</span>
+                          </div>
+                          <div class="event-addon-qty">
+                            <label>Jumlah Orang:</label>
+                            <input
+                              type="number"
+                              class="form-control form-control-sm event-qty-input"
+                              id="qtyNewyear"
+                              min="1"
+                              max="20"
+                              value="2"
+                            />
+                          </div>
+                        </label>
+                      </div>
+
+                      <!-- Christmas Celebration -->
+                      <div class="event-addon-item">
+                        <input
+                          class="event-addon-checkbox"
+                          type="checkbox"
+                          value="750000"
+                          id="eventChristmasCheck"
+                          data-name="Christmas Brunch & Dinner"
+                          data-perperson="true"
+                        />
+                        <label for="eventChristmasCheck">
+                          <div class="event-addon-header">
+                            <span class="event-addon-icon">🎄</span>
+                            <div class="event-addon-info">
+                              <span class="event-addon-name"
+                                >Christmas Celebration Brunch & Dinner</span
+                              >
+                              <span class="event-addon-date"
+                                >25 Desember 2025 | 12:00 WIB</span
+                              >
+                            </div>
+                          </div>
+                          <div class="event-addon-price">
+                            <span class="price">Rp 750.000</span>
+                            <span class="per">/orang</span>
+                          </div>
+                          <div class="event-addon-qty">
+                            <label>Jumlah Orang:</label>
+                            <input
+                              type="number"
+                              class="form-control form-control-sm event-qty-input"
+                              id="qtyChristmas"
+                              min="1"
+                              max="20"
+                              value="2"
+                            />
+                          </div>
+                        </label>
+                      </div>
+
+                      <!-- Weekend Jazz Night -->
+                      <div class="event-addon-item">
+                        <input
+                          class="event-addon-checkbox"
+                          type="checkbox"
+                          value="350000"
+                          id="eventJazzCheck"
+                          data-name="Weekend Jazz Night"
+                          data-perperson="true"
+                        />
+                        <label for="eventJazzCheck">
+                          <div class="event-addon-header">
+                            <span class="event-addon-icon">🎷</span>
+                            <div class="event-addon-info">
+                              <span class="event-addon-name"
+                                >Weekend Jazz Night</span
+                              >
+                              <span class="event-addon-date"
+                                >Setiap Sabtu | 20:00 WIB</span
+                              >
+                            </div>
+                          </div>
+                          <div class="event-addon-price">
+                            <span class="price">Rp 350.000</span>
+                            <span class="per">/orang (incl. 2 cocktails)</span>
+                          </div>
+                          <div class="event-addon-qty">
+                            <label>Jumlah Orang:</label>
+                            <input
+                              type="number"
+                              class="form-control form-control-sm event-qty-input"
+                              id="qtyJazz"
+                              min="1"
+                              max="10"
+                              value="2"
+                            />
+                          </div>
+                        </label>
+                      </div>
+
+                      <!-- Wine Tasting -->
+                      <div class="event-addon-item">
+                        <input
+                          class="event-addon-checkbox"
+                          type="checkbox"
+                          value="1200000"
+                          id="eventWineCheck"
+                          data-name="Premium Wine Tasting Night"
+                          data-perperson="true"
+                        />
+                        <label for="eventWineCheck">
+                          <div class="event-addon-header">
+                            <span class="event-addon-icon">🍷</span>
+                            <div class="event-addon-info">
+                              <span class="event-addon-name"
+                                >Premium Wine Tasting Night</span
+                              >
+                              <span class="event-addon-date"
+                                >20 Desember 2025 | 19:00 WIB</span
+                              >
+                            </div>
+                          </div>
+                          <div class="event-addon-price">
+                            <span class="price">Rp 1.200.000</span>
+                            <span class="per">/orang</span>
+                          </div>
+                          <div class="event-addon-qty">
+                            <label>Jumlah Orang:</label>
+                            <input
+                              type="number"
+                              class="form-control form-control-sm event-qty-input"
+                              id="qtyWine"
+                              min="1"
+                              max="10"
+                              value="2"
+                            />
+                          </div>
+                        </label>
+                      </div>
+
+                      <!-- Holiday Spa -->
+                      <div class="event-addon-item">
+                        <input
+                          class="event-addon-checkbox"
+                          type="checkbox"
+                          value="1400000"
+                          id="eventSpaPkgCheck"
+                          data-name="Holiday Spa Retreat Package"
+                          data-perperson="false"
+                        />
+                        <label for="eventSpaPkgCheck">
+                          <div class="event-addon-header">
+                            <span class="event-addon-icon">💆‍♀️</span>
+                            <div class="event-addon-info">
+                              <span class="event-addon-name"
+                                >Holiday Spa Retreat Package</span
+                              >
+                              <span class="event-addon-date"
+                                >Desember 2025 | Promo 30% OFF</span
+                              >
+                            </div>
+                          </div>
+                          <div class="event-addon-price">
+                            <span class="price-old">Rp 2.000.000</span>
+                            <span class="price">Rp 1.400.000</span>
+                          </div>
+                        </label>
+                      </div>
+
+                      <!-- Valentine Package (Pre-order) -->
+                      <div class="event-addon-item">
+                        <input
+                          class="event-addon-checkbox"
+                          type="checkbox"
+                          value="3500000"
+                          id="eventValentineCheck"
+                          data-name="Valentine's Day Special 2026"
+                          data-perperson="false"
+                        />
+                        <label for="eventValentineCheck">
+                          <div class="event-addon-header">
+                            <span class="event-addon-icon">💕</span>
+                            <div class="event-addon-info">
+                              <span class="event-addon-name"
+                                >Valentine's Day Special 2026</span
+                              >
+                              <span class="event-addon-date"
+                                >14 Februari 2026 | Early Bird</span
+                              >
+                            </div>
+                            <span class="event-addon-badge">PRE-ORDER</span>
+                          </div>
+                          <div class="event-addon-price">
+                            <span class="price">Rp 3.500.000</span>
+                            <span class="per">/couple</span>
+                          </div>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- ========== VOUCHER ========== -->
+                  <div class="col-12 mt-4">
+                    <h5 class="form-section-title">
+                      <i class="fas fa-ticket-alt me-2"></i>Kode Voucher
+                    </h5>
+                  </div>
+
+                  <div class="col-md-8">
+                    <div class="input-group">
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="voucherInput"
+                        placeholder="Masukkan kode voucher"
+                      />
+                      <button
+                        class="btn btn-outline-luxury"
+                        type="button"
+                        onclick="applyVoucher()"
+                      >
+                        <i class="fas fa-tag me-1"></i> Terapkan
+                      </button>
+                    </div>
+                    <small id="voucherStatus" class="text-muted">
+                      Login untuk mendapatkan voucher eksklusif!
+                    </small>
+                  </div>
+
+                  <div class="col-md-4">
+                    <div id="availableVouchersSection" style="display: none">
+                      <label class="form-label small">Voucher Tersedia:</label>
+                      <div
+                        id="availableVouchersList"
+                        class="d-flex flex-wrap gap-2"
+                      ></div>
+                    </div>
+                  </div>
+
+                  <!-- ========== REWARDS SELECTION (NEW!) ========== -->
+                  <div class="col-12 mt-4">
+                    <h5 class="form-section-title">
+                      <i class="fas fa-gift me-2"></i>Gunakan Reward (Opsional)
+                    </h5>
+                  </div>
+
+                  <div class="col-12">
+                    <div id="availableRewardsContainer">
+                      <!-- Rewards will be rendered here by JS -->
+                    </div>
+                  </div>
+
+                  <!-- ========== PRICE SUMMARY ========== -->
+                  <div class="col-12 mt-4">
+                    <div class="price-summary">
+                      <h5 class="mb-3">
+                        <i class="fas fa-receipt me-2"></i>Ringkasan Harga
+                      </h5>
+                      <div class="price-breakdown">
+                        <div class="price-row">
+                          <span>Harga Kamar</span>
+                          <span id="roomPriceDisplay">Rp 0</span>
+                        </div>
+                        <div
+                          class="price-row"
+                          id="addonsRow"
+                          style="display: none"
+                        >
+                          <span>Tambahan Pengalaman</span>
+                          <span id="addonsPrice">Rp 0</span>
+                        </div>
+                        <div
+                          class="price-row"
+                          id="eventsRow"
+                          style="display: none"
+                        >
+                          <span>Tambahan Event</span>
+                          <span id="eventsPrice">Rp 0</span>
+                        </div>
+                        <div
+                          class="price-row discount-row"
+                          id="discountRow"
+                          style="display: none"
+                        >
+                          <span id="discountLabel">Diskon Voucher</span>
+                          <span class="text-success" id="discountAmount"
+                            >- Rp 0</span
+                          >
+                        </div>
+                        <!-- REWARD DISCOUNT ROW -->
+                        <div
+                          class="price-row reward-row"
+                          id="rewardDiscountRow"
+                          style="display: none"
+                        >
+                          <span id="rewardDiscountLabel">
+                            <i class="fas fa-gift me-1"></i>Potongan Reward
+                          </span>
+                          <span class="text-success" id="rewardDiscountAmount"
+                            >- Rp 0</span
+                          >
+                        </div>
+                        <div class="price-row total-row">
+                          <span>
+                            <strong>Total</strong>
+                            <small id="nightsInfo">(0 malam)</small>
+                          </span>
+                          <span class="total-price" id="totalPrice">Rp 0</span>
+                        </div>
+                      </div>
+
+                      <!-- Points Info (untuk member) -->
+                      <div
+                        class="points-info-row"
+                        id="pointsPreviewSection"
+                        style="display: none"
+                      >
+                        <div
+                          class="d-flex justify-content-between align-items-center"
+                        >
+                          <div>
+                            <i class="fas fa-coins text-warning me-2"></i>
+                            <span>Poin yang Akan Didapat</span>
+                            <small class="text-muted ms-2">
+                              (Tier: <span id="userTierDisplay">Bronze</span> |
+                              Multiplier: <span id="pointsMultiplier">1x</span>)
+                            </small>
+                          </div>
+                          <span class="text-gold fw-bold" id="pointsEarned"
+                            >+0 Poin</span
+                          >
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- ========== SUBMIT BUTTON ========== -->
+                  <div class="col-12">
+                    <button type="submit" class="btn btn-luxury w-100 btn-lg">
+                      <i class="fas fa-check-circle me-2"></i> Konfirmasi
+                      Reservasi
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section id="contact" class="section-padding">
+      <div class="container">
+        <div class="section-header text-center" data-aos="fade-up">
+          <span class="section-subtitle">HUBUNGI KAMI</span>
+          <h2 class="section-title">Kontak & Lokasi</h2>
+        </div>
+
+        <div class="row mt-5 align-items-center">
+          <!-- Contact Info -->
+          <div class="col-lg-6 mb-4" data-aos="fade-right">
+            <div class="contact-info">
+              <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <div>
+                  <h5>Alamat</h5>
+                  <p>
+                    Jl. Pangeran Jayakarta No. 88<br />
+                    Jakarta Selatan, 12190
+                  </p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <div>
+                  <h5>Telepon</h5>
+                  <p>021-5555-6666</p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <i class="fab fa-whatsapp"></i>
+                <div>
+                  <h5>WhatsApp</h5>
+                  <p>+62 812-3456-7890</p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <div>
+                  <h5>Email</h5>
+                  <p>reservation@hotelliliath.com</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Map -->
+          <div class="col-lg-6 mb-4" data-aos="fade-left">
+            <div class="map-container">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.2887956319344!2d106.82493431476889!3d-6.224809495499088!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3e945e34b9d%3A0x5371bf2e8a5c8c1b!2sJakarta!5e0!3m2!1sen!2sid!4v1234567890123!5m2!1sen!2sid"
+                width="100%"
+                height="350"
+                style="border: 0; border-radius: 20px"
+                allowfullscreen=""
+                loading="lazy"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONFIRMATION PAGE (Hidden) ==================== -->
+    <section
+      id="confirmationPage"
+      class="section-padding"
+      style="display: none"
+    >
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="confirmation-card">
+              <div class="confirmation-icon">
+                <i class="fas fa-check-circle"></i>
+              </div>
+              <h2 class="text-center mb-4">Reservasi Berhasil!</h2>
+              <p class="text-center text-muted mb-4">
+                Detail reservasi telah dikirim ke email Anda.
+              </p>
+
+              <!-- Points Earned Banner -->
+              <div
+                class="points-earned-banner"
+                id="pointsEarnedBanner"
+                style="display: none"
+              >
+                <i class="fas fa-coins fa-2x text-warning mb-2"></i>
+                <h4>
+                  Selamat! Anda mendapatkan
+                  <span id="earnedPointsDisplay">0</span> Poin!
+                </h4>
+                <p class="mb-0">
+                  Total poin Anda sekarang:
+                  <strong id="newTotalPoints">0</strong> Poin
+                </p>
+              </div>
+
+              <!-- Voucher Unlocked Banner -->
+              <div
+                class="voucher-unlocked-banner"
+                id="voucherUnlockedBanner"
+                style="display: none"
+              >
+                <i class="fas fa-gift fa-2x text-success mb-2"></i>
+                <h4>🎉 Voucher Baru Terbuka!</h4>
+                <p id="unlockedVoucherText"></p>
+              </div>
+
+              <!-- Booking Details -->
+              <div class="booking-details">
+                <h4 class="mb-3">Detail Reservasi</h4>
+
+                <div class="detail-row">
+                  <span class="detail-label">Kode Booking:</span>
+                  <span
+                    class="detail-value fw-bold text-gold"
+                    id="conf-booking-code"
+                  ></span>
+                </div>
+
+                <div class="detail-row">
+                  <span class="detail-label">Nama Tamu:</span>
+                  <span class="detail-value" id="conf-guest-name"></span>
+                </div>
+
+                <div class="detail-row">
+                  <span class="detail-label">Email:</span>
+                  <span class="detail-value" id="conf-email"></span>
+                </div>
+
+                <div class="detail-row">
+                  <span class="detail-label">No. Telepon:</span>
+                  <span class="detail-value" id="conf-phone"></span>
+                </div>
+
+                <div class="detail-row">
+                  <span class="detail-label">Tipe Kamar:</span>
+                  <span class="detail-value" id="conf-room-type"></span>
+                </div>
+
+                <div class="detail-row">
+                  <span class="detail-label">Nomor Kamar:</span>
+                  <span class="detail-value" id="conf-room-number"></span>
+                </div>
+
+                <div class="detail-row">
+                  <span class="detail-label">Lantai:</span>
+                  <span class="detail-value" id="conf-floor"></span>
+                </div>
+
+                <div class="detail-row">
+                  <span class="detail-label">Check-in:</span>
+                  <span class="detail-value" id="conf-checkin"></span>
+                </div>
+
+                <div class="detail-row">
+                  <span class="detail-label">Check-out:</span>
+                  <span class="detail-value" id="conf-checkout"></span>
+                </div>
+
+                <div class="detail-row">
+                  <span class="detail-label">Jumlah Malam:</span>
+                  <span class="detail-value" id="conf-nights"></span>
+                </div>
+
+                <div class="detail-row">
+                  <span class="detail-label">Jumlah Tamu:</span>
+                  <span class="detail-value" id="conf-guests"></span>
+                </div>
+
+                <div
+                  class="detail-row"
+                  id="conf-addons-row"
+                  style="display: none"
+                >
+                  <span class="detail-label">Tambahan:</span>
+                  <span class="detail-value" id="conf-addons"></span>
+                </div>
+
+                <div
+                  class="detail-row"
+                  id="conf-events-row"
+                  style="display: none"
+                >
+                  <span class="detail-label">Event yang Dipesan:</span>
+                  <span class="detail-value" id="conf-events"></span>
+                </div>
+
+                <div
+                  class="detail-row"
+                  id="conf-voucher-row"
+                  style="display: none"
+                >
+                  <span class="detail-label">Voucher:</span>
+                  <span class="detail-value" id="conf-voucher"></span>
+                </div>
+
+                <div
+                  class="detail-row"
+                  id="conf-rewards-row"
+                  style="display: none"
+                >
+                  <span class="detail-label">Reward Digunakan:</span>
+                  <span class="detail-value" id="conf-rewards"></span>
+                </div>
+
+                <div class="detail-row special">
+                  <span class="detail-label">Total Harga:</span>
+                  <span class="detail-value" id="conf-total-price"></span>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="text-center mt-4">
+                <button
+                  class="btn btn-luxury me-2"
+                  onclick="printConfirmation()"
+                >
+                  <i class="fas fa-print me-2"></i> Cetak
+                </button>
+                <button class="btn btn-outline-luxury" onclick="backToHome()">
+                  <i class="fas fa-home me-2"></i> Beranda
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+      <div class="container">
+        <div class="row">
+          <!-- Brand Column -->
+          <div class="col-lg-4 mb-4">
+            <h3 class="footer-brand">
+              <span class="brand-icon">✦</span> LILIATH
+            </h3>
+            <p>
+              Hotel mewah di jantung Jakarta dengan standar pelayanan tertinggi.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+
+          <!-- Menu Column -->
+          <div class="col-lg-2 col-md-4 mb-4">
+            <h5 class="footer-title">Menu</h5>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="rooms.html">Kamar</a></li>
+              <li><a href="membership.html">Membership</a></li>
+              <li><a href="#booking">Reservasi</a></li>
+            </ul>
+          </div>
+
+          <!-- Facilities Column -->
+          <div class="col-lg-2 col-md-4 mb-4">
+            <h5 class="footer-title">Fasilitas</h5>
+            <ul class="footer-links">
+              <li><a href="#">Spa & Wellness</a></li>
+              <li><a href="#">Restaurant</a></li>
+              <li><a href="#">Pool & Gym</a></li>
+              <li><a href="#">Meeting Room</a></li>
+            </ul>
+          </div>
+
+          <!-- Newsletter Column -->
+          <div class="col-lg-4 col-md-4 mb-4">
+            <h5 class="footer-title">Newsletter</h5>
+            <p>Dapatkan penawaran spesial dari kami</p>
+            <form class="newsletter-form">
+              <input type="email" placeholder="Email Anda" />
+              <button type="submit">
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2025 Hotel Liliath. All Rights Reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ==================== MODALS ==================== -->
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content modal-luxury">
+          <div class="modal-header border-0">
+            <h5 class="modal-title">
+              <i class="fas fa-user-circle me-2"></i>Login Member
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body text-center py-4">
+            <div class="login-illustration">
+              <i class="fas fa-hotel fa-4x text-gold mb-3"></i>
+            </div>
+            <h4>Selamat Datang di Liliath</h4>
+            <p class="text-muted mb-4">
+              Login untuk mendapatkan voucher eksklusif dan mulai kumpulkan
+              poin!
+            </p>
+
+            <div class="login-benefits mb-4">
+              <div class="benefit-item">
+                <i class="fas fa-check-circle text-success"></i> Voucher Welcome
+                5%
+              </div>
+              <div class="benefit-item">
+                <i class="fas fa-check-circle text-success"></i> Kumpulkan Poin
+                Setiap Booking
+              </div>
+              <div class="benefit-item">
+                <i class="fas fa-check-circle text-success"></i> Tukar Poin
+                untuk Rewards
+              </div>
+              <div class="benefit-item">
+                <i class="fas fa-check-circle text-success"></i> Birthday
+                Surprise
+              </div>
+            </div>
+
+            <button
+              class="btn btn-google btn-lg w-100"
+              onclick="loginWithGoogle()"
+            >
+              <img
+                src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                alt="Google"
+                class="me-2"
+                style="width: 20px"
+              />
+              Masuk dengan Google
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal fade" id="profileModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content modal-luxury">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              <i class="fas fa-user me-2"></i>Profil Saya
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="row">
+              <!-- Profile Sidebar -->
+              <div class="col-md-4 text-center border-end">
+                <img
+                  id="profileAvatar"
+                  src=""
+                  alt="Avatar"
+                  class="rounded-circle mb-3 profile-avatar"
+                />
+                <h5 id="profileName">User</h5>
+                <p class="text-muted small" id="profileEmail">user@email.com</p>
+                <div class="member-tier-badge" id="profileTierBadge">
+                  Bronze
+                </div>
+              </div>
+
+              <!-- Profile Content -->
+              <div class="col-md-8">
+                <div class="profile-stats">
+                  <div class="stat-card">
+                    <i class="fas fa-coins"></i>
+                    <div>
+                      <h3 id="profilePoints">0</h3>
+                      <p>Total Poin</p>
+                    </div>
+                  </div>
+                  <div class="stat-card">
+                    <i class="fas fa-bed"></i>
+                    <div>
+                      <h3 id="profileBookings">0</h3>
+                      <p>Total Booking</p>
+                    </div>
+                  </div>
+                  <div class="stat-card">
+                    <i class="fas fa-wallet"></i>
+                    <div>
+                      <h3 id="profileSpending">Rp 0</h3>
+                      <p>Total Spending</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Tier Progress -->
+                <div class="tier-progress-card mt-4">
+                  <h6>
+                    <i class="fas fa-chart-line me-2"></i>Progress ke Tier
+                    Berikutnya
+                  </h6>
+                  <div class="progress">
+                    <div
+                      class="progress-bar bg-gold"
+                      id="tierProgressBar"
+                      style="width: 0%"
+                    ></div>
+                  </div>
+                  <small id="tierProgressText"
+                    >0 / 1000 poin untuk Silver</small
+                  >
+                </div>
+
+                <!-- Spending Progress -->
+                <div class="spending-progress-card mt-3">
+                  <h6>
+                    <i class="fas fa-gift me-2"></i>Progress Voucher Eksklusif
+                  </h6>
+                  <div class="progress">
+                    <div
+                      class="progress-bar bg-success"
+                      id="spendingProgressBar"
+                      style="width: 0%"
+                    ></div>
+                  </div>
+                  <small id="spendingProgressText">
+                    Rp 0 / Rp 5.000.000 untuk unlock voucher LOYAL15
+                  </small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- My Vouchers Modal -->
+    <div class="modal fade" id="myVouchersModal" tabindex="-1">
+      <div
+        class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable"
+      >
+        <div class="modal-content modal-luxury">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              <i class="fas fa-ticket-alt me-2"></i>Voucher Saya
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div id="vouchersList" class="vouchers-grid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Booking History Modal -->
+    <div class="modal fade" id="bookingHistoryModal" tabindex="-1">
+      <div
+        class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable"
+      >
+        <div class="modal-content modal-luxury">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              <i class="fas fa-history me-2"></i>Riwayat Booking
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div id="bookingHistoryList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Points Modal - SAMA DENGAN ROOMS -->
+    <div class="modal fade" id="pointsModal" tabindex="-1">
+      <div
+        class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable"
+      >
+        <div class="modal-content modal-luxury">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              <i class="fas fa-coins me-2"></i>Poin Saya
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <!-- Points Summary Section -->
+            <div class="points-summary-card mb-4">
+              <div class="row align-items-center">
+                <div class="col-md-5">
+                  <div class="saldo-poin-section">
+                    <div class="saldo-icon">
+                      <i class="fas fa-coins"></i>
+                    </div>
+                    <div class="saldo-info">
+                      <span class="saldo-label">SALDO POIN</span>
+                      <span class="saldo-value" id="modalSaldoPoin">0</span>
+                      <span class="saldo-sublabel"
+                        >Dapat ditukarkan dengan reward</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-7">
+                  <div class="points-stats-list">
+                    <div class="stat-row">
+                      <div class="stat-icon trophy">
+                        <i class="fas fa-trophy"></i>
+                      </div>
+                      <div class="stat-info">
+                        <span class="stat-value" id="modalLifetimePoin">0</span>
+                        <span class="stat-label">Lifetime Poin</span>
+                      </div>
+                    </div>
+                    <div class="stat-row">
+                      <div class="stat-icon tier">
+                        <i class="fas fa-medal"></i>
+                      </div>
+                      <div class="stat-info">
+                        <span class="stat-value" id="modalTierName"
+                          >Bronze</span
+                        >
+                        <span class="stat-label">Tier Anda</span>
+                      </div>
+                    </div>
+                    <div class="stat-row">
+                      <div class="stat-icon multiplier">
+                        <i class="fas fa-times"></i>
+                      </div>
+                      <div class="stat-info">
+                        <span class="stat-value" id="modalMultiplier">1x</span>
+                        <span class="stat-label">Multiplier</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="tier-info-notice">
+                <i class="fas fa-shield-alt"></i>
+                <span
+                  >Tier ditentukan oleh <strong>Lifetime Poin</strong>. Menukar
+                  poin tidak akan menurunkan tier Anda.</span
+                >
+              </div>
+            </div>
+
+            <!-- Tabs -->
+            <ul class="nav nav-tabs points-tabs mb-4" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link active"
+                  data-bs-toggle="tab"
+                  data-bs-target="#tabTukarPoin"
+                  type="button"
+                >
+                  <i class="fas fa-exchange-alt me-2"></i>Tukar Poin
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link"
+                  data-bs-toggle="tab"
+                  data-bs-target="#tabRewardSaya"
+                  type="button"
+                >
+                  <i class="fas fa-box-open me-2"></i>Reward Saya
+                  <span
+                    class="reward-count-badge"
+                    id="rewardCountBadge"
+                    style="display: none"
+                    >0</span
+                  >
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link"
+                  data-bs-toggle="tab"
+                  data-bs-target="#tabRiwayat"
+                  type="button"
+                >
+                  <i class="fas fa-history me-2"></i>Riwayat
+                </button>
+              </li>
+            </ul>
+
+            <!-- Tab Content -->
+            <div class="tab-content">
+              <div
+                class="tab-pane fade show active"
+                id="tabTukarPoin"
+                role="tabpanel"
+              >
+                <div id="rewardsCatalogContainer"></div>
+              </div>
+              <div class="tab-pane fade" id="tabRewardSaya" role="tabpanel">
+                <div id="myRewardsContainer"></div>
+              </div>
+              <div class="tab-pane fade" id="tabRiwayat" role="tabpanel">
+                <div id="pointsHistoryContainer"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

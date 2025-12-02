@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kamar & Suite - Hotel Liliath</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="rooms.css" />
+
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  </head>
+  <body class="page-rooms">
+    <!-- Navigation -->
+    <nav
+      class="navbar navbar-expand-lg navbar-dark fixed-top scrolled"
+      id="mainNav"
+    >
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <span class="brand-icon">✦</span> LILIATH
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#about">Tentang</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="rooms.html">Kamar</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#facilities">Fasilitas</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="membership.html">Membership</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#contact">Kontak</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link btn-book" href="index.html#booking"
+                >Reservasi</a
+              >
+            </li>
+
+            <li class="nav-item" id="guestMenu">
+              <button
+                class="btn btn-outline-light btn-sm ms-3"
+                onclick="showLoginModal()"
+              >
+                <i class="fas fa-user me-1"></i> Login
+              </button>
+            </li>
+
+            <li class="nav-item dropdown" id="userMenu" style="display: none">
+              <a
+                class="nav-link dropdown-toggle d-flex align-items-center"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+              >
+                <img
+                  id="userAvatar"
+                  src=""
+                  alt="Avatar"
+                  class="rounded-circle me-2"
+                  style="width: 32px; height: 32px; object-fit: cover"
+                />
+                <span id="userName">User</span>
+                <span class="user-tier-badge ms-2" id="navTierBadge"
+                  >Bronze</span
+                >
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark">
+                <li class="dropdown-header">
+                  <div class="d-flex align-items-center">
+                    <i class="fas fa-coins text-warning me-2"></i>
+                    <span id="navPoints">0</span> Poin
+                  </div>
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <a class="dropdown-item" href="#" onclick="showProfileModal()"
+                    ><i class="fas fa-user me-2"></i> Profil Saya</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="#"
+                    onclick="showMyVouchersModal()"
+                    ><i class="fas fa-ticket-alt me-2"></i> Voucher Saya</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="#"
+                    onclick="showBookingHistoryModal()"
+                    ><i class="fas fa-history me-2"></i> Riwayat Booking</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="#" onclick="showPointsModal()"
+                    ><i class="fas fa-coins me-2"></i> Poin Saya</a
+                  >
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <a
+                    class="dropdown-item text-danger"
+                    href="#"
+                    onclick="logoutUser()"
+                    ><i class="fas fa-sign-out-alt me-2"></i> Logout</a
+                  >
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="page-header-overlay"></div>
+      <div class="container">
+        <div class="page-header-content" data-aos="fade-up">
+          <h1>Kamar & Suite</h1>
+          <p>
+            250+ kamar tersedia dengan berbagai pilihan tipe untuk kenyamanan
+            Anda
+          </p>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center">
+              <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+              <li class="breadcrumb-item active">Kamar</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- Room Filter -->
+    <section class="room-filter-section py-4 bg-light sticky-top">
+      <div class="container">
+        <div class="room-filter">
+          <button class="filter-btn active" data-filter="all">
+            <i class="fas fa-th-large me-2"></i>Semua
+          </button>
+          <button class="filter-btn" data-filter="deluxe">
+            <i class="fas fa-home me-2"></i>Deluxe
+          </button>
+          <button class="filter-btn" data-filter="executive">
+            <i class="fas fa-star me-2"></i>Executive
+          </button>
+          <button class="filter-btn" data-filter="presidential">
+            <i class="fas fa-crown me-2"></i>Presidential
+          </button>
+          <button class="filter-btn" data-filter="penthouse">
+            <i class="fas fa-gem me-2"></i>Penthouse
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rooms Section -->
+    <section id="rooms" class="section-padding">
+      <div class="container">
+        <div class="row g-4" id="roomsContainer">
+          <!-- ===== DELUXE ROOMS ===== -->
+          <div
+            class="col-lg-4 col-md-6"
+            data-aos="fade-up"
+            data-category="deluxe"
+            id="deluxe"
+          >
+            <div class="room-card">
+              <div class="room-image">
+                <img
+                  src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600"
+                  alt="Deluxe Room"
+                />
+                <span class="room-badge">Deluxe</span>
+                <span class="room-available">42 kamar tersedia</span>
+              </div>
+              <div class="room-content">
+                <h4 class="room-title">Deluxe Room</h4>
+                <div class="room-specs">
+                  <span><i class="fas fa-bed"></i> 1 King Bed</span>
+                  <span><i class="fas fa-ruler-combined"></i> 45m²</span>
+                  <span><i class="fas fa-building"></i> Lt. 5-10</span>
+                </div>
+                <p class="room-description">
+                  Kamar nyaman dengan fasilitas lengkap untuk istirahat sempurna
+                  di tengah kota Jakarta.
+                </p>
+                <div class="room-features">
+                  <span><i class="fas fa-wifi"></i> WiFi</span>
+                  <span><i class="fas fa-coffee"></i> Coffee</span>
+                  <span><i class="fas fa-tv"></i> Smart TV</span>
+                  <span><i class="fas fa-snowflake"></i> AC</span>
+                </div>
+                <div class="room-footer">
+                  <div class="room-price">
+                    <span class="price-amount">Rp 850.000</span>
+                    <span class="price-per">/ malam</span>
+                  </div>
+                  <button
+                    onclick="bookRoom('Deluxe Room')"
+                    class="btn btn-luxury"
+                  >
+                    Pesan
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-4 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="50"
+            data-category="deluxe"
+          >
+            <div class="room-card">
+              <div class="room-image">
+                <img
+                  src="https://images.unsplash.com/photo-1595576508898-0ad5c879a061?w=600"
+                  alt="Deluxe Twin"
+                />
+                <span class="room-badge">Deluxe</span>
+                <span class="room-available">28 kamar tersedia</span>
+              </div>
+              <div class="room-content">
+                <h4 class="room-title">Deluxe Twin</h4>
+                <div class="room-specs">
+                  <span><i class="fas fa-bed"></i> 2 Single Beds</span>
+                  <span><i class="fas fa-ruler-combined"></i> 45m²</span>
+                  <span><i class="fas fa-building"></i> Lt. 5-10</span>
+                </div>
+                <p class="room-description">
+                  Ideal untuk teman atau rekan kerja dengan dua tempat tidur
+                  nyaman.
+                </p>
+                <div class="room-features">
+                  <span><i class="fas fa-wifi"></i> WiFi</span>
+                  <span><i class="fas fa-coffee"></i> Coffee</span>
+                  <span><i class="fas fa-tv"></i> Smart TV</span>
+                  <span><i class="fas fa-snowflake"></i> AC</span>
+                </div>
+                <div class="room-footer">
+                  <div class="room-price">
+                    <span class="price-amount">Rp 900.000</span>
+                    <span class="price-per">/ malam</span>
+                  </div>
+                  <button
+                    onclick="bookRoom('Deluxe Twin')"
+                    class="btn btn-luxury"
+                  >
+                    Pesan
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-4 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="100"
+            data-category="deluxe"
+          >
+            <div class="room-card">
+              <div class="room-image">
+                <img
+                  src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600"
+                  alt="Superior Deluxe"
+                />
+                <span class="room-badge">Deluxe</span>
+                <span class="room-available">35 kamar tersedia</span>
+              </div>
+              <div class="room-content">
+                <h4 class="room-title">Superior Deluxe</h4>
+                <div class="room-specs">
+                  <span><i class="fas fa-bed"></i> 1 King Bed</span>
+                  <span><i class="fas fa-ruler-combined"></i> 55m²</span>
+                  <span><i class="fas fa-building"></i> Lt. 8-12</span>
+                </div>
+                <p class="room-description">
+                  Deluxe yang lebih luas dengan pemandangan kota yang
+                  menakjubkan.
+                </p>
+                <div class="room-features">
+                  <span><i class="fas fa-wifi"></i> WiFi</span>
+                  <span><i class="fas fa-coffee"></i> Coffee</span>
+                  <span><i class="fas fa-tv"></i> Smart TV</span>
+                  <span><i class="fas fa-bath"></i> Bathtub</span>
+                </div>
+                <div class="room-footer">
+                  <div class="room-price">
+                    <span class="price-amount">Rp 1.100.000</span>
+                    <span class="price-per">/ malam</span>
+                  </div>
+                  <button
+                    onclick="bookRoom('Superior Deluxe')"
+                    class="btn btn-luxury"
+                  >
+                    Pesan
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== EXECUTIVE ROOMS ===== -->
+          <div
+            class="col-lg-4 col-md-6"
+            data-aos="fade-up"
+            data-category="executive"
+            id="executive"
+          >
+            <div class="room-card featured">
+              <div class="room-image">
+                <img
+                  src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600"
+                  alt="Executive Suite"
+                />
+                <span class="room-badge premium">Executive</span>
+                <span class="room-available">24 kamar tersedia</span>
+                <span class="room-popular">Populer</span>
+              </div>
+              <div class="room-content">
+                <h4 class="room-title">Executive Suite</h4>
+                <div class="room-specs">
+                  <span><i class="fas fa-bed"></i> 1 King Bed</span>
+                  <span><i class="fas fa-ruler-combined"></i> 75m²</span>
+                  <span><i class="fas fa-building"></i> Lt. 12-18</span>
+                </div>
+                <p class="room-description">
+                  Suite eksklusif dengan ruang tamu terpisah dan pemandangan
+                  kota spektakuler.
+                </p>
+                <div class="room-features">
+                  <span><i class="fas fa-wifi"></i> WiFi</span>
+                  <span><i class="fas fa-coffee"></i> Nespresso</span>
+                  <span><i class="fas fa-tv"></i> TV 55"</span>
+                  <span><i class="fas fa-bath"></i> Bathtub</span>
+                </div>
+                <div class="room-footer">
+                  <div class="room-price">
+                    <span class="price-amount">Rp 1.500.000</span>
+                    <span class="price-per">/ malam</span>
+                  </div>
+                  <button
+                    onclick="bookRoom('Executive Suite')"
+                    class="btn btn-luxury"
+                  >
+                    Pesan
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-4 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="50"
+            data-category="executive"
+          >
+            <div class="room-card">
+              <div class="room-image">
+                <img
+                  src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=600"
+                  alt="Executive Family"
+                />
+                <span class="room-badge premium">Executive</span>
+                <span class="room-available">18 kamar tersedia</span>
+              </div>
+              <div class="room-content">
+                <h4 class="room-title">Executive Family</h4>
+                <div class="room-specs">
+                  <span><i class="fas fa-bed"></i> 1 King + 2 Single</span>
+                  <span><i class="fas fa-ruler-combined"></i> 90m²</span>
+                  <span><i class="fas fa-building"></i> Lt. 12-18</span>
+                </div>
+                <p class="room-description">
+                  Sempurna untuk keluarga dengan ruang yang luas dan fasilitas
+                  hiburan.
+                </p>
+                <div class="room-features">
+                  <span><i class="fas fa-wifi"></i> WiFi</span>
+                  <span><i class="fas fa-gamepad"></i> PlayStation</span>
+                  <span><i class="fas fa-tv"></i> 2 Smart TV</span>
+                  <span><i class="fas fa-bath"></i> Bathtub</span>
+                </div>
+                <div class="room-footer">
+                  <div class="room-price">
+                    <span class="price-amount">Rp 2.200.000</span>
+                    <span class="price-per">/ malam</span>
+                  </div>
+                  <button
+                    onclick="bookRoom('Executive Family')"
+                    class="btn btn-luxury"
+                  >
+                    Pesan
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-4 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="100"
+            data-category="executive"
+          >
+            <div class="room-card">
+              <div class="room-image">
+                <img
+                  src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=600"
+                  alt="Junior Suite"
+                />
+                <span class="room-badge premium">Executive</span>
+                <span class="room-available">20 kamar tersedia</span>
+              </div>
+              <div class="room-content">
+                <h4 class="room-title">Junior Suite</h4>
+                <div class="room-specs">
+                  <span><i class="fas fa-bed"></i> 1 King Bed</span>
+                  <span><i class="fas fa-ruler-combined"></i> 65m²</span>
+                  <span><i class="fas fa-building"></i> Lt. 15-18</span>
+                </div>
+                <p class="room-description">
+                  Suite kompak dengan fasilitas lengkap dan city view yang
+                  memukau.
+                </p>
+                <div class="room-features">
+                  <span><i class="fas fa-wifi"></i> WiFi</span>
+                  <span><i class="fas fa-coffee"></i> Minibar</span>
+                  <span><i class="fas fa-tv"></i> Smart TV</span>
+                  <span><i class="fas fa-couch"></i> Living Area</span>
+                </div>
+                <div class="room-footer">
+                  <div class="room-price">
+                    <span class="price-amount">Rp 1.800.000</span>
+                    <span class="price-per">/ malam</span>
+                  </div>
+                  <button
+                    onclick="bookRoom('Junior Suite')"
+                    class="btn btn-luxury"
+                  >
+                    Pesan
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-4 col-md-6"
+            data-aos="fade-up"
+            data-category="executive"
+          >
+            <div class="room-card romantic">
+              <div class="room-image">
+                <img
+                  src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=600"
+                  alt="Honeymoon Suite"
+                />
+                <span class="room-badge romantic-badge">Honeymoon</span>
+                <span class="room-available">12 kamar tersedia</span>
+              </div>
+              <div class="room-content">
+                <h4 class="room-title">Honeymoon Suite</h4>
+                <div class="room-specs">
+                  <span><i class="fas fa-bed"></i> 1 Super King</span>
+                  <span><i class="fas fa-ruler-combined"></i> 85m²</span>
+                  <span><i class="fas fa-building"></i> Lt. 18-20</span>
+                </div>
+                <p class="room-description">
+                  Suite romantis dengan rose petal setup dan champagne welcome.
+                </p>
+                <div class="room-features">
+                  <span><i class="fas fa-heart"></i> Romantic</span>
+                  <span><i class="fas fa-hot-tub"></i> Jacuzzi</span>
+                  <span
+                    ><i class="fas fa-champagne-glasses"></i> Champagne</span
+                  >
+                  <span><i class="fas fa-spa"></i> Couple Spa</span>
+                </div>
+                <div class="room-footer">
+                  <div class="room-price">
+                    <span class="price-amount">Rp 2.800.000</span>
+                    <span class="price-per">/ malam</span>
+                  </div>
+                  <button
+                    onclick="bookRoom('Honeymoon Suite')"
+                    class="btn btn-luxury"
+                  >
+                    Pesan
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== PRESIDENTIAL ROOMS ===== -->
+          <div
+            class="col-lg-4 col-md-6"
+            data-aos="fade-up"
+            data-category="presidential"
+            id="presidential"
+          >
+            <div class="room-card featured">
+              <div class="room-image">
+                <img
+                  src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=600"
+                  alt="Presidential Suite"
+                />
+                <span class="room-badge exclusive">Presidential</span>
+                <span class="room-available">8 kamar tersedia</span>
+              </div>
+              <div class="room-content">
+                <h4 class="room-title">Presidential Suite</h4>
+                <div class="room-specs">
+                  <span><i class="fas fa-bed"></i> 2 King Beds</span>
+                  <span><i class="fas fa-ruler-combined"></i> 150m²</span>
+                  <span><i class="fas fa-building"></i> Lt. 20-24</span>
+                </div>
+                <p class="room-description">
+                  Suite termewah dengan jacuzzi pribadi dan layanan butler 24
+                  jam.
+                </p>
+                <div class="room-features">
+                  <span><i class="fas fa-wifi"></i> WiFi</span>
+                  <span><i class="fas fa-hot-tub"></i> Jacuzzi</span>
+                  <span><i class="fas fa-wine-bottle"></i> Bar</span>
+                  <span><i class="fas fa-user-tie"></i> Butler</span>
+                </div>
+                <div class="room-footer">
+                  <div class="room-price">
+                    <span class="price-amount">Rp 3.500.000</span>
+                    <span class="price-per">/ malam</span>
+                  </div>
+                  <button
+                    onclick="bookRoom('Presidential Suite')"
+                    class="btn btn-luxury"
+                  >
+                    Pesan
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-4 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="50"
+            data-category="presidential"
+          >
+            <div class="room-card featured">
+              <div class="room-image">
+                <img
+                  src="https://images.unsplash.com/photo-1591088398332-8a7791972843?w=600"
+                  alt="Royal Presidential"
+                />
+                <span class="room-badge exclusive">Presidential</span>
+                <span class="room-available">4 kamar tersedia</span>
+              </div>
+              <div class="room-content">
+                <h4 class="room-title">Royal Presidential</h4>
+                <div class="room-specs">
+                  <span><i class="fas fa-bed"></i> 2 King Beds</span>
+                  <span><i class="fas fa-ruler-combined"></i> 200m²</span>
+                  <span><i class="fas fa-building"></i> Lt. 22-25</span>
+                </div>
+                <p class="room-description">
+                  Kemewahan royal dengan private dining room dan panoramic view.
+                </p>
+                <div class="room-features">
+                  <span><i class="fas fa-wifi"></i> WiFi</span>
+                  <span><i class="fas fa-hot-tub"></i> Jacuzzi</span>
+                  <span><i class="fas fa-utensils"></i> Dining</span>
+                  <span><i class="fas fa-spa"></i> Sauna</span>
+                </div>
+                <div class="room-footer">
+                  <div class="room-price">
+                    <span class="price-amount">Rp 5.500.000</span>
+                    <span class="price-per">/ malam</span>
+                  </div>
+                  <button
+                    onclick="bookRoom('Royal Presidential')"
+                    class="btn btn-luxury"
+                  >
+                    Pesan
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-4 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="100"
+            data-category="presidential"
+          >
+            <div class="room-card featured">
+              <div class="room-image">
+                <img
+                  src="https://images.unsplash.com/photo-1560448204-603b3fc33ddc?w=600"
+                  alt="Ambassador Suite"
+                />
+                <span class="room-badge exclusive">Presidential</span>
+                <span class="room-available">6 kamar tersedia</span>
+              </div>
+              <div class="room-content">
+                <h4 class="room-title">Ambassador Suite</h4>
+                <div class="room-specs">
+                  <span><i class="fas fa-bed"></i> 1 Super King</span>
+                  <span><i class="fas fa-ruler-combined"></i> 180m²</span>
+                  <span><i class="fas fa-building"></i> Lt. 20-24</span>
+                </div>
+                <p class="room-description">
+                  Suite diplomat dengan meeting room dan private terrace.
+                </p>
+                <div class="room-features">
+                  <span><i class="fas fa-wifi"></i> WiFi</span>
+                  <span><i class="fas fa-briefcase"></i> Office</span>
+                  <span><i class="fas fa-umbrella-beach"></i> Terrace</span>
+                  <span><i class="fas fa-user-tie"></i> Butler</span>
+                </div>
+                <div class="room-footer">
+                  <div class="room-price">
+                    <span class="price-amount">Rp 4.500.000</span>
+                    <span class="price-per">/ malam</span>
+                  </div>
+                  <button
+                    onclick="bookRoom('Ambassador Suite')"
+                    class="btn btn-luxury"
+                  >
+                    Pesan
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== PENTHOUSE ROOMS ===== -->
+          <div
+            class="col-lg-6"
+            data-aos="fade-up"
+            data-category="penthouse"
+            id="penthouse"
+          >
+            <div class="room-card ultra-luxury">
+              <div class="room-image room-image-large">
+                <img
+                  src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800"
+                  alt="Sky Penthouse"
+                />
+                <span class="room-badge ultra">Penthouse</span>
+                <span class="room-available">2 kamar tersedia</span>
+              </div>
+              <div class="room-content">
+                <h4 class="room-title">Sky Penthouse</h4>
+                <div class="room-specs">
+                  <span><i class="fas fa-bed"></i> 3 King Beds</span>
+                  <span><i class="fas fa-ruler-combined"></i> 350m²</span>
+                  <span><i class="fas fa-building"></i> Lt. 28-29</span>
+                </div>
+                <p class="room-description">
+                  Penthouse eksklusif dengan private pool dan 360° city view
+                  yang menakjubkan.
+                </p>
+                <div class="room-features">
+                  <span><i class="fas fa-swimming-pool"></i> Private Pool</span>
+                  <span><i class="fas fa-hot-tub"></i> Jacuzzi</span>
+                  <span><i class="fas fa-film"></i> Theater</span>
+                  <span><i class="fas fa-utensils"></i> Private Chef</span>
+                </div>
+                <div class="room-footer">
+                  <div class="room-price">
+                    <span class="price-amount">Rp 15.000.000</span>
+                    <span class="price-per">/ malam</span>
+                  </div>
+                  <button
+                    onclick="bookRoom('Sky Penthouse')"
+                    class="btn btn-luxury btn-lg"
+                  >
+                    Pesan Sekarang
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-6"
+            data-aos="fade-up"
+            data-aos-delay="100"
+            data-category="penthouse"
+          >
+            <div class="room-card ultra-luxury">
+              <div class="room-image room-image-large">
+                <img
+                  src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?w=800"
+                  alt="Royal Penthouse"
+                />
+                <span class="room-badge ultra">Penthouse</span>
+                <span class="room-available">1 kamar tersedia</span>
+                <span class="room-popular">Ultimate</span>
+              </div>
+              <div class="room-content">
+                <h4 class="room-title">Royal Penthouse</h4>
+                <div class="room-specs">
+                  <span><i class="fas fa-bed"></i> 4 King Beds</span>
+                  <span><i class="fas fa-ruler-combined"></i> 500m²</span>
+                  <span><i class="fas fa-building"></i> Lt. 30 (Top)</span>
+                </div>
+                <p class="room-description">
+                  Ultimate luxury dengan helipad access dan 24/7 personal staff
+                  (5 orang).
+                </p>
+                <div class="room-features">
+                  <span><i class="fas fa-helicopter"></i> Helipad</span>
+                  <span><i class="fas fa-swimming-pool"></i> Pool</span>
+                  <span><i class="fas fa-spa"></i> Private Spa</span>
+                  <span><i class="fas fa-users"></i> 5 Staff</span>
+                </div>
+                <div class="room-footer">
+                  <div class="room-price">
+                    <span class="price-amount">Rp 35.000.000</span>
+                    <span class="price-per">/ malam</span>
+                  </div>
+                  <button
+                    onclick="bookRoom('Royal Penthouse')"
+                    class="btn btn-luxury btn-lg"
+                  >
+                    Pesan Sekarang
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section section-padding bg-luxury-gradient">
+      <div class="container text-center">
+        <h2 class="text-white mb-3">Butuh Bantuan Memilih?</h2>
+        <p class="text-white-80 mb-4">
+          Tim concierge kami siap membantu Anda menemukan kamar yang sempurna
+        </p>
+        <a href="index.html#contact" class="btn btn-luxury btn-lg me-3"
+          >Hubungi Kami</a
+        >
+        <a href="index.html#booking" class="btn btn-outline-luxury-light btn-lg"
+          >Reservasi Langsung</a
+        >
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 mb-4">
+            <h3 class="footer-brand">
+              <span class="brand-icon">✦</span> LILIATH
+            </h3>
+            <p>
+              Hotel mewah di jantung Jakarta dengan standar pelayanan tertinggi.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-4 mb-4">
+            <h5 class="footer-title">Menu</h5>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="rooms.html">Kamar</a></li>
+              <li><a href="membership.html">Membership</a></li>
+              <li><a href="index.html#booking">Reservasi</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-2 col-md-4 mb-4">
+            <h5 class="footer-title">Kamar</h5>
+            <ul class="footer-links">
+              <li><a href="#deluxe">Deluxe</a></li>
+              <li><a href="#executive">Executive</a></li>
+              <li><a href="#presidential">Presidential</a></li>
+              <li><a href="#penthouse">Penthouse</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-4 col-md-4 mb-4">
+            <h5 class="footer-title">Newsletter</h5>
+            <p>Dapatkan penawaran spesial dari kami</p>
+            <form class="newsletter-form">
+              <input type="email" placeholder="Email Anda" />
+              <button type="submit"><i class="fas fa-paper-plane"></i></button>
+            </form>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2025 Hotel Liliath. All Rights Reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Include same modals as index.html -->
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content modal-luxury">
+          <div class="modal-header border-0">
+            <h5 class="modal-title">
+              <i class="fas fa-user-circle me-2"></i>Login Member
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body text-center py-4">
+            <div class="login-illustration">
+              <i class="fas fa-hotel fa-4x text-gold mb-3"></i>
+            </div>
+            <h4>Selamat Datang di Liliath</h4>
+            <p class="text-muted mb-4">
+              Login untuk mendapatkan voucher eksklusif dan mulai kumpulkan
+              poin!
+            </p>
+            <div class="login-benefits mb-4">
+              <div class="benefit-item">
+                <i class="fas fa-check-circle text-success"></i> Voucher Welcome
+                5%
+              </div>
+              <div class="benefit-item">
+                <i class="fas fa-check-circle text-success"></i> Kumpulkan Poin
+                Setiap Booking
+              </div>
+              <div class="benefit-item">
+                <i class="fas fa-check-circle text-success"></i> Multiplier Poin
+                hingga 3x
+              </div>
+            </div>
+            <button
+              class="btn btn-google btn-lg w-100"
+              onclick="loginWithGoogle()"
+            >
+              <img
+                src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                alt="Google"
+                class="me-2"
+                style="width: 20px"
+              />
+              Masuk dengan Google
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+     MODALS - Tambahkan sebelum </body> di rooms.html
+     ============================================================ -->
+
+    <!-- Profile Modal -->
+    <div class="modal fade" id="profileModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content modal-luxury">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              <i class="fas fa-user me-2"></i>Profil Saya
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="row">
+              <div class="col-md-4 text-center border-end">
+                <img
+                  id="profileAvatar"
+                  src=""
+                  alt="Avatar"
+                  class="rounded-circle mb-3 profile-avatar"
+                />
+                <h5 id="profileName">User</h5>
+                <p class="text-muted small" id="profileEmail">user@email.com</p>
+                <div class="member-tier-badge" id="profileTierBadge">
+                  Bronze
+                </div>
+              </div>
+              <div class="col-md-8">
+                <div class="profile-stats">
+                  <div class="stat-card">
+                    <i class="fas fa-coins"></i>
+                    <div>
+                      <h3 id="profilePoints">0</h3>
+                      <p>Total Poin</p>
+                    </div>
+                  </div>
+                  <div class="stat-card">
+                    <i class="fas fa-bed"></i>
+                    <div>
+                      <h3 id="profileBookings">0</h3>
+                      <p>Total Booking</p>
+                    </div>
+                  </div>
+                  <div class="stat-card">
+                    <i class="fas fa-wallet"></i>
+                    <div>
+                      <h3 id="profileSpending">Rp 0</h3>
+                      <p>Total Spending</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="tier-progress-card mt-4">
+                  <h6>
+                    <i class="fas fa-chart-line me-2"></i>Progress ke Tier
+                    Berikutnya
+                  </h6>
+                  <div class="progress">
+                    <div
+                      class="progress-bar bg-gold"
+                      id="tierProgressBar"
+                      style="width: 0%"
+                    ></div>
+                  </div>
+                  <small id="tierProgressText"
+                    >0 / 1000 poin untuk Silver</small
+                  >
+                </div>
+                <div class="spending-progress-card mt-3">
+                  <h6>
+                    <i class="fas fa-gift me-2"></i>Progress Voucher Eksklusif
+                  </h6>
+                  <div class="progress">
+                    <div
+                      class="progress-bar bg-success"
+                      id="spendingProgressBar"
+                      style="width: 0%"
+                    ></div>
+                  </div>
+                  <small id="spendingProgressText"
+                    >Rp 0 / Rp 5.000.000 untuk unlock voucher LOYAL15</small
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- My Vouchers Modal -->
+    <div class="modal fade" id="myVouchersModal" tabindex="-1">
+      <div
+        class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable"
+      >
+        <div class="modal-content modal-luxury">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              <i class="fas fa-ticket-alt me-2"></i>Voucher Saya
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div id="vouchersList" class="vouchers-grid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Booking History Modal -->
+    <div class="modal fade" id="bookingHistoryModal" tabindex="-1">
+      <div
+        class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable"
+      >
+        <div class="modal-content modal-luxury">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              <i class="fas fa-history me-2"></i>Riwayat Booking
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div id="bookingHistoryList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Points Modal - SAMA DENGAN ROOMS -->
+    <div class="modal fade" id="pointsModal" tabindex="-1">
+      <div
+        class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable"
+      >
+        <div class="modal-content modal-luxury">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              <i class="fas fa-coins me-2"></i>Poin Saya
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <!-- Points Summary Section -->
+            <div class="points-summary-card mb-4">
+              <div class="row align-items-center">
+                <div class="col-md-5">
+                  <div class="saldo-poin-section">
+                    <div class="saldo-icon">
+                      <i class="fas fa-coins"></i>
+                    </div>
+                    <div class="saldo-info">
+                      <span class="saldo-label">SALDO POIN</span>
+                      <span class="saldo-value" id="modalSaldoPoin">0</span>
+                      <span class="saldo-sublabel"
+                        >Dapat ditukarkan dengan reward</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-7">
+                  <div class="points-stats-list">
+                    <div class="stat-row">
+                      <div class="stat-icon trophy">
+                        <i class="fas fa-trophy"></i>
+                      </div>
+                      <div class="stat-info">
+                        <span class="stat-value" id="modalLifetimePoin">0</span>
+                        <span class="stat-label">Lifetime Poin</span>
+                      </div>
+                    </div>
+                    <div class="stat-row">
+                      <div class="stat-icon tier">
+                        <i class="fas fa-medal"></i>
+                      </div>
+                      <div class="stat-info">
+                        <span class="stat-value" id="modalTierName"
+                          >Bronze</span
+                        >
+                        <span class="stat-label">Tier Anda</span>
+                      </div>
+                    </div>
+                    <div class="stat-row">
+                      <div class="stat-icon multiplier">
+                        <i class="fas fa-times"></i>
+                      </div>
+                      <div class="stat-info">
+                        <span class="stat-value" id="modalMultiplier">1x</span>
+                        <span class="stat-label">Multiplier</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="tier-info-notice">
+                <i class="fas fa-shield-alt"></i>
+                <span
+                  >Tier ditentukan oleh <strong>Lifetime Poin</strong>. Menukar
+                  poin tidak akan menurunkan tier Anda.</span
+                >
+              </div>
+            </div>
+
+            <!-- Tabs -->
+            <ul class="nav nav-tabs points-tabs mb-4" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link active"
+                  data-bs-toggle="tab"
+                  data-bs-target="#tabTukarPoin"
+                  type="button"
+                >
+                  <i class="fas fa-exchange-alt me-2"></i>Tukar Poin
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link"
+                  data-bs-toggle="tab"
+                  data-bs-target="#tabRewardSaya"
+                  type="button"
+                >
+                  <i class="fas fa-box-open me-2"></i>Reward Saya
+                  <span
+                    class="reward-count-badge"
+                    id="rewardCountBadge"
+                    style="display: none"
+                    >0</span
+                  >
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link"
+                  data-bs-toggle="tab"
+                  data-bs-target="#tabRiwayat"
+                  type="button"
+                >
+                  <i class="fas fa-history me-2"></i>Riwayat
+                </button>
+              </li>
+            </ul>
+
+            <!-- Tab Content -->
+            <div class="tab-content">
+              <div
+                class="tab-pane fade show active"
+                id="tabTukarPoin"
+                role="tabpanel"
+              >
+                <div id="rewardsCatalogContainer"></div>
+              </div>
+              <div class="tab-pane fade" id="tabRewardSaya" role="tabpanel">
+                <div id="myRewardsContainer"></div>
+              </div>
+              <div class="tab-pane fade" id="tabRiwayat" role="tabpanel">
+                <div id="pointsHistoryContainer"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
