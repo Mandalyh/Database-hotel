@@ -138,12 +138,7 @@ const Validator = {
 
   sanitize(value) {
     if (!value) return "";
-    return String(value)
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#x27;")
-      .replace(/\//g, "&#x2F;");
+    return String(value).replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;").replace(/\//g, "&#x2F;");
   },
 
   validateBooking(data) {
@@ -156,9 +151,7 @@ const Validator = {
       errors.push("Format email tidak valid");
     }
     if (!this.phone(data.phone)) {
-      errors.push(
-        "Format nomor telepon tidak valid (gunakan format Indonesia)"
-      );
+      errors.push("Format nomor telepon tidak valid (gunakan format Indonesia)");
     }
     if (!data.roomType) {
       errors.push("Pilih tipe kamar");
@@ -576,20 +569,7 @@ function getAvailableRoom(type) {
 
 function formatDateID(dateStr) {
   if (!dateStr) return "-";
-  const months = [
-    "Januari",
-    "Februari",
-    "Maret",
-    "April",
-    "Mei",
-    "Juni",
-    "Juli",
-    "Agustus",
-    "September",
-    "Oktober",
-    "November",
-    "Desember",
-  ];
+  const months = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
   const d = new Date(dateStr);
   if (isNaN(d.getTime())) return "-";
   return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
@@ -600,20 +580,7 @@ function formatDateShort(dateString) {
   try {
     const date = new Date(dateString);
     if (isNaN(date.getTime())) return "-";
-    const months = [
-      "Jan",
-      "Feb",
-      "Mar",
-      "Apr",
-      "Mei",
-      "Jun",
-      "Jul",
-      "Agu",
-      "Sep",
-      "Okt",
-      "Nov",
-      "Des",
-    ];
+    const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
     return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
   } catch (e) {
     return "-";
@@ -631,16 +598,9 @@ function showNotification(message, type = "success") {
   const toast = document.createElement("div");
   toast.className = `notification-toast ${type}`;
 
-  const icon =
-    type === "success"
-      ? "check-circle"
-      : type === "error"
-      ? "exclamation-circle"
-      : "exclamation-triangle";
+  const icon = type === "success" ? "check-circle" : type === "error" ? "exclamation-circle" : "exclamation-triangle";
 
-  toast.innerHTML = `<i class="fas fa-${icon}"></i><span>${Validator.sanitize(
-    message
-  )}</span>`;
+  toast.innerHTML = `<i class="fas fa-${icon}"></i><span>${Validator.sanitize(message)}</span>`;
   document.body.appendChild(toast);
 
   setTimeout(() => toast.classList.add("show"), 100);
@@ -695,10 +655,7 @@ async function sendCustomerEmail(bookingData) {
     floor: bookingData.floor,
     guests: bookingData.guests,
     nights: bookingData.nights,
-    addons:
-      bookingData.addons && bookingData.addons.length > 0
-        ? bookingData.addons.join(", ")
-        : "Tidak ada",
+    addons: bookingData.addons && bookingData.addons.length > 0 ? bookingData.addons.join(", ") : "Tidak ada",
     voucherCode: bookingData.voucherCode || "Tidak ada",
     checkinFormatted: formatDateID(bookingData.checkin),
     checkoutFormatted: formatDateID(bookingData.checkout),
@@ -711,16 +668,8 @@ async function sendCustomerEmail(bookingData) {
   console.log("📧 Template params:", templateParams);
 
   try {
-    const response = await emailjs.send(
-      EMAILJS_SERVICE_ID,
-      EMAILJS_TEMPLATE_CUSTOMER,
-      templateParams
-    );
-    console.log(
-      "✅ Email konfirmasi pelanggan terkirim!",
-      response.status,
-      response.text
-    );
+    const response = await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_CUSTOMER, templateParams);
+    console.log("✅ Email konfirmasi pelanggan terkirim!", response.status, response.text);
     return { success: true, response };
   } catch (error) {
     console.error("❌ Gagal kirim email pelanggan:");
@@ -752,10 +701,7 @@ async function sendAdminEmail(bookingData) {
     floor: bookingData.floor,
     guests: bookingData.guests,
     nights: bookingData.nights,
-    addons:
-      bookingData.addons && bookingData.addons.length > 0
-        ? bookingData.addons.join(", ")
-        : "Tidak ada",
+    addons: bookingData.addons && bookingData.addons.length > 0 ? bookingData.addons.join(", ") : "Tidak ada",
     voucherCode: bookingData.voucherCode || "Tidak ada",
     checkinFormatted: formatDateID(bookingData.checkin),
     checkoutFormatted: formatDateID(bookingData.checkout),
@@ -768,11 +714,7 @@ async function sendAdminEmail(bookingData) {
   };
 
   try {
-    const response = await emailjs.send(
-      EMAILJS_SERVICE_ID,
-      EMAILJS_TEMPLATE_ADMIN,
-      templateParams
-    );
+    const response = await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ADMIN, templateParams);
     console.log("✅ Email notifikasi admin terkirim!", response.status);
     return { success: true, response };
   } catch (error) {
@@ -898,9 +840,7 @@ async function loginWithGoogle() {
       Swal.fire({
         icon: "success",
         title: "Selamat Datang Kembali!",
-        text: `Hai ${userData.displayName}! Anda memiliki ${(
-          userData.points || 0
-        ).toLocaleString("id-ID")} poin.`,
+        text: `Hai ${userData.displayName}! Anda memiliki ${(userData.points || 0).toLocaleString("id-ID")} poin.`,
         timer: 2000,
         showConfirmButton: false,
       });
@@ -1248,10 +1188,7 @@ async function addSpendingToUser(amount) {
   }
 }
 
-async function checkAndUnlockVouchers(
-  previousSpending = 0,
-  newSpending = null
-) {
+async function checkAndUnlockVouchers(previousSpending = 0, newSpending = null) {
   if (!currentUser || !userData) return [];
 
   const spending = newSpending || userData.totalSpending || 0;
@@ -1266,10 +1203,7 @@ async function checkAndUnlockVouchers(
   ];
 
   for (const milestone of milestones) {
-    if (
-      spending >= milestone.threshold &&
-      previousSpending < milestone.threshold
-    ) {
+    if (spending >= milestone.threshold && previousSpending < milestone.threshold) {
       if (!currentVouchers.includes(milestone.voucher)) {
         currentVouchers.push(milestone.voucher);
         unlockedVouchers.push({
@@ -1343,8 +1277,7 @@ function applyVoucher() {
 
   if (!input) {
     if (status) {
-      status.innerHTML =
-        '<span class="text-warning">Masukkan kode voucher</span>';
+      status.innerHTML = '<span class="text-warning">Masukkan kode voucher</span>';
     }
     appliedVoucher = null;
     updateTotalPrice();
@@ -1355,8 +1288,7 @@ function applyVoucher() {
 
   if (!voucher) {
     if (status) {
-      status.innerHTML =
-        '<span class="text-danger"><i class="fas fa-times-circle me-1"></i>Kode voucher tidak valid</span>';
+      status.innerHTML = '<span class="text-danger"><i class="fas fa-times-circle me-1"></i>Kode voucher tidak valid</span>';
     }
     appliedVoucher = null;
     updateTotalPrice();
@@ -1365,8 +1297,7 @@ function applyVoucher() {
 
   if (voucher.requireLogin && !currentUser) {
     if (status) {
-      status.innerHTML =
-        '<span class="text-warning"><i class="fas fa-lock me-1"></i>Login untuk menggunakan voucher ini</span>';
+      status.innerHTML = '<span class="text-warning"><i class="fas fa-lock me-1"></i>Login untuk menggunakan voucher ini</span>';
     }
     appliedVoucher = null;
     updateTotalPrice();
@@ -1376,18 +1307,14 @@ function applyVoucher() {
   if (voucher.memberOnly && userData) {
     const hasVoucher = (userData.vouchers || []).includes(input);
     const tier = getUserTier();
-    const hasTierAccess = voucher.minTier
-      ? TIER_ORDER.indexOf(tier) >= TIER_ORDER.indexOf(voucher.minTier)
-      : true;
+    const hasTierAccess = voucher.minTier ? TIER_ORDER.indexOf(tier) >= TIER_ORDER.indexOf(voucher.minTier) : true;
 
     if (!hasVoucher && !hasTierAccess) {
       const spending = userData.totalSpending || 0;
       if (voucher.minSpending > 0 && spending < voucher.minSpending) {
         const remaining = voucher.minSpending - spending;
         if (status) {
-          status.innerHTML = `<span class="text-warning"><i class="fas fa-lock me-1"></i>Voucher terkunci. Belanja ${formatCurrency(
-            remaining
-          )} lagi untuk unlock!</span>`;
+          status.innerHTML = `<span class="text-warning"><i class="fas fa-lock me-1"></i>Voucher terkunci. Belanja ${formatCurrency(remaining)} lagi untuk unlock!</span>`;
         }
         appliedVoucher = null;
         updateTotalPrice();
@@ -1397,8 +1324,7 @@ function applyVoucher() {
 
     if ((userData.usedVouchers || []).includes(input)) {
       if (status) {
-        status.innerHTML =
-          '<span class="text-danger"><i class="fas fa-times-circle me-1"></i>Voucher sudah pernah digunakan</span>';
+        status.innerHTML = '<span class="text-danger"><i class="fas fa-times-circle me-1"></i>Voucher sudah pernah digunakan</span>';
       }
       appliedVoucher = null;
       updateTotalPrice();
@@ -1408,22 +1334,16 @@ function applyVoucher() {
 
   if (voucher.expiry && new Date(voucher.expiry) < new Date()) {
     if (status) {
-      status.innerHTML =
-        '<span class="text-danger"><i class="fas fa-times-circle me-1"></i>Voucher sudah kadaluarsa</span>';
+      status.innerHTML = '<span class="text-danger"><i class="fas fa-times-circle me-1"></i>Voucher sudah kadaluarsa</span>';
     }
     appliedVoucher = null;
     updateTotalPrice();
     return;
   }
 
-  if (
-    voucher.minBookingAmount &&
-    currentTotalPrice < voucher.minBookingAmount
-  ) {
+  if (voucher.minBookingAmount && currentTotalPrice < voucher.minBookingAmount) {
     if (status) {
-      status.innerHTML = `<span class="text-warning"><i class="fas fa-info-circle me-1"></i>Minimum booking ${formatCurrency(
-        voucher.minBookingAmount
-      )} untuk voucher ini</span>`;
+      status.innerHTML = `<span class="text-warning"><i class="fas fa-info-circle me-1"></i>Minimum booking ${formatCurrency(voucher.minBookingAmount)} untuk voucher ini</span>`;
     }
     appliedVoucher = null;
     updateTotalPrice();
@@ -1431,10 +1351,7 @@ function applyVoucher() {
   }
 
   appliedVoucher = { code: input, ...voucher };
-  const discountText =
-    voucher.type === "percent"
-      ? `${voucher.discount * 100}%`
-      : formatCurrency(voucher.discount);
+  const discountText = voucher.type === "percent" ? `${voucher.discount * 100}%` : formatCurrency(voucher.discount);
 
   if (status) {
     status.innerHTML = `<span class="text-success"><i class="fas fa-check-circle me-1"></i>${voucher.message} (${discountText})</span>`;
@@ -1491,9 +1408,7 @@ function getAvailableRewards() {
 }
 
 function getSelectedRewardsData() {
-  const checkboxes = document.querySelectorAll(
-    'input[name="selectedRewards"]:checked'
-  );
+  const checkboxes = document.querySelectorAll('input[name="selectedRewards"]:checked');
 
   if (!checkboxes || checkboxes.length === 0) {
     return [];
@@ -1589,12 +1504,8 @@ async function redeemReward(rewardId, pointsCost) {
       icon: "warning",
       title: "Poin Tidak Cukup",
       html: `
-        <p>Anda membutuhkan <strong>${pointsCost.toLocaleString(
-          "id-ID"
-        )} poin</strong></p>
-        <p>Poin Anda saat ini: <strong>${(userData.points || 0).toLocaleString(
-          "id-ID"
-        )} poin</strong></p>
+        <p>Anda membutuhkan <strong>${pointsCost.toLocaleString("id-ID")} poin</strong></p>
+        <p>Poin Anda saat ini: <strong>${(userData.points || 0).toLocaleString("id-ID")} poin</strong></p>
       `,
       confirmButtonColor: "#c9a227",
     });
@@ -1610,16 +1521,10 @@ async function redeemReward(rewardId, pointsCost) {
           <i class="fas ${reward.icon}" style="color: #c9a961;"></i>
         </div>
         <h4 style="margin-bottom: 10px;">${Validator.sanitize(reward.name)}</h4>
-        <p style="color: #666; margin-bottom: 15px;">${Validator.sanitize(
-          reward.description
-        )}</p>
+        <p style="color: #666; margin-bottom: 15px;">${Validator.sanitize(reward.description)}</p>
         <hr>
-        <p>Tukar <strong>${pointsCost.toLocaleString(
-          "id-ID"
-        )} poin</strong>?</p>
-        <p style="font-size: 0.85rem; color: #888;">Sisa poin: ${(
-          (userData.points || 0) - pointsCost
-        ).toLocaleString("id-ID")}</p>
+        <p>Tukar <strong>${pointsCost.toLocaleString("id-ID")} poin</strong>?</p>
+        <p style="font-size: 0.85rem; color: #888;">Sisa poin: ${((userData.points || 0) - pointsCost).toLocaleString("id-ID")}</p>
       </div>
     `,
     showCancelButton: true,
@@ -1640,10 +1545,7 @@ async function redeemReward(rewardId, pointsCost) {
     });
 
     const newReward = {
-      id: `RWD-${Date.now()}-${Math.random()
-        .toString(36)
-        .substr(2, 5)
-        .toUpperCase()}`,
+      id: `RWD-${Date.now()}-${Math.random().toString(36).substr(2, 5).toUpperCase()}`,
       rewardId: rewardId,
       name: reward.name,
       description: reward.description,
@@ -1775,9 +1677,7 @@ function renderAvailableRewardsInForm() {
         ${availableRewards
           .map(
             (reward) => `
-          <label class="reward-checkbox-item ${
-            reward.isDiscount ? "is-discount" : ""
-          } ${reward.isUpgrade ? "is-upgrade" : ""}">
+          <label class="reward-checkbox-item ${reward.isDiscount ? "is-discount" : ""} ${reward.isUpgrade ? "is-upgrade" : ""}">
             <input type="checkbox" 
                    name="selectedRewards" 
                    value="${Validator.sanitize(reward.id)}"
@@ -1793,16 +1693,10 @@ function renderAvailableRewardsInForm() {
                 <i class="fas ${reward.icon || "fa-gift"}"></i>
               </div>
               <div class="reward-checkbox-info">
-                <span class="reward-checkbox-name">${Validator.sanitize(
-                  reward.name
-                )}</span>
-                <span class="reward-checkbox-desc">${Validator.sanitize(
-                  reward.description
-                )}</span>
+                <span class="reward-checkbox-name">${Validator.sanitize(reward.name)}</span>
+                <span class="reward-checkbox-desc">${Validator.sanitize(reward.description)}</span>
                 <span class="reward-checkbox-expiry">
-                  <i class="fas fa-clock"></i> Berlaku hingga ${formatDateShort(
-                    reward.expiresAt
-                  )}
+                  <i class="fas fa-clock"></i> Berlaku hingga ${formatDateShort(reward.expiresAt)}
                 </span>
               </div>
               <div class="reward-checkbox-value">
@@ -1810,9 +1704,7 @@ function renderAvailableRewardsInForm() {
                   reward.isDiscount
                     ? `<span class="badge-discount">-${reward.discountPercent}%</span>`
                     : reward.value > 0
-                    ? `<span class="badge-value">${formatCurrency(
-                        reward.value
-                      )}</span>`
+                    ? `<span class="badge-value">${formatCurrency(reward.value)}</span>`
                     : `<span class="badge-special"><i class="fas fa-star"></i></span>`
                 }
               </div>
@@ -1835,9 +1727,7 @@ function renderAvailableRewardsInForm() {
 }
 
 function handleRewardSelectionChange() {
-  const checkboxes = document.querySelectorAll(
-    'input[name="selectedRewards"]:checked'
-  );
+  const checkboxes = document.querySelectorAll('input[name="selectedRewards"]:checked');
   const previewContainer = DOM.get("selectedRewardsPreview");
   const previewList = DOM.get("selectedRewardsList");
   const savingsPreview = DOM.get("rewardSavingsPreview");
@@ -1870,14 +1760,7 @@ function handleRewardSelectionChange() {
   });
 
   if (previewList) {
-    previewList.innerHTML = selectedNames
-      .map(
-        (name) =>
-          `<span class="preview-item"><i class="fas fa-check"></i> ${Validator.sanitize(
-            name
-          )}</span>`
-      )
-      .join("");
+    previewList.innerHTML = selectedNames.map((name) => `<span class="preview-item"><i class="fas fa-check"></i> ${Validator.sanitize(name)}</span>`).join("");
   }
 
   if (savingsPreview) {
@@ -1988,9 +1871,7 @@ function updateTotalPrice() {
     return;
   }
 
-  const nights = Math.ceil(
-    (checkoutDate - checkinDate) / (1000 * 60 * 60 * 24)
-  );
+  const nights = Math.ceil((checkoutDate - checkinDate) / (1000 * 60 * 60 * 24));
   const basePrice = (roomPrices[roomType] || 0) * nights;
 
   let experiencePrice = 0;
@@ -2033,17 +1914,11 @@ function updateTotalPrice() {
 
   let voucherDiscountValue = 0;
   if (appliedVoucher) {
-    voucherDiscountValue =
-      appliedVoucher.type === "percent"
-        ? subtotal * appliedVoucher.discount
-        : Math.min(appliedVoucher.discount, subtotal);
+    voucherDiscountValue = appliedVoucher.type === "percent" ? subtotal * appliedVoucher.discount : Math.min(appliedVoucher.discount, subtotal);
 
     DOM.setDisplay("discountRow", "flex");
     DOM.setText("discountLabel", `Diskon (${appliedVoucher.code})`);
-    DOM.setText(
-      "discountAmount",
-      "- " + formatCurrency(Math.round(voucherDiscountValue))
-    );
+    DOM.setText("discountAmount", "- " + formatCurrency(Math.round(voucherDiscountValue)));
   } else {
     DOM.setDisplay("discountRow", "none");
   }
@@ -2055,14 +1930,8 @@ function updateTotalPrice() {
 
   if (rewardDiscountValue > 0) {
     DOM.setDisplay("rewardDiscountRow", "flex");
-    DOM.setHTML(
-      "rewardDiscountLabel",
-      '<i class="fas fa-gift me-1"></i>Reward'
-    );
-    DOM.setText(
-      "rewardDiscountAmount",
-      "- " + formatCurrency(Math.round(rewardDiscountValue))
-    );
+    DOM.setHTML("rewardDiscountLabel", '<i class="fas fa-gift me-1"></i>Reward');
+    DOM.setText("rewardDiscountAmount", "- " + formatCurrency(Math.round(rewardDiscountValue)));
   } else {
     DOM.setDisplay("rewardDiscountRow", "none");
   }
@@ -2098,16 +1967,12 @@ function selectRoom(roomType) {
 
 function bookRoom(type) {
   if (window.location.pathname.includes("rooms.html")) {
-    window.location.href = `index.html#booking?room=${encodeURIComponent(
-      type
-    )}`;
+    window.location.href = `index.html#booking?room=${encodeURIComponent(type)}`;
   } else {
     const roomSelect = DOM.get("roomType");
     if (roomSelect) {
       roomSelect.value = type;
-      document
-        .getElementById("booking")
-        ?.scrollIntoView({ behavior: "smooth" });
+      document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" });
       updateTotalPrice();
     }
   }
@@ -2117,21 +1982,15 @@ function bookRoom(type) {
 // RESET BOOKING FORM
 // ============================================================
 function resetBookingForm() {
-  const form =
-    document.getElementById("reservationForm") ||
-    document.getElementById("bookingForm");
+  const form = document.getElementById("reservationForm") || document.getElementById("bookingForm");
   if (form) form.reset();
 
   appliedVoucher = null;
   currentTotalPrice = 0;
 
-  document
-    .querySelectorAll(
-      ".addon-checkbox, .event-addon-checkbox, input[name='selectedRewards']"
-    )
-    .forEach((cb) => {
-      cb.checked = false;
-    });
+  document.querySelectorAll(".addon-checkbox, .event-addon-checkbox, input[name='selectedRewards']").forEach((cb) => {
+    cb.checked = false;
+  });
 
   document.querySelectorAll(".event-addon-qty").forEach((el) => {
     el.style.display = "none";
@@ -2182,9 +2041,7 @@ async function handleReservationSubmit(e) {
     checkin: DOM.get("checkinDate")?.value || "",
     checkout: DOM.get("checkoutDate")?.value || "",
     guestCount: DOM.get("guestCount")?.value || "1",
-    specialRequest: Validator.sanitize(
-      DOM.get("specialRequest")?.value?.trim() || ""
-    ),
+    specialRequest: Validator.sanitize(DOM.get("specialRequest")?.value?.trim() || ""),
   };
 
   console.log("📋 Form data:", formData);
@@ -2230,18 +2087,13 @@ async function handleReservationSubmit(e) {
   // Set processing flag
   isProcessingBooking = true;
 
-  const nights = Math.ceil(
-    (checkoutDate - checkinDate) / (1000 * 60 * 60 * 24)
-  );
+  const nights = Math.ceil((checkoutDate - checkinDate) / (1000 * 60 * 60 * 24));
 
   // Get add-ons
   const addons = [];
   let addonsTotalPrice = 0;
   document.querySelectorAll(".addon-checkbox:checked").forEach((cb) => {
-    const addonName =
-      cb.dataset.name ||
-      cb.nextElementSibling?.querySelector(".addon-name")?.textContent ||
-      "Add-on";
+    const addonName = cb.dataset.name || cb.nextElementSibling?.querySelector(".addon-name")?.textContent || "Add-on";
     addons.push(addonName);
     addonsTotalPrice += parseInt(cb.value) || 0;
   });
@@ -2258,9 +2110,7 @@ async function handleReservationSubmit(e) {
     let eventPrice = baseValue;
 
     if (isPerPerson) {
-      const qtyInput = cb
-        .closest(".event-addon-item")
-        ?.querySelector(".event-qty-input");
+      const qtyInput = cb.closest(".event-addon-item")?.querySelector(".event-qty-input");
       qty = qtyInput ? parseInt(qtyInput.value) || 1 : 1;
       eventPrice = baseValue * qty;
     }
@@ -2274,17 +2124,11 @@ async function handleReservationSubmit(e) {
   let rewardDiscountValue = 0;
 
   if (selectedRewards.length > 0) {
-    const subtotal =
-      (roomPrices[formData.roomType] || 0) * nights +
-      addonsTotalPrice +
-      eventTotalPrice;
+    const subtotal = (roomPrices[formData.roomType] || 0) * nights + addonsTotalPrice + eventTotalPrice;
     let subtotalAfterVoucher = subtotal;
 
     if (appliedVoucher) {
-      const voucherDiscount =
-        appliedVoucher.type === "percent"
-          ? subtotal * appliedVoucher.discount
-          : appliedVoucher.discount;
+      const voucherDiscount = appliedVoucher.type === "percent" ? subtotal * appliedVoucher.discount : appliedVoucher.discount;
       subtotalAfterVoucher = subtotal - voucherDiscount;
     }
 
@@ -2295,20 +2139,12 @@ async function handleReservationSubmit(e) {
   // Generate booking data
   const bookingCode = generateBookingCode();
   const assigned = getAvailableRoom(formData.roomType);
-  const pointsEarnedValue = currentUser
-    ? calculatePoints(currentTotalPrice)
-    : 0;
+  const pointsEarnedValue = currentUser ? calculatePoints(currentTotalPrice) : 0;
 
   let voucherDiscountAmount = 0;
   if (appliedVoucher) {
-    const subtotal =
-      (roomPrices[formData.roomType] || 0) * nights +
-      addonsTotalPrice +
-      eventTotalPrice;
-    voucherDiscountAmount =
-      appliedVoucher.type === "percent"
-        ? subtotal * appliedVoucher.discount
-        : Math.min(appliedVoucher.discount, subtotal);
+    const subtotal = (roomPrices[formData.roomType] || 0) * nights + addonsTotalPrice + eventTotalPrice;
+    voucherDiscountAmount = appliedVoucher.type === "percent" ? subtotal * appliedVoucher.discount : Math.min(appliedVoucher.discount, subtotal);
   }
 
   const bookingData = {
@@ -2379,10 +2215,7 @@ async function handleReservationSubmit(e) {
           bookingHistory: firebase.firestore.FieldValue.arrayUnion(bookingData),
         });
 
-      await addPointsToUser(
-        pointsEarnedValue,
-        `Booking ${formData.roomType} - ${bookingCode}`
-      );
+      await addPointsToUser(pointsEarnedValue, `Booking ${formData.roomType} - ${bookingCode}`);
       unlockedVouchers = await addSpendingToUser(currentTotalPrice);
 
       if (appliedVoucher && appliedVoucher.memberOnly) {
@@ -2390,9 +2223,7 @@ async function handleReservationSubmit(e) {
           .collection("users")
           .doc(currentUser.uid)
           .update({
-            usedVouchers: firebase.firestore.FieldValue.arrayUnion(
-              appliedVoucher.code
-            ),
+            usedVouchers: firebase.firestore.FieldValue.arrayUnion(appliedVoucher.code),
           });
       }
 
@@ -2452,18 +2283,13 @@ async function handleReservationSubmit(e) {
     };
 
     // Save to localStorage
-    localStorage.setItem(
-      "lastReservation",
-      JSON.stringify(reservationForDetail)
-    );
+    localStorage.setItem("lastReservation", JSON.stringify(reservationForDetail));
 
     // Reset form
     resetBookingForm();
 
     // Show success message with email status
-    const emailStatus = emailResults.customer?.success
-      ? "Email konfirmasi telah dikirim ke " + bookingData.email
-      : "Catatan: Email konfirmasi mungkin memerlukan waktu beberapa menit";
+    const emailStatus = emailResults.customer?.success ? "Email konfirmasi telah dikirim ke " + bookingData.email : "Catatan: Email konfirmasi mungkin memerlukan waktu beberapa menit";
 
     await Swal.fire({
       icon: "success",
@@ -2518,8 +2344,7 @@ function showPointsModal() {
   if (saldoPoin) saldoPoin.textContent = currentPoints.toLocaleString("id-ID");
 
   const lifetimePoin = document.getElementById("modalLifetimePoin");
-  if (lifetimePoin)
-    lifetimePoin.textContent = lifetimePoints.toLocaleString("id-ID");
+  if (lifetimePoin) lifetimePoin.textContent = lifetimePoints.toLocaleString("id-ID");
 
   const tierName = document.getElementById("modalTierName");
   if (tierName) tierName.textContent = tierConfig?.name || tier;
@@ -2574,29 +2399,17 @@ function renderRewardsCatalog() {
               const canRedeem = userPoints >= reward.points;
               return `
               <div class="reward-item ${!canRedeem ? "disabled" : ""}">
-                <div class="reward-item-icon"><i class="fas ${
-                  reward.icon
-                }"></i></div>
+                <div class="reward-item-icon"><i class="fas ${reward.icon}"></i></div>
                 <div class="reward-item-info">
                   <div class="reward-item-name">${reward.name}</div>
                   <div class="reward-item-desc">${reward.description}</div>
                   <span class="reward-points-badge">
-                    <i class="fas fa-coins"></i> ${reward.points.toLocaleString(
-                      "id-ID"
-                    )}
+                    <i class="fas fa-coins"></i> ${reward.points.toLocaleString("id-ID")}
                   </span>
                 </div>
-                <button class="btn-reward ${
-                  canRedeem ? "btn-reward-active" : "btn-reward-locked"
-                }"
-                  onclick="redeemReward('${reward.id}', ${reward.points})" ${
-                !canRedeem ? "disabled" : ""
-              }>
-                  ${
-                    canRedeem
-                      ? '<i class="fas fa-exchange-alt me-1"></i>Tukar'
-                      : '<i class="fas fa-lock me-1"></i>Terkunci'
-                  }
+                <button class="btn-reward ${canRedeem ? "btn-reward-active" : "btn-reward-locked"}"
+                  onclick="redeemReward('${reward.id}', ${reward.points})" ${!canRedeem ? "disabled" : ""}>
+                  ${canRedeem ? '<i class="fas fa-exchange-alt me-1"></i>Tukar' : '<i class="fas fa-lock me-1"></i>Terkunci'}
                 </button>
               </div>
             `;
@@ -2607,8 +2420,7 @@ function renderRewardsCatalog() {
     `;
   });
 
-  container.innerHTML =
-    html || '<div class="empty-state"><p>Tidak ada reward</p></div>';
+  container.innerHTML = html || '<div class="empty-state"><p>Tidak ada reward</p></div>';
 }
 
 function renderMyRewards() {
@@ -2633,15 +2445,11 @@ function renderMyRewards() {
         .map(
           (reward) => `
         <div class="my-reward-item">
-          <div class="my-reward-icon"><i class="fas ${
-            reward.icon || "fa-gift"
-          }"></i></div>
+          <div class="my-reward-icon"><i class="fas ${reward.icon || "fa-gift"}"></i></div>
           <div class="my-reward-info">
             <h6>${reward.name}</h6>
             <p>${reward.description}</p>
-            <small><i class="fas fa-clock me-1"></i>Berlaku hingga ${formatDateShort(
-              reward.expiresAt
-            )}</small>
+            <small><i class="fas fa-clock me-1"></i>Berlaku hingga ${formatDateShort(reward.expiresAt)}</small>
           </div>
           <span class="my-reward-status"><i class="fas fa-check me-1"></i>Siap Pakai</span>
         </div>
@@ -2663,9 +2471,7 @@ function renderPointsHistory() {
     return;
   }
 
-  const sorted = [...history]
-    .sort((a, b) => new Date(b.date) - new Date(a.date))
-    .slice(0, 20);
+  const sorted = [...history].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 20);
 
   container.innerHTML = `
     <div class="history-list">
@@ -2722,8 +2528,7 @@ function showProfileModal() {
   const profileTierBadge = document.getElementById("profileTierBadge");
 
   if (profileAvatar) {
-    profileAvatar.src =
-      currentUser.photoURL || "https://via.placeholder.com/120";
+    profileAvatar.src = currentUser.photoURL || "https://via.placeholder.com/120";
     profileAvatar.onerror = function () {
       this.src = "https://via.placeholder.com/120";
     };
@@ -2765,33 +2570,21 @@ function showProfileModal() {
     tierProgress = Math.min((lifetimePoints / target) * 100, 100);
     pointsNeeded = target - lifetimePoints;
     nextTierName = "Silver";
-    tierProgressText = `${lifetimePoints.toLocaleString(
-      "id-ID"
-    )} / ${target.toLocaleString("id-ID")} lifetime poin untuk ${nextTierName}`;
+    tierProgressText = `${lifetimePoints.toLocaleString("id-ID")} / ${target.toLocaleString("id-ID")} lifetime poin untuk ${nextTierName}`;
   } else if (tier === "silver") {
     const prevTarget = membershipTiers.silver.min;
     const target = membershipTiers.gold.min;
-    tierProgress = Math.min(
-      ((lifetimePoints - prevTarget) / (target - prevTarget)) * 100,
-      100
-    );
+    tierProgress = Math.min(((lifetimePoints - prevTarget) / (target - prevTarget)) * 100, 100);
     pointsNeeded = target - lifetimePoints;
     nextTierName = "Gold";
-    tierProgressText = `${lifetimePoints.toLocaleString(
-      "id-ID"
-    )} / ${target.toLocaleString("id-ID")} lifetime poin untuk ${nextTierName}`;
+    tierProgressText = `${lifetimePoints.toLocaleString("id-ID")} / ${target.toLocaleString("id-ID")} lifetime poin untuk ${nextTierName}`;
   } else if (tier === "gold") {
     const prevTarget = membershipTiers.gold.min;
     const target = membershipTiers.platinum.min;
-    tierProgress = Math.min(
-      ((lifetimePoints - prevTarget) / (target - prevTarget)) * 100,
-      100
-    );
+    tierProgress = Math.min(((lifetimePoints - prevTarget) / (target - prevTarget)) * 100, 100);
     pointsNeeded = target - lifetimePoints;
     nextTierName = "Platinum";
-    tierProgressText = `${lifetimePoints.toLocaleString(
-      "id-ID"
-    )} / ${target.toLocaleString("id-ID")} lifetime poin untuk ${nextTierName}`;
+    tierProgressText = `${lifetimePoints.toLocaleString("id-ID")} / ${target.toLocaleString("id-ID")} lifetime poin untuk ${nextTierName}`;
   }
 
   const tierProgressBar = document.getElementById("tierProgressBar");
@@ -2817,9 +2610,7 @@ function showProfileModal() {
   if (tierProgressText_el) {
     tierProgressText_el.innerHTML = tierProgressText;
     if (pointsNeeded > 0) {
-      tierProgressText_el.innerHTML += `<br><small class="text-muted">Butuh ${pointsNeeded.toLocaleString(
-        "id-ID"
-      )} poin lagi</small>`;
+      tierProgressText_el.innerHTML += `<br><small class="text-muted">Butuh ${pointsNeeded.toLocaleString("id-ID")} poin lagi</small>`;
     }
   }
 
@@ -2853,23 +2644,17 @@ function showProfileModal() {
 
   if (nextMilestone) {
     const prevThreshold = currentMilestone ? currentMilestone.threshold : 0;
-    spendingProgress =
-      ((spending - prevThreshold) / (nextMilestone.threshold - prevThreshold)) *
-      100;
+    spendingProgress = ((spending - prevThreshold) / (nextMilestone.threshold - prevThreshold)) * 100;
     spendingNeeded = nextMilestone.threshold - spending;
     nextVoucher = nextMilestone.voucher;
-    spendingProgressText = `${formatCurrency(spending)} / ${formatCurrency(
-      nextMilestone.threshold
-    )}`;
+    spendingProgressText = `${formatCurrency(spending)} / ${formatCurrency(nextMilestone.threshold)}`;
   } else {
     spendingProgress = 100;
     spendingProgressText = "🎉 Semua voucher spending sudah terbuka!";
   }
 
   const spendingProgressBar = document.getElementById("spendingProgressBar");
-  const spendingProgressText_el = document.getElementById(
-    "spendingProgressText"
-  );
+  const spendingProgressText_el = document.getElementById("spendingProgressText");
 
   if (spendingProgressBar) {
     spendingProgressBar.style.width = Math.min(spendingProgress, 100) + "%";
@@ -2879,9 +2664,7 @@ function showProfileModal() {
   if (spendingProgressText_el) {
     spendingProgressText_el.innerHTML = spendingProgressText;
     if (spendingNeeded > 0 && nextVoucher) {
-      spendingProgressText_el.innerHTML += `<br><small class="text-muted">Belanja ${formatCurrency(
-        spendingNeeded
-      )} lagi untuk voucher <strong>${nextVoucher}</strong></small>`;
+      spendingProgressText_el.innerHTML += `<br><small class="text-muted">Belanja ${formatCurrency(spendingNeeded)} lagi untuk voucher <strong>${nextVoucher}</strong></small>`;
     }
   }
 
@@ -2915,11 +2698,7 @@ function showMyVouchersModal() {
       allVouchers.push({
         code,
         ...voucher,
-        status: isExpired
-          ? "expired"
-          : usedVouchers.includes(code)
-          ? "used"
-          : "available",
+        status: isExpired ? "expired" : usedVouchers.includes(code) ? "used" : "available",
       });
     }
   });
@@ -2943,15 +2722,11 @@ function showMyVouchersModal() {
   });
 
   if (allVouchers.length === 0) {
-    list.innerHTML =
-      '<p class="text-center text-muted">Belum ada voucher tersedia</p>';
+    list.innerHTML = '<p class="text-center text-muted">Belum ada voucher tersedia</p>';
   } else {
     list.innerHTML = allVouchers
       .map((v) => {
-        const discountText =
-          v.type === "percent"
-            ? `${v.discount * 100}%`
-            : formatCurrency(v.discount);
+        const discountText = v.type === "percent" ? `${v.discount * 100}%` : formatCurrency(v.discount);
         let statusClass = "voucher-" + v.status;
         let statusIcon = "";
         let statusText = "";
@@ -2974,9 +2749,7 @@ function showMyVouchersModal() {
             ${statusIcon}
           </div>
           <div class="voucher-discount">Diskon ${discountText}</div>
-          <p class="voucher-description">${Validator.sanitize(
-            v.description
-          )}</p>
+          <p class="voucher-description">${Validator.sanitize(v.description)}</p>
           <small class="text-muted">${statusText}</small>
         </div>
       `;
@@ -3003,40 +2776,25 @@ function showBookingHistoryModal() {
   const history = userData.bookingHistory || [];
 
   if (history.length === 0) {
-    list.innerHTML =
-      '<p class="text-center text-muted py-4">Belum ada riwayat booking</p>';
+    list.innerHTML = '<p class="text-center text-muted py-4">Belum ada riwayat booking</p>';
   } else {
-    const sorted = [...history].sort(
-      (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
-    );
+    const sorted = [...history].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
     list.innerHTML = sorted
       .map(
         (booking) => `
       <div class="booking-history-card">
         <div class="booking-history-header">
-          <span class="booking-code">${Validator.sanitize(
-            booking.bookingCode
-          )}</span>
-          <span class="booking-date">${formatDateID(
-            booking.createdAt?.split("T")[0]
-          )}</span>
+          <span class="booking-code">${Validator.sanitize(booking.bookingCode)}</span>
+          <span class="booking-date">${formatDateID(booking.createdAt?.split("T")[0])}</span>
         </div>
         <div class="booking-history-body">
           <p><strong>Kamar:</strong> ${Validator.sanitize(booking.roomType)}</p>
-          <p><strong>Nomor Kamar:</strong> ${booking.roomNumber} (Lt. ${
-          booking.floor
-        })</p>
+          <p><strong>Nomor Kamar:</strong> ${booking.roomNumber} (Lt. ${booking.floor})</p>
           <p><strong>Check-in:</strong> ${formatDateID(booking.checkin)}</p>
           <p><strong>Check-out:</strong> ${formatDateID(booking.checkout)}</p>
           <p><strong>Total:</strong> ${formatCurrency(booking.totalPrice)}</p>
-          ${
-            booking.pointsEarned
-              ? `<p><strong>Poin Diperoleh:</strong> <span class="text-success">+${booking.pointsEarned.toLocaleString(
-                  "id-ID"
-                )}</span></p>`
-              : ""
-          }
+          ${booking.pointsEarned ? `<p><strong>Poin Diperoleh:</strong> <span class="text-success">+${booking.pointsEarned.toLocaleString("id-ID")}</span></p>` : ""}
         </div>
       </div>
     `
@@ -3055,9 +2813,7 @@ function initRoomFilter() {
     btn.addEventListener("click", function () {
       const filter = this.dataset.filter;
 
-      document
-        .querySelectorAll(".filter-btn")
-        .forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
       this.classList.add("active");
 
       document.querySelectorAll("#roomsContainer > div").forEach((card) => {
@@ -3197,8 +2953,7 @@ document.addEventListener("DOMContentLoaded", function () {
     checkinInput.addEventListener("change", function () {
       const checkin = new Date(this.value);
       checkin.setDate(checkin.getDate() + 1);
-      if (checkoutInput)
-        checkoutInput.min = checkin.toISOString().split("T")[0];
+      if (checkoutInput) checkoutInput.min = checkin.toISOString().split("T")[0];
       updateTotalPrice();
     });
   }
@@ -3219,10 +2974,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
   document.querySelectorAll(".event-addon-checkbox").forEach((cb) => {
     cb.addEventListener("change", function () {
-      const qtyContainer =
-        this.closest(".event-addon-item")?.querySelector(".event-addon-qty");
-      if (qtyContainer)
-        qtyContainer.style.display = this.checked ? "flex" : "none";
+      const qtyContainer = this.closest(".event-addon-item")?.querySelector(".event-addon-qty");
+      if (qtyContainer) qtyContainer.style.display = this.checked ? "flex" : "none";
       updateTotalPrice();
     });
   });
@@ -3233,9 +2986,7 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   // Form submit handler
-  const reservationForm =
-    document.getElementById("reservationForm") ||
-    document.getElementById("bookingForm");
+  const reservationForm = document.getElementById("reservationForm") || document.getElementById("bookingForm");
   if (reservationForm) {
     reservationForm.addEventListener("submit", handleReservationSubmit);
   }
@@ -3259,6 +3010,1707 @@ document.addEventListener("DOMContentLoaded", function () {
   console.log("✅ All components initialized!");
 });
 
+// Initialize Firebase (jika tersedia)
+let firebaseInitialized = false;
+
+try {
+  if (typeof firebase !== "undefined") {
+    firebase.initializeApp(firebaseConfig);
+    auth = firebase.auth();
+    db = firebase.firestore();
+    firebaseInitialized = true;
+    console.log("✅ Firebase initialized");
+  }
+} catch (error) {
+  console.warn("⚠️ Firebase not initialized:", error.message);
+}
+
 // ============================================================
-// END OF SCRIPT.JS v4
+// HOTEL LILIATH - FIXED COMPLETE JAVASCRIPT
+// ============================================================
+
+// ============================================================
+// STORAGE KEYS
+// ============================================================
+const STORAGE_KEYS = {
+  USERS: "liliath_users",
+  CURRENT_USER: "liliath_current_user",
+  USER_DATA: "liliath_user_data",
+  AUTH_TYPE: "liliath_auth_type",
+  BOOKINGS: "liliath_bookings",
+};
+
+let authType = null;
+
+// Initialize Firebase if available
+try {
+  if (typeof firebase !== "undefined") {
+    firebase.initializeApp(firebaseConfig);
+    auth = firebase.auth();
+    db = firebase.firestore();
+    firebaseInitialized = true;
+    console.log("✅ Firebase initialized");
+  }
+} catch (error) {
+  console.warn("⚠️ Firebase not available, using local storage only");
+}
+
+// ============================================================
+// UTILITY FUNCTIONS
+// ============================================================
+function generateUID() {
+  return "USR" + Date.now() + Math.random().toString(36).substr(2, 9).toUpperCase();
+}
+
+function generateBookingCode() {
+  const prefix = "LIL";
+  const dateStr = new Date().toISOString().slice(2, 10).replace(/-/g, "");
+  const random = Math.random().toString(36).substr(2, 6).toUpperCase();
+  return `${prefix}${dateStr}${random}`;
+}
+
+function getAvailableRoom(type) {
+  const rooms = availableRooms[type];
+  if (!rooms || rooms.length === 0) return { nomor: "TBD", lantai: 0 };
+  return rooms[Math.floor(Math.random() * rooms.length)];
+}
+
+function formatDateID(dateStr) {
+  if (!dateStr) return "-";
+  const months = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+  const d = new Date(dateStr);
+  if (isNaN(d.getTime())) return "-";
+  return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+function formatDateShort(dateString) {
+  if (!dateString) return "-";
+  const date = new Date(dateString);
+  if (isNaN(date.getTime())) return "-";
+  const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+  return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
+}
+
+function formatCurrency(amount) {
+  return "Rp " + (amount || 0).toLocaleString("id-ID");
+}
+
+function showNotification(message, type = "success") {
+  const existing = document.querySelector(".notification-toast");
+  if (existing) existing.remove();
+
+  const toast = document.createElement("div");
+  toast.className = `notification-toast ${type}`;
+  const icon = type === "success" ? "check-circle" : type === "error" ? "exclamation-circle" : "exclamation-triangle";
+  toast.innerHTML = `<i class="fas fa-${icon}"></i><span>${Validator.sanitize(message)}</span>`;
+  document.body.appendChild(toast);
+
+  setTimeout(() => toast.classList.add("show"), 100);
+  setTimeout(() => {
+    toast.classList.remove("show");
+    setTimeout(() => toast.remove(), 300);
+  }, 3000);
+}
+
+// ============================================================
+// LOCAL USER DATABASE
+// ============================================================
+function getLocalUsers() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || "{}");
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveLocalUsers(users) {
+  localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+}
+
+function findUserByEmail(email) {
+  const users = getLocalUsers();
+  return Object.values(users).find((u) => u.email.toLowerCase() === email.toLowerCase());
+}
+
+function findUserByUsername(username) {
+  const users = getLocalUsers();
+  return Object.values(users).find((u) => u.username && u.username.toLowerCase() === username.toLowerCase());
+}
+
+function createLocalUser(data) {
+  const users = getLocalUsers();
+  const uid = generateUID();
+
+  const newUser = {
+    uid: uid,
+    username: data.username,
+    email: data.email,
+    password: data.password,
+    displayName: data.displayName,
+    photoURL: `https://ui-avatars.com/api/?name=${encodeURIComponent(data.displayName)}&background=c9a961&color=fff&size=128`,
+    createdAt: new Date().toISOString(),
+    points: 0,
+    lifetimePoints: 0,
+    totalSpending: 0,
+    totalBookings: 0,
+    tier: "bronze",
+    vouchers: ["WELCOME5"],
+    usedVouchers: [],
+    bookingHistory: [],
+    pointsHistory: [],
+    redeemedRewards: [],
+  };
+
+  users[uid] = newUser;
+  saveLocalUsers(users);
+  return newUser;
+}
+
+function updateLocalUser(uid, updateData) {
+  const users = getLocalUsers();
+  if (users[uid]) {
+    users[uid] = { ...users[uid], ...updateData };
+    saveLocalUsers(users);
+    return users[uid];
+  }
+  return null;
+}
+
+function getLocalUserByUID(uid) {
+  const users = getLocalUsers();
+  return users[uid] || null;
+}
+
+function saveCurrentSession(user, data, type) {
+  localStorage.setItem(STORAGE_KEYS.CURRENT_USER, user.uid);
+  localStorage.setItem(STORAGE_KEYS.USER_DATA, JSON.stringify(data));
+  localStorage.setItem(STORAGE_KEYS.AUTH_TYPE, type);
+}
+
+function clearCurrentSession() {
+  localStorage.removeItem(STORAGE_KEYS.CURRENT_USER);
+  localStorage.removeItem(STORAGE_KEYS.USER_DATA);
+  localStorage.removeItem(STORAGE_KEYS.AUTH_TYPE);
+}
+
+function loadCurrentSession() {
+  const uid = localStorage.getItem(STORAGE_KEYS.CURRENT_USER);
+  const type = localStorage.getItem(STORAGE_KEYS.AUTH_TYPE);
+
+  if (uid && type === "local") {
+    const user = getLocalUserByUID(uid);
+    if (user) {
+      currentUser = {
+        uid: user.uid,
+        displayName: user.displayName,
+        email: user.email,
+        photoURL: user.photoURL,
+      };
+      userData = user;
+      authType = "local";
+      return true;
+    }
+  }
+  return false;
+}
+
+// ============================================================
+// PASSWORD STRENGTH CHECKER
+// ============================================================
+function checkPasswordStrength(password) {
+  let strength = 0;
+  if (password.length >= 8) strength++;
+  if (password.length >= 12) strength++;
+  if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength++;
+  if (/[0-9]/.test(password)) strength++;
+  if (/[^a-zA-Z0-9]/.test(password)) strength++;
+
+  const levels = ["", "weak", "fair", "good", "strong"];
+  const texts = ["", "Lemah", "Cukup", "Bagus", "Kuat"];
+  const level = Math.min(Math.floor(strength), 4);
+
+  return { level: levels[level], text: texts[level], score: strength };
+}
+
+function updatePasswordStrengthUI(password) {
+  const container = document.getElementById("passwordStrength");
+  if (!container) return;
+
+  if (!password || password.length === 0) {
+    container.innerHTML = "";
+    return;
+  }
+
+  const result = checkPasswordStrength(password);
+  container.innerHTML = `
+    <div class="strength-bar ${result.level}"></div>
+    <small class="password-strength-text ${result.level}">${result.text}</small>
+  `;
+}
+
+// ============================================================
+// TOGGLE PASSWORD VISIBILITY
+// ============================================================
+function togglePassword(inputId, button) {
+  const input = document.getElementById(inputId);
+  if (!input) return;
+
+  const icon = button.querySelector("i");
+  if (input.type === "password") {
+    input.type = "text";
+    if (icon) icon.className = "fas fa-eye-slash";
+  } else {
+    input.type = "password";
+    if (icon) icon.className = "fas fa-eye";
+  }
+}
+
+// ============================================================
+// SHOW AUTH MESSAGE
+// ============================================================
+function showAuthMessage(containerId, message, type = "error") {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+
+  container.style.display = "flex";
+  container.className = `auth-message ${type}`;
+  container.innerHTML = `<i class="fas fa-${type === "error" ? "exclamation-circle" : "check-circle"}"></i><span>${message}</span>`;
+
+  setTimeout(() => {
+    container.style.display = "none";
+  }, 5000);
+}
+
+// ============================================================
+// SET BUTTON LOADING
+// ============================================================
+function setButtonLoading(btn, loading) {
+  if (!btn) return;
+
+  if (loading) {
+    btn.classList.add("btn-loading");
+    btn.disabled = true;
+    btn.dataset.originalText = btn.innerHTML;
+    btn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span>Memproses...`;
+  } else {
+    btn.classList.remove("btn-loading");
+    btn.disabled = false;
+    if (btn.dataset.originalText) {
+      btn.innerHTML = btn.dataset.originalText;
+    }
+  }
+}
+
+// ============================================================
+// SHOW LOGIN MODAL
+// ============================================================
+function showLoginModal() {
+  const modalEl = document.getElementById("loginModal");
+  if (modalEl) {
+    const modal = new bootstrap.Modal(modalEl);
+    modal.show();
+  }
+}
+
+// ============================================================
+// SHOW FORGOT PASSWORD
+// ============================================================
+function showForgotPassword() {
+  Swal.fire({
+    icon: "info",
+    title: "Lupa Password",
+    html: `<p>Fitur reset password belum tersedia.</p><p>Silakan hubungi admin atau daftar akun baru.</p>`,
+    confirmButtonColor: "#c9a227",
+  });
+}
+
+// ============================================================
+// HANDLE LOCAL LOGIN - FIXED
+// ============================================================
+function handleLocalLogin(e) {
+  e.preventDefault();
+  console.log("🔐 Login attempt...");
+
+  const identifier = document.getElementById("loginIdentifier")?.value?.trim();
+  const password = document.getElementById("loginPassword")?.value;
+
+  if (!identifier || !password) {
+    showAuthMessage("loginMessage", "Semua field harus diisi", "error");
+    return;
+  }
+
+  const btn = document.getElementById("loginBtn");
+  setButtonLoading(btn, true);
+
+  setTimeout(() => {
+    let user = findUserByEmail(identifier);
+    if (!user) {
+      user = findUserByUsername(identifier);
+    }
+
+    if (!user) {
+      showAuthMessage("loginMessage", "Akun tidak ditemukan", "error");
+      setButtonLoading(btn, false);
+      return;
+    }
+
+    if (user.password !== password) {
+      showAuthMessage("loginMessage", "Password salah", "error");
+      setButtonLoading(btn, false);
+      return;
+    }
+
+    // Login sukses
+    authType = "local";
+    currentUser = {
+      uid: user.uid,
+      displayName: user.displayName,
+      email: user.email,
+      photoURL: user.photoURL,
+    };
+    userData = user;
+
+    saveCurrentSession(currentUser, userData, "local");
+    setButtonLoading(btn, false);
+
+    // Tutup modal
+    const modalEl = document.getElementById("loginModal");
+    if (modalEl) {
+      const modal = bootstrap.Modal.getInstance(modalEl);
+      if (modal) modal.hide();
+    }
+
+    updateUIForLoggedInUser();
+
+    Swal.fire({
+      icon: "success",
+      title: "Login Berhasil!",
+      text: `Selamat datang kembali, ${user.displayName}!`,
+      timer: 2000,
+      showConfirmButton: false,
+    });
+
+    document.getElementById("loginForm")?.reset();
+  }, 800);
+}
+
+// ============================================================
+// HANDLE LOCAL SIGNUP - FIXED (INI YANG PENTING!)
+// ============================================================
+function handleLocalSignup(e) {
+  e.preventDefault();
+  console.log("📝 Signup attempt...");
+
+  const displayName = document.getElementById("signupName")?.value?.trim();
+  const username = document.getElementById("signupUsername")?.value?.trim();
+  const email = document.getElementById("signupEmail")?.value?.trim();
+  const password = document.getElementById("signupPassword")?.value;
+  const confirmPassword = document.getElementById("signupConfirmPassword")?.value;
+  const agreeTerms = document.getElementById("agreeTerms")?.checked;
+
+  console.log("Form values:", { displayName, username, email, hasPassword: !!password });
+
+  // Validasi
+  if (!displayName || !username || !email || !password || !confirmPassword) {
+    showAuthMessage("signupMessage", "Semua field harus diisi", "error");
+    return;
+  }
+
+  if (!Validator.username(username)) {
+    showAuthMessage("signupMessage", "Username tidak valid (3-20 karakter, huruf/angka/underscore)", "error");
+    return;
+  }
+
+  if (!Validator.email(email)) {
+    showAuthMessage("signupMessage", "Format email tidak valid", "error");
+    return;
+  }
+
+  if (password.length < 8) {
+    showAuthMessage("signupMessage", "Password minimal 8 karakter", "error");
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    showAuthMessage("signupMessage", "Password dan konfirmasi tidak cocok", "error");
+    return;
+  }
+
+  if (!agreeTerms) {
+    showAuthMessage("signupMessage", "Anda harus menyetujui syarat & ketentuan", "error");
+    return;
+  }
+
+  // Cek duplikat
+  if (findUserByEmail(email)) {
+    showAuthMessage("signupMessage", "Email sudah terdaftar", "error");
+    return;
+  }
+
+  if (findUserByUsername(username)) {
+    showAuthMessage("signupMessage", "Username sudah digunakan", "error");
+    return;
+  }
+
+  const btn = document.getElementById("signupBtn");
+  setButtonLoading(btn, true);
+
+  setTimeout(() => {
+    // Buat user baru
+    const newUser = createLocalUser({
+      displayName,
+      username,
+      email,
+      password,
+    });
+
+    console.log("✅ User created:", newUser.uid);
+
+    // Auto login
+    authType = "local";
+    currentUser = {
+      uid: newUser.uid,
+      displayName: newUser.displayName,
+      email: newUser.email,
+      photoURL: newUser.photoURL,
+    };
+    userData = newUser;
+
+    saveCurrentSession(currentUser, userData, "local");
+    setButtonLoading(btn, false);
+
+    // Tutup modal
+    const modalEl = document.getElementById("loginModal");
+    if (modalEl) {
+      const modal = bootstrap.Modal.getInstance(modalEl);
+      if (modal) modal.hide();
+    }
+
+    updateUIForLoggedInUser();
+
+    Swal.fire({
+      icon: "success",
+      title: "Selamat Datang!",
+      html: `
+        <p>Hai <strong>${displayName}</strong>!</p>
+        <p>Akun Anda berhasil dibuat.</p>
+        <p>Anda mendapatkan voucher <strong>WELCOME5</strong> (Diskon 5%)</p>
+      `,
+      confirmButtonColor: "#c9a227",
+    });
+
+    if (typeof confetti !== "undefined") {
+      confetti({ particleCount: 150, spread: 90 });
+    }
+
+    document.getElementById("signupForm")?.reset();
+    const strengthContainer = document.getElementById("passwordStrength");
+    if (strengthContainer) strengthContainer.innerHTML = "";
+  }, 800);
+}
+
+// ============================================================
+// LOGIN WITH GOOGLE
+// ============================================================
+async function loginWithGoogle() {
+  if (!firebaseInitialized || !auth) {
+    Swal.fire({
+      icon: "warning",
+      title: "Google Login Tidak Tersedia",
+      text: "Silakan gunakan login dengan email dan password.",
+      confirmButtonColor: "#c9a227",
+    });
+    return;
+  }
+
+  try {
+    const provider = new firebase.auth.GoogleAuthProvider();
+    const result = await auth.signInWithPopup(provider);
+    const user = result.user;
+
+    authType = "google";
+
+    let existingLocalUser = findUserByEmail(user.email);
+
+    if (!existingLocalUser) {
+      existingLocalUser = createLocalUser({
+        displayName: user.displayName,
+        username: user.email.split("@")[0] + "_" + Date.now().toString(36).slice(-4),
+        email: user.email,
+        password: "GOOGLE_AUTH_" + Date.now(),
+      });
+      existingLocalUser.photoURL = user.photoURL;
+      updateLocalUser(existingLocalUser.uid, { photoURL: user.photoURL });
+    }
+
+    currentUser = {
+      uid: existingLocalUser.uid,
+      displayName: user.displayName,
+      email: user.email,
+      photoURL: user.photoURL,
+    };
+    userData = existingLocalUser;
+
+    saveCurrentSession(currentUser, userData, "google");
+
+    const modalEl = document.getElementById("loginModal");
+    if (modalEl) {
+      const modal = bootstrap.Modal.getInstance(modalEl);
+      if (modal) modal.hide();
+    }
+
+    updateUIForLoggedInUser();
+
+    Swal.fire({
+      icon: "success",
+      title: "Login Berhasil!",
+      text: `Selamat datang, ${user.displayName}!`,
+      timer: 2000,
+      showConfirmButton: false,
+    });
+
+    if (typeof confetti !== "undefined") {
+      confetti({ particleCount: 100, spread: 70 });
+    }
+  } catch (error) {
+    console.error("Google login error:", error);
+    Swal.fire({
+      icon: "error",
+      title: "Login Gagal",
+      text: error.message,
+      confirmButtonColor: "#c9a227",
+    });
+  }
+}
+
+// ============================================================
+// LOGOUT USER
+// ============================================================
+function logoutUser() {
+  Swal.fire({
+    title: "Logout?",
+    text: "Apakah Anda yakin ingin keluar?",
+    icon: "question",
+    showCancelButton: true,
+    confirmButtonColor: "#c9a227",
+    cancelButtonColor: "#6c757d",
+    confirmButtonText: "Ya, Logout",
+    cancelButtonText: "Batal",
+  }).then((result) => {
+    if (result.isConfirmed) {
+      if (auth && authType === "google") {
+        auth.signOut().catch(console.error);
+      }
+
+      clearCurrentSession();
+      currentUser = null;
+      userData = null;
+      authType = null;
+
+      updateUIForGuest();
+
+      Swal.fire({
+        icon: "success",
+        title: "Berhasil Logout",
+        timer: 1500,
+        showConfirmButton: false,
+      });
+    }
+  });
+}
+
+// ============================================================
+// UI UPDATES
+// ============================================================
+function updateUIForLoggedInUser() {
+  if (!currentUser || !userData) return;
+
+  DOM.setDisplay("guestMenu", "none");
+  DOM.setDisplay("userMenu", "block");
+
+  const userAvatar = DOM.get("userAvatar");
+  const userName = DOM.get("userName");
+  const navTierBadge = DOM.get("navTierBadge");
+  const navPoints = DOM.get("navPoints");
+
+  if (userAvatar) {
+    userAvatar.src = currentUser.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(currentUser.displayName)}&background=c9a961&color=fff&size=32`;
+  }
+  if (userName) {
+    userName.textContent = currentUser.displayName?.split(" ")[0] || "User";
+  }
+
+  const tier = getUserTier();
+  if (navTierBadge) {
+    navTierBadge.textContent = membershipTiers[tier].name;
+    navTierBadge.className = "user-tier-badge ms-2 " + tier;
+  }
+  if (navPoints) {
+    navPoints.textContent = (userData?.points || 0).toLocaleString("id-ID");
+  }
+
+  DOM.setDisplay("loginReminder", "none");
+  DOM.setDisplay("memberCTA", "none");
+  DOM.setDisplay("pointsPreviewSection", "block");
+
+  showAvailableVouchers();
+
+  const guestName = DOM.get("guestName");
+  const guestEmail = DOM.get("guestEmail");
+  if (guestName && !guestName.value) guestName.value = currentUser.displayName || "";
+  if (guestEmail && !guestEmail.value) guestEmail.value = currentUser.email || "";
+
+  updateTotalPrice();
+  renderAvailableRewardsInForm();
+}
+
+function updateUIForGuest() {
+  DOM.setDisplay("guestMenu", "block");
+  DOM.setDisplay("userMenu", "none");
+  DOM.setDisplay("loginReminder", "block");
+  DOM.setDisplay("memberCTA", "inline-block");
+  DOM.setDisplay("pointsPreviewSection", "none");
+  DOM.setDisplay("availableVouchersSection", "none");
+
+  renderAvailableRewardsInForm();
+}
+
+function showAvailableVouchers() {
+  if (!userData) return;
+
+  const section = DOM.get("availableVouchersSection");
+  const list = DOM.get("availableVouchersList");
+  if (!section || !list) return;
+
+  const tier = getUserTier();
+  const now = new Date();
+
+  let availableVouchers = [...(userData.vouchers || [])];
+
+  if (TIER_ORDER.indexOf(tier) >= TIER_ORDER.indexOf("silver")) availableVouchers.push("MEMBER10");
+  if (TIER_ORDER.indexOf(tier) >= TIER_ORDER.indexOf("gold")) availableVouchers.push("GOLD15");
+  if (TIER_ORDER.indexOf(tier) >= TIER_ORDER.indexOf("platinum")) availableVouchers.push("PLATINUM20");
+
+  availableVouchers = [...new Set(availableVouchers)].filter((code) => {
+    if ((userData.usedVouchers || []).includes(code)) return false;
+    const voucher = masterVouchers[code];
+    if (!voucher) return false;
+    if (voucher.expiry && new Date(voucher.expiry) < now) return false;
+    return true;
+  });
+
+  if (availableVouchers.length === 0) {
+    section.style.display = "none";
+    return;
+  }
+
+  section.style.display = "block";
+  list.innerHTML = "";
+
+  availableVouchers.forEach((code) => {
+    const voucher = masterVouchers[code];
+    if (!voucher) return;
+
+    const badge = document.createElement("button");
+    badge.type = "button";
+    badge.className = "btn btn-sm btn-outline-gold voucher-badge";
+    badge.innerHTML = `<i class="fas fa-ticket-alt me-1"></i>${code}`;
+    badge.title = voucher.description;
+
+    badge.addEventListener("click", function (e) {
+      e.preventDefault();
+      const voucherInput = DOM.get("voucherInput");
+      if (voucherInput) {
+        voucherInput.value = code;
+        applyVoucher();
+      }
+    });
+
+    list.appendChild(badge);
+  });
+}
+
+// ============================================================
+// MEMBERSHIP & POINTS
+// ============================================================
+function getUserTier() {
+  if (!userData) return "bronze";
+  const lifetimePoints = userData.lifetimePoints || userData.points || 0;
+
+  if (lifetimePoints >= membershipTiers.platinum.min) return "platinum";
+  if (lifetimePoints >= membershipTiers.gold.min) return "gold";
+  if (lifetimePoints >= membershipTiers.silver.min) return "silver";
+  return "bronze";
+}
+
+function calculatePoints(amount) {
+  if (!amount || amount <= 0) return 0;
+  const basePoints = Math.floor(amount / 10000);
+  const tier = getUserTier();
+  const multiplier = membershipTiers[tier].multiplier;
+  return Math.floor(basePoints * multiplier);
+}
+
+function addPointsToUser(points, description) {
+  if (!currentUser || !userData || points <= 0) return;
+
+  const pointsEntry = {
+    amount: points,
+    description: description,
+    date: new Date().toISOString(),
+    type: "earn",
+  };
+
+  userData.points = (userData.points || 0) + points;
+  userData.lifetimePoints = (userData.lifetimePoints || 0) + points;
+  userData.pointsHistory = userData.pointsHistory || [];
+  userData.pointsHistory.push(pointsEntry);
+
+  updateLocalUser(currentUser.uid, userData);
+  saveCurrentSession(currentUser, userData, authType);
+}
+
+function addSpendingToUser(amount) {
+  if (!currentUser || !userData || amount <= 0) return;
+
+  userData.totalSpending = (userData.totalSpending || 0) + amount;
+  userData.totalBookings = (userData.totalBookings || 0) + 1;
+
+  updateLocalUser(currentUser.uid, userData);
+  saveCurrentSession(currentUser, userData, authType);
+}
+
+// ============================================================
+// VOUCHER SYSTEM
+// ============================================================
+function applyVoucher() {
+  const voucherInput = DOM.get("voucherInput");
+  const status = DOM.get("voucherStatus");
+  const input = voucherInput?.value?.trim().toUpperCase();
+
+  if (!input) {
+    if (status) status.innerHTML = '<span class="text-warning">Masukkan kode voucher</span>';
+    appliedVoucher = null;
+    updateTotalPrice();
+    return;
+  }
+
+  const voucher = masterVouchers[input];
+
+  if (!voucher) {
+    if (status) status.innerHTML = '<span class="text-danger"><i class="fas fa-times-circle me-1"></i>Kode tidak valid</span>';
+    appliedVoucher = null;
+    updateTotalPrice();
+    return;
+  }
+
+  if (voucher.requireLogin && !currentUser) {
+    if (status) status.innerHTML = '<span class="text-warning"><i class="fas fa-lock me-1"></i>Login untuk menggunakan voucher</span>';
+    appliedVoucher = null;
+    updateTotalPrice();
+    return;
+  }
+
+  if (voucher.memberOnly && userData) {
+    if ((userData.usedVouchers || []).includes(input)) {
+      if (status) status.innerHTML = '<span class="text-danger"><i class="fas fa-times-circle me-1"></i>Voucher sudah digunakan</span>';
+      appliedVoucher = null;
+      updateTotalPrice();
+      return;
+    }
+  }
+
+  if (voucher.expiry && new Date(voucher.expiry) < new Date()) {
+    if (status) status.innerHTML = '<span class="text-danger"><i class="fas fa-times-circle me-1"></i>Voucher kadaluarsa</span>';
+    appliedVoucher = null;
+    updateTotalPrice();
+    return;
+  }
+
+  appliedVoucher = { code: input, ...voucher };
+  const discountText = voucher.type === "percent" ? `${voucher.discount * 100}%` : formatCurrency(voucher.discount);
+
+  if (status) {
+    status.innerHTML = `<span class="text-success"><i class="fas fa-check-circle me-1"></i>${voucher.message} (${discountText})</span>`;
+  }
+
+  if (typeof confetti !== "undefined") {
+    confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 } });
+  }
+
+  updateTotalPrice();
+}
+
+// ============================================================
+// REWARDS SYSTEM
+// ============================================================
+function getUserRewards() {
+  if (userData && userData.redeemedRewards) {
+    return userData.redeemedRewards;
+  }
+  return [];
+}
+
+function getAvailableRewards() {
+  const rewards = getUserRewards();
+  if (!rewards || rewards.length === 0) return [];
+
+  const now = new Date();
+  return rewards.filter((reward) => {
+    if (reward.isUsed === true) return false;
+    if (reward.expiresAt && new Date(reward.expiresAt) < now) return false;
+    return true;
+  });
+}
+
+function getSelectedRewardsData() {
+  const checkboxes = document.querySelectorAll('input[name="selectedRewards"]:checked');
+  if (!checkboxes || checkboxes.length === 0) return [];
+
+  const selectedRewards = [];
+  checkboxes.forEach((cb) => {
+    selectedRewards.push({
+      id: cb.value,
+      name: cb.dataset.name || "",
+      value: parseFloat(cb.dataset.value) || 0,
+      discountPercent: parseFloat(cb.dataset.discount) || 0,
+      isDiscount: cb.dataset.isDiscount === "true",
+      isUpgrade: cb.dataset.isUpgrade === "true",
+    });
+  });
+
+  return selectedRewards;
+}
+
+function calculateRewardDiscount(subtotal) {
+  const selectedRewards = getSelectedRewardsData();
+  if (!selectedRewards || selectedRewards.length === 0) {
+    return { totalDiscount: 0, discountPercent: 0, rewardValue: 0, selectedRewards: [] };
+  }
+
+  let totalDiscount = 0;
+  let totalValue = 0;
+  let discountPercent = 0;
+
+  selectedRewards.forEach((reward) => {
+    if (reward.isDiscount) {
+      discountPercent += reward.discountPercent;
+    } else if (!reward.isUpgrade) {
+      totalValue += reward.value;
+    }
+  });
+
+  if (discountPercent > 0) {
+    totalDiscount += (subtotal * discountPercent) / 100;
+  }
+  totalDiscount += totalValue;
+
+  return {
+    totalDiscount: Math.min(totalDiscount, subtotal),
+    discountPercent,
+    rewardValue: totalValue,
+    selectedRewards,
+  };
+}
+
+function renderAvailableRewardsInForm() {
+  const container = DOM.get("availableRewardsContainer");
+  if (!container) return;
+
+  if (!currentUser || !userData) {
+    container.innerHTML = `
+      <div class="rewards-login-prompt">
+        <div class="rewards-login-icon"><i class="fas fa-gift"></i></div>
+        <p>Login untuk menggunakan reward</p>
+        <button type="button" class="btn btn-outline-gold btn-sm" onclick="showLoginModal()">
+          <i class="fas fa-sign-in-alt me-2"></i>Login
+        </button>
+      </div>
+    `;
+    return;
+  }
+
+  const availableRewards = getAvailableRewards();
+
+  if (availableRewards.length === 0) {
+    container.innerHTML = `
+      <div class="no-rewards-message">
+        <i class="fas fa-gift"></i>
+        <p>Belum ada reward tersedia</p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = `
+    <div class="rewards-selection-section">
+      <h6><i class="fas fa-gift me-2"></i>Gunakan Reward (${availableRewards.length} tersedia)</h6>
+      <div class="rewards-checkbox-list">
+        ${availableRewards
+          .map(
+            (reward) => `
+          <label class="reward-checkbox-item">
+            <input type="checkbox" name="selectedRewards" value="${reward.id}"
+                   data-name="${reward.name}" data-value="${reward.value || 0}"
+                   data-discount="${reward.discountPercent || 0}"
+                   data-is-discount="${reward.isDiscount || false}"
+                   data-is-upgrade="${reward.isUpgrade || false}"
+                   onchange="updateTotalPrice()">
+            <div class="reward-checkbox-content">
+              <i class="fas ${reward.icon || "fa-gift"}"></i>
+              <div class="reward-checkbox-info">
+                <span class="reward-checkbox-name">${reward.name}</span>
+                <span class="reward-checkbox-desc">${reward.description}</span>
+              </div>
+            </div>
+          </label>
+        `
+          )
+          .join("")}
+      </div>
+    </div>
+  `;
+}
+
+function markRewardsAsUsed(rewardIds, bookingId) {
+  if (!rewardIds || rewardIds.length === 0) return;
+  if (!currentUser || !userData) return;
+
+  let rewards = userData.redeemedRewards || [];
+  rewards = rewards.map((reward) => {
+    if (rewardIds.includes(reward.id) && !reward.isUsed) {
+      return { ...reward, isUsed: true, usedInBooking: bookingId, usedAt: new Date().toISOString() };
+    }
+    return reward;
+  });
+
+  userData.redeemedRewards = rewards;
+  updateLocalUser(currentUser.uid, userData);
+  saveCurrentSession(currentUser, userData, authType);
+  renderAvailableRewardsInForm();
+}
+
+// ============================================================
+// UPDATE TOTAL PRICE
+// ============================================================
+function updateTotalPrice() {
+  const roomType = DOM.get("roomType")?.value;
+  const checkin = DOM.get("checkinDate")?.value;
+  const checkout = DOM.get("checkoutDate")?.value;
+
+  if (!roomType || !checkin || !checkout) {
+    DOM.setText("roomPriceDisplay", "Rp 0");
+    DOM.setDisplay("addonsRow", "none");
+    DOM.setDisplay("discountRow", "none");
+    DOM.setDisplay("rewardDiscountRow", "none");
+    DOM.setText("nightsInfo", "(0 malam)");
+    DOM.setText("totalPrice", "Rp 0");
+    DOM.setText("pointsEarned", "+0 Poin");
+    currentTotalPrice = 0;
+    return;
+  }
+
+  const checkinDate = new Date(checkin);
+  const checkoutDate = new Date(checkout);
+
+  if (checkoutDate <= checkinDate) {
+    DOM.setText("nightsInfo", "(Tanggal tidak valid)");
+    DOM.setText("totalPrice", "Rp 0");
+    currentTotalPrice = 0;
+    return;
+  }
+
+  const nights = Math.ceil((checkoutDate - checkinDate) / (1000 * 60 * 60 * 24));
+  const basePrice = (roomPrices[roomType] || 0) * nights;
+
+  let experiencePrice = 0;
+  document.querySelectorAll(".addon-checkbox:checked").forEach((cb) => {
+    experiencePrice += parseInt(cb.value) || 0;
+  });
+
+  const subtotal = basePrice + experiencePrice;
+
+  DOM.setText("roomPriceDisplay", formatCurrency(basePrice));
+
+  if (experiencePrice > 0) {
+    DOM.setDisplay("addonsRow", "flex");
+    DOM.setText("addonsPrice", formatCurrency(experiencePrice));
+  } else {
+    DOM.setDisplay("addonsRow", "none");
+  }
+
+  let voucherDiscountValue = 0;
+  if (appliedVoucher) {
+    voucherDiscountValue = appliedVoucher.type === "percent" ? subtotal * appliedVoucher.discount : Math.min(appliedVoucher.discount, subtotal);
+
+    DOM.setDisplay("discountRow", "flex");
+    DOM.setText("discountLabel", `Diskon (${appliedVoucher.code})`);
+    DOM.setText("discountAmount", "- " + formatCurrency(Math.round(voucherDiscountValue)));
+  } else {
+    DOM.setDisplay("discountRow", "none");
+  }
+
+  let rewardDiscountValue = 0;
+  const subtotalAfterVoucher = subtotal - voucherDiscountValue;
+  const rewardData = calculateRewardDiscount(subtotalAfterVoucher);
+  rewardDiscountValue = rewardData.totalDiscount;
+
+  if (rewardDiscountValue > 0) {
+    DOM.setDisplay("rewardDiscountRow", "flex");
+    DOM.setText("rewardDiscountAmount", "- " + formatCurrency(Math.round(rewardDiscountValue)));
+  } else {
+    DOM.setDisplay("rewardDiscountRow", "none");
+  }
+
+  const totalDiscount = voucherDiscountValue + rewardDiscountValue;
+  const total = Math.max(0, Math.round(subtotal - totalDiscount));
+
+  DOM.setText("nightsInfo", `(${nights} malam)`);
+  DOM.setText("totalPrice", formatCurrency(total));
+  currentTotalPrice = total;
+
+  if (currentUser && userData) {
+    const points = calculatePoints(total);
+    DOM.setText("pointsEarned", "+" + points.toLocaleString("id-ID") + " Poin");
+  } else {
+    DOM.setText("pointsEarned", "+0 Poin");
+  }
+}
+
+// ============================================================
+// RESET BOOKING FORM
+// ============================================================
+function resetBookingForm() {
+  const form = document.getElementById("reservationForm") || document.getElementById("bookingForm");
+  if (form) form.reset();
+
+  appliedVoucher = null;
+  currentTotalPrice = 0;
+
+  document.querySelectorAll(".addon-checkbox, input[name='selectedRewards']").forEach((cb) => {
+    cb.checked = false;
+  });
+
+  const voucherStatus = DOM.get("voucherStatus");
+  const voucherInput = DOM.get("voucherInput");
+  if (voucherStatus) voucherStatus.innerHTML = "";
+  if (voucherInput) voucherInput.value = "";
+
+  if (currentUser) {
+    const guestName = DOM.get("guestName");
+    const guestEmail = DOM.get("guestEmail");
+    if (guestName) guestName.value = currentUser.displayName || "";
+    if (guestEmail) guestEmail.value = currentUser.email || "";
+  }
+
+  updateTotalPrice();
+  if (currentUser) renderAvailableRewardsInForm();
+}
+
+// ============================================================
+// HANDLE RESERVATION SUBMIT
+// ============================================================
+function handleReservationSubmit(e) {
+  e.preventDefault();
+
+  if (isProcessingBooking) {
+    showNotification("Reservasi sedang diproses...", "warning");
+    return;
+  }
+
+  const formData = {
+    name: Validator.sanitize(DOM.get("guestName")?.value?.trim() || ""),
+    email: DOM.get("guestEmail")?.value?.trim() || "",
+    phone: DOM.get("guestPhone")?.value?.trim() || "",
+    roomType: DOM.get("roomType")?.value || "",
+    checkin: DOM.get("checkinDate")?.value || "",
+    checkout: DOM.get("checkoutDate")?.value || "",
+    guestCount: DOM.get("guestCount")?.value || "1",
+    specialRequest: Validator.sanitize(DOM.get("specialRequest")?.value?.trim() || ""),
+  };
+
+  const errors = Validator.validateBooking(formData);
+  if (errors.length > 0) {
+    Swal.fire({
+      icon: "warning",
+      title: "Data Belum Lengkap",
+      html: errors.map((err) => `<p>• ${err}</p>`).join(""),
+      confirmButtonColor: "#c9a227",
+    });
+    return;
+  }
+
+  const checkinDate = new Date(formData.checkin);
+  const checkoutDate = new Date(formData.checkout);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  if (checkinDate < today) {
+    Swal.fire({ icon: "warning", title: "Tanggal Tidak Valid", text: "Check-in tidak boleh di masa lalu", confirmButtonColor: "#c9a227" });
+    return;
+  }
+
+  if (checkoutDate <= checkinDate) {
+    Swal.fire({ icon: "warning", title: "Tanggal Tidak Valid", text: "Check-out harus setelah check-in", confirmButtonColor: "#c9a227" });
+    return;
+  }
+
+  isProcessingBooking = true;
+
+  const nights = Math.ceil((checkoutDate - checkinDate) / (1000 * 60 * 60 * 24));
+
+  const addons = [];
+  let addonsTotalPrice = 0;
+  document.querySelectorAll(".addon-checkbox:checked").forEach((cb) => {
+    addons.push(cb.dataset.name || "Add-on");
+    addonsTotalPrice += parseInt(cb.value) || 0;
+  });
+
+  const selectedRewards = getSelectedRewardsData();
+
+  const bookingCode = generateBookingCode();
+  const assigned = getAvailableRoom(formData.roomType);
+  const pointsEarnedValue = currentUser ? calculatePoints(currentTotalPrice) : 0;
+
+  const bookingData = {
+    bookingCode,
+    name: formData.name,
+    email: formData.email,
+    phone: formData.phone,
+    roomType: formData.roomType,
+    roomNumber: assigned.nomor,
+    floor: assigned.lantai,
+    checkin: formData.checkin,
+    checkout: formData.checkout,
+    nights,
+    guests: formData.guestCount,
+    totalPrice: currentTotalPrice,
+    specialRequest: formData.specialRequest,
+    addons,
+    addonsTotalPrice,
+    voucherCode: appliedVoucher?.code || null,
+    usedRewards: selectedRewards.map((r) => ({ id: r.id, name: r.name })),
+    pointsEarned: pointsEarnedValue,
+    createdAt: new Date().toISOString(),
+    status: "confirmed",
+    userId: currentUser?.uid || null,
+  };
+
+  Swal.fire({
+    title: "Memproses Reservasi...",
+    html: `<div class="spinner-border text-warning mb-3"></div><p>Menyimpan data...</p>`,
+    allowOutsideClick: false,
+    showConfirmButton: false,
+  });
+
+  setTimeout(() => {
+    try {
+      if (currentUser && userData) {
+        userData.bookingHistory = userData.bookingHistory || [];
+        userData.bookingHistory.push(bookingData);
+
+        addPointsToUser(pointsEarnedValue, `Booking ${formData.roomType} - ${bookingCode}`);
+        addSpendingToUser(currentTotalPrice);
+
+        if (appliedVoucher && appliedVoucher.memberOnly) {
+          userData.usedVouchers = userData.usedVouchers || [];
+          userData.usedVouchers.push(appliedVoucher.code);
+        }
+
+        if (selectedRewards.length > 0) {
+          markRewardsAsUsed(
+            selectedRewards.map((r) => r.id),
+            bookingCode
+          );
+        }
+
+        updateLocalUser(currentUser.uid, userData);
+        saveCurrentSession(currentUser, userData, authType);
+      }
+
+      const allBookings = JSON.parse(localStorage.getItem("liliath_bookings") || "[]");
+      allBookings.push(bookingData);
+      localStorage.setItem("liliath_bookings", JSON.stringify(allBookings));
+      localStorage.setItem("lastReservation", JSON.stringify(bookingData));
+
+      Swal.close();
+      resetBookingForm();
+
+      Swal.fire({
+        icon: "success",
+        title: "Reservasi Berhasil!",
+        html: `
+          <p>Kode Booking: <strong>${bookingCode}</strong></p>
+          ${pointsEarnedValue > 0 ? `<p class="text-success">+${pointsEarnedValue.toLocaleString("id-ID")} Poin!</p>` : ""}
+        `,
+        confirmButtonColor: "#c9a227",
+      });
+
+      if (typeof confetti !== "undefined") {
+        confetti({ particleCount: 150, spread: 90 });
+      }
+    } catch (error) {
+      console.error("Booking error:", error);
+      Swal.fire({ icon: "error", title: "Gagal", text: error.message, confirmButtonColor: "#c9a227" });
+    } finally {
+      isProcessingBooking = false;
+    }
+  }, 1500);
+}
+
+// ============================================================
+// MODAL FUNCTIONS
+// ============================================================
+function showPointsModal() {
+  if (!currentUser || !userData) {
+    showNotification("Silakan login terlebih dahulu", "warning");
+    showLoginModal();
+    return;
+  }
+
+  const modalEl = document.getElementById("pointsModal");
+  if (!modalEl) return;
+
+  const modal = new bootstrap.Modal(modalEl);
+
+  DOM.setText("modalSaldoPoin", (userData.points || 0).toLocaleString("id-ID"));
+  DOM.setText("modalLifetimePoin", (userData.lifetimePoints || userData.points || 0).toLocaleString("id-ID"));
+
+  const tier = getUserTier();
+  DOM.setText("modalTierName", membershipTiers[tier]?.name || tier);
+  DOM.setText("modalMultiplier", `${membershipTiers[tier]?.multiplier || 1}x`);
+
+  renderRewardsCatalog();
+  renderMyRewards();
+  renderPointsHistory();
+
+  modal.show();
+}
+
+function renderRewardsCatalog() {
+  const container = document.getElementById("rewardsCatalogContainer");
+  if (!container || !userData) return;
+
+  const userPoints = userData.points || 0;
+
+  let html = '<div class="rewards-catalog">';
+  Object.entries(rewardsCatalog).forEach(([id, reward]) => {
+    const canRedeem = userPoints >= reward.points;
+    html += `
+      <div class="reward-item ${!canRedeem ? "disabled" : ""}">
+        <div class="reward-item-icon"><i class="fas ${reward.icon}"></i></div>
+        <div class="reward-item-info">
+          <div class="reward-item-name">${reward.name}</div>
+          <div class="reward-item-desc">${reward.description}</div>
+          <span class="reward-points-badge"><i class="fas fa-coins"></i> ${reward.points.toLocaleString("id-ID")}</span>
+        </div>
+        <button class="btn btn-sm ${canRedeem ? "btn-gold" : "btn-secondary"}" 
+                onclick="redeemReward('${id}', ${reward.points})" ${!canRedeem ? "disabled" : ""}>
+          ${canRedeem ? "Tukar" : "Terkunci"}
+        </button>
+      </div>
+    `;
+  });
+  html += "</div>";
+  container.innerHTML = html;
+}
+
+function redeemReward(rewardId, pointsCost) {
+  if (!currentUser || !userData) {
+    showLoginModal();
+    return;
+  }
+
+  const reward = rewardsCatalog[rewardId];
+  if (!reward) return;
+
+  if ((userData.points || 0) < pointsCost) {
+    Swal.fire({ icon: "warning", title: "Poin Tidak Cukup", confirmButtonColor: "#c9a227" });
+    return;
+  }
+
+  Swal.fire({
+    icon: "question",
+    title: "Tukar Poin?",
+    html: `<p>Tukar <strong>${pointsCost.toLocaleString("id-ID")} poin</strong> untuk <strong>${reward.name}</strong>?</p>`,
+    showCancelButton: true,
+    confirmButtonColor: "#c9a227",
+    confirmButtonText: "Ya, Tukar",
+    cancelButtonText: "Batal",
+  }).then((result) => {
+    if (result.isConfirmed) {
+      const newReward = {
+        id: `RWD-${Date.now()}-${Math.random().toString(36).substr(2, 5).toUpperCase()}`,
+        rewardId,
+        name: reward.name,
+        description: reward.description,
+        icon: reward.icon,
+        pointsCost,
+        value: reward.value || 0,
+        isDiscount: reward.isDiscount || false,
+        discountPercent: reward.discountPercent || 0,
+        isUpgrade: reward.isUpgrade || false,
+        redeemedAt: new Date().toISOString(),
+        isUsed: false,
+        expiresAt: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString(),
+      };
+
+      userData.points = (userData.points || 0) - pointsCost;
+      userData.pointsHistory = userData.pointsHistory || [];
+      userData.pointsHistory.push({
+        amount: pointsCost,
+        description: `Redeem: ${reward.name}`,
+        date: new Date().toISOString(),
+        type: "redeem",
+      });
+      userData.redeemedRewards = userData.redeemedRewards || [];
+      userData.redeemedRewards.push(newReward);
+
+      updateLocalUser(currentUser.uid, userData);
+      saveCurrentSession(currentUser, userData, authType);
+
+      Swal.fire({ icon: "success", title: "Berhasil!", text: `${reward.name} siap digunakan`, confirmButtonColor: "#c9a227" });
+
+      if (typeof confetti !== "undefined") confetti({ particleCount: 100, spread: 70 });
+
+      updateUIForLoggedInUser();
+      renderAvailableRewardsInForm();
+      showPointsModal();
+    }
+  });
+}
+
+function renderMyRewards() {
+  const container = document.getElementById("myRewardsContainer");
+  if (!container) return;
+
+  const rewards = getAvailableRewards();
+
+  if (rewards.length === 0) {
+    container.innerHTML = `<div class="empty-state"><i class="fas fa-box-open"></i><p>Belum ada reward</p></div>`;
+    return;
+  }
+
+  container.innerHTML = `
+    <div class="my-rewards-list">
+      ${rewards
+        .map(
+          (reward) => `
+        <div class="my-reward-item">
+          <i class="fas ${reward.icon || "fa-gift"}"></i>
+          <div class="my-reward-info">
+            <h6>${reward.name}</h6>
+            <small>Berlaku hingga ${formatDateShort(reward.expiresAt)}</small>
+          </div>
+        </div>
+      `
+        )
+        .join("")}
+    </div>
+  `;
+}
+
+function renderPointsHistory() {
+  const container = document.getElementById("pointsHistoryContainer");
+  if (!container || !userData) return;
+
+  const history = userData.pointsHistory || [];
+
+  if (history.length === 0) {
+    container.innerHTML = `<div class="empty-state"><p>Belum ada riwayat</p></div>`;
+    return;
+  }
+
+  const sorted = [...history].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 15);
+
+  container.innerHTML = `
+    <div class="history-list">
+      ${sorted
+        .map((item) => {
+          const isEarn = item.type === "earn";
+          return `
+          <div class="history-item">
+            <i class="fas ${isEarn ? "fa-plus text-success" : "fa-gift text-warning"}"></i>
+            <div class="history-info">
+              <p>${item.description || "Transaksi"}</p>
+              <small>${formatDateShort(item.date)}</small>
+            </div>
+            <span class="${isEarn ? "text-success" : "text-warning"}">
+              ${isEarn ? "+" : "-"}${(item.amount || 0).toLocaleString("id-ID")}
+            </span>
+          </div>
+        `;
+        })
+        .join("")}
+    </div>
+  `;
+}
+
+function showProfileModal() {
+  if (!currentUser || !userData) return;
+
+  const modalEl = document.getElementById("profileModal");
+  if (!modalEl) return;
+
+  const modal = new bootstrap.Modal(modalEl);
+
+  const profileAvatar = document.getElementById("profileAvatar");
+  if (profileAvatar) profileAvatar.src = currentUser.photoURL || "https://via.placeholder.com/120";
+
+  DOM.setText("profileName", currentUser.displayName || "User");
+  DOM.setText("profileEmail", currentUser.email);
+  DOM.setText("profilePoints", (userData.points || 0).toLocaleString("id-ID"));
+  DOM.setText("profileBookings", userData.totalBookings || 0);
+  DOM.setText("profileSpending", formatCurrency(userData.totalSpending || 0));
+
+  const tier = getUserTier();
+  const profileTierBadge = document.getElementById("profileTierBadge");
+  if (profileTierBadge) {
+    profileTierBadge.textContent = membershipTiers[tier].name;
+    profileTierBadge.className = "member-tier-badge " + tier;
+  }
+
+  modal.show();
+}
+
+function showMyVouchersModal() {
+  if (!currentUser || !userData) return;
+
+  const modalEl = document.getElementById("myVouchersModal");
+  if (!modalEl) return;
+
+  const modal = new bootstrap.Modal(modalEl);
+  const list = document.getElementById("vouchersList");
+  if (!list) return;
+
+  const usedVouchers = userData.usedVouchers || [];
+  const allVouchers = (userData.vouchers || [])
+    .map((code) => {
+      const voucher = masterVouchers[code];
+      return voucher
+        ? {
+            code,
+            ...voucher,
+            status: usedVouchers.includes(code) ? "used" : "available",
+          }
+        : null;
+    })
+    .filter(Boolean);
+
+  if (allVouchers.length === 0) {
+    list.innerHTML = '<p class="text-center text-muted">Belum ada voucher</p>';
+  } else {
+    list.innerHTML = allVouchers
+      .map((v) => {
+        const discountText = v.type === "percent" ? `${v.discount * 100}%` : formatCurrency(v.discount);
+        return `
+        <div class="voucher-card voucher-${v.status}">
+          <div class="voucher-header">
+            <span class="voucher-code">${v.code}</span>
+            <i class="fas fa-${v.status === "available" ? "check-circle text-success" : "times-circle text-danger"}"></i>
+          </div>
+          <div class="voucher-discount">Diskon ${discountText}</div>
+          <p class="voucher-description">${v.description}</p>
+          <small>${v.status === "available" ? "Tersedia" : "Sudah Digunakan"}</small>
+        </div>
+      `;
+      })
+      .join("");
+  }
+
+  modal.show();
+}
+
+function showBookingHistoryModal() {
+  if (!currentUser || !userData) return;
+
+  const modalEl = document.getElementById("bookingHistoryModal");
+  if (!modalEl) return;
+
+  const modal = new bootstrap.Modal(modalEl);
+  const list = document.getElementById("bookingHistoryList");
+  if (!list) return;
+
+  const history = userData.bookingHistory || [];
+
+  if (history.length === 0) {
+    list.innerHTML = '<p class="text-center text-muted py-4">Belum ada riwayat booking</p>';
+  } else {
+    const sorted = [...history].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    list.innerHTML = sorted
+      .map(
+        (booking) => `
+      <div class="booking-history-card">
+        <div class="booking-history-header">
+          <span class="booking-code">${booking.bookingCode}</span>
+          <span class="booking-date">${formatDateShort(booking.createdAt)}</span>
+        </div>
+        <div class="booking-history-body">
+          <p><strong>Kamar:</strong> ${booking.roomType} (${booking.roomNumber})</p>
+          <p><strong>Check-in:</strong> ${formatDateID(booking.checkin)}</p>
+          <p><strong>Check-out:</strong> ${formatDateID(booking.checkout)}</p>
+          <p><strong>Total:</strong> ${formatCurrency(booking.totalPrice)}</p>
+        </div>
+      </div>
+    `
+      )
+      .join("");
+  }
+
+  modal.show();
+}
+
+// ============================================================
+// HELPER FUNCTIONS
+// ============================================================
+function scrollFacilities(direction) {
+  const container = DOM.get("facilitiesScroll");
+  if (container) container.scrollBy({ left: direction * 350, behavior: "smooth" });
+}
+
+function selectRoom(roomType) {
+  const roomSelect = DOM.get("roomType");
+  if (roomSelect) {
+    roomSelect.value = roomType;
+    updateTotalPrice();
+  }
+  setTimeout(() => {
+    document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" });
+  }, 100);
+}
+
+function printConfirmation() {
+  window.print();
+}
+
+function backToHome() {
+  window.location.href = "index.html";
+}
+
+// ============================================================
+// INITIALIZATION - FIXED
+// ============================================================
+document.addEventListener("DOMContentLoaded", function () {
+  console.log("🚀 Hotel Liliath Script Initialized");
+
+  // Initialize AOS
+  if (typeof AOS !== "undefined") {
+    AOS.init({ duration: 800, once: true });
+  }
+
+  // Load session
+  if (loadCurrentSession()) {
+    console.log("✅ Session loaded:", currentUser?.displayName);
+    updateUIForLoggedInUser();
+  } else {
+    updateUIForGuest();
+  }
+
+  // Set date inputs
+  const today = new Date().toISOString().split("T")[0];
+  const checkinInput = document.getElementById("checkinDate");
+  const checkoutInput = document.getElementById("checkoutDate");
+
+  if (checkinInput) checkinInput.min = today;
+  if (checkoutInput) checkoutInput.min = today;
+
+  if (checkinInput) {
+    checkinInput.addEventListener("change", function () {
+      const checkin = new Date(this.value);
+      checkin.setDate(checkin.getDate() + 1);
+      if (checkoutInput) checkoutInput.min = checkin.toISOString().split("T")[0];
+      updateTotalPrice();
+    });
+  }
+
+  if (checkoutInput) {
+    checkoutInput.addEventListener("change", updateTotalPrice);
+  }
+
+  const roomTypeSelect = document.getElementById("roomType");
+  if (roomTypeSelect) {
+    roomTypeSelect.addEventListener("change", updateTotalPrice);
+  }
+
+  // Add-on listeners
+  document.querySelectorAll(".addon-checkbox").forEach((cb) => {
+    cb.addEventListener("change", updateTotalPrice);
+  });
+
+  // Password strength listener
+  const signupPassword = document.getElementById("signupPassword");
+  if (signupPassword) {
+    signupPassword.addEventListener("input", function () {
+      updatePasswordStrengthUI(this.value);
+    });
+  }
+
+  // ============================================================
+  // FORM HANDLERS - FIXED (INI YANG PALING PENTING!)
+  // ============================================================
+
+  // Login Form
+  const loginForm = document.getElementById("loginForm");
+  if (loginForm) {
+    loginForm.addEventListener("submit", handleLocalLogin);
+    console.log("✅ Login form listener attached");
+  }
+
+  // Signup Form - FIXED
+  const signupForm = document.getElementById("signupForm");
+  if (signupForm) {
+    signupForm.addEventListener("submit", handleLocalSignup);
+    console.log("✅ Signup form listener attached");
+  } else {
+    console.error("❌ signupForm tidak ditemukan! Pastikan HTML punya form dengan id='signupForm'");
+  }
+
+  // Reservation Form
+  const reservationForm = document.getElementById("reservationForm") || document.getElementById("bookingForm");
+  if (reservationForm) {
+    reservationForm.addEventListener("submit", handleReservationSubmit);
+    console.log("✅ Reservation form listener attached");
+  }
+
+  // ============================================================
+  // TAB SWITCHING FOR REGISTER
+  // ============================================================
+  const loginModalEl = document.getElementById("loginModal");
+  if (loginModalEl) {
+    loginModalEl.addEventListener("shown.bs.modal", function () {
+      // Cek apakah perlu switch ke tab register
+      const shouldShowRegister = sessionStorage.getItem("showRegisterTab");
+      if (shouldShowRegister === "true") {
+        sessionStorage.removeItem("showRegisterTab");
+        const registerTab = document.getElementById("register-tab");
+        if (registerTab) {
+          registerTab.click();
+        }
+      }
+    });
+  }
+
+  // Tombol "Daftar Sekarang" - switch ke tab register
+  document.querySelectorAll('[data-show-register="true"], .btn-daftar-sekarang').forEach((btn) => {
+    btn.addEventListener("click", function (e) {
+      sessionStorage.setItem("showRegisterTab", "true");
+    });
+  });
+
+  // Navbar scroll effect
+  window.addEventListener("scroll", function () {
+    const navbar = document.getElementById("mainNav");
+    if (navbar) navbar.classList.toggle("scrolled", window.scrollY > 100);
+  });
+
+  // Render rewards
+  setTimeout(() => {
+    renderAvailableRewardsInForm();
+  }, 500);
+
+  console.log("✅ All components initialized!");
+});
+
+// ============================================================
+// END OF SCRIPT
 // ============================================================
