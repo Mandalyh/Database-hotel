@@ -6,19 +6,10 @@
     <title>Hotel Liliath - Luxury Redefined</title>
 
     <!-- CSS Libraries -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="index.css" />
 
@@ -37,16 +28,9 @@
     <!-- ==================== NAVIGATION ==================== -->
     <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
       <div class="container">
-        <a class="navbar-brand" href="index.html">
-          <span class="brand-icon">✦</span> LILIATH
-        </a>
+        <a class="navbar-brand" href="index.html"> <span class="brand-icon">✦</span> LILIATH </a>
 
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarNav"
-        >
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
           <span class="navbar-toggler-icon"></span>
         </button>
 
@@ -76,33 +60,15 @@
 
             <!-- Guest Menu -->
             <li class="nav-item" id="guestMenu">
-              <button
-                class="btn btn-outline-light btn-sm ms-3"
-                onclick="showLoginModal()"
-              >
-                <i class="fas fa-user me-1"></i> Login
-              </button>
+              <button class="btn btn-outline-light btn-sm ms-3" onclick="showLoginModal()"><i class="fas fa-user me-1"></i> Login</button>
             </li>
 
             <!-- User Menu (Dropdown) -->
             <li class="nav-item dropdown" id="userMenu" style="display: none">
-              <a
-                class="nav-link dropdown-toggle d-flex align-items-center"
-                href="#"
-                role="button"
-                data-bs-toggle="dropdown"
-              >
-                <img
-                  id="userAvatar"
-                  src=""
-                  alt="Avatar"
-                  class="rounded-circle me-2"
-                  style="width: 32px; height: 32px; object-fit: cover"
-                />
+              <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                <img id="userAvatar" src="" alt="Avatar" class="rounded-circle me-2" style="width: 32px; height: 32px; object-fit: cover" />
                 <span id="userName">User</span>
-                <span class="user-tier-badge ms-2" id="navTierBadge"
-                  >Bronze</span
-                >
+                <span class="user-tier-badge ms-2" id="navTierBadge">Bronze</span>
               </a>
               <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark">
                 <li class="dropdown-header">
@@ -113,51 +79,23 @@
                 </li>
                 <li><hr class="dropdown-divider" /></li>
                 <li>
-                  <a
-                    class="dropdown-item"
-                    href="#"
-                    onclick="showProfileModal()"
-                  >
-                    <i class="fas fa-user me-2"></i> Profil Saya
-                  </a>
+                  <a class="dropdown-item" href="#" onclick="showProfileModal()"> <i class="fas fa-user me-2"></i> Profil Saya </a>
                 </li>
                 <li>
-                  <a
-                    class="dropdown-item"
-                    href="#"
-                    onclick="showMyVouchersModal()"
-                  >
-                    <i class="fas fa-ticket-alt me-2"></i> Voucher Saya
-                  </a>
+                  <a class="dropdown-item" href="#" onclick="showMyVouchersModal()"> <i class="fas fa-ticket-alt me-2"></i> Voucher Saya </a>
                 </li>
                 <li>
-                  <a
-                    class="dropdown-item"
-                    href="#"
-                    onclick="showBookingHistoryModal()"
-                  >
-                    <i class="fas fa-history me-2"></i> Riwayat Booking
-                  </a>
+                  <a class="dropdown-item" href="#" onclick="showBookingHistoryModal()"> <i class="fas fa-history me-2"></i> Riwayat Booking </a>
                 </li>
                 <li>
-                  <a class="dropdown-item" href="#" onclick="showPointsModal()">
-                    <i class="fas fa-coins me-2"></i> Poin & Rewards
-                  </a>
+                  <a class="dropdown-item" href="#" onclick="showPointsModal()"> <i class="fas fa-coins me-2"></i> Poin & Rewards </a>
                 </li>
                 <li>
-                  <a class="dropdown-item" href="membership.html">
-                    <i class="fas fa-crown me-2"></i> Membership
-                  </a>
+                  <a class="dropdown-item" href="membership.html"> <i class="fas fa-crown me-2"></i> Membership </a>
                 </li>
                 <li><hr class="dropdown-divider" /></li>
                 <li>
-                  <a
-                    class="dropdown-item text-danger"
-                    href="#"
-                    onclick="logoutUser()"
-                  >
-                    <i class="fas fa-sign-out-alt me-2"></i> Logout
-                  </a>
+                  <a class="dropdown-item text-danger" href="#" onclick="logoutUser()"> <i class="fas fa-sign-out-alt me-2"></i> Logout </a>
                 </li>
               </ul>
             </li>
@@ -173,14 +111,10 @@
         <h1 class="hero-title">HOTEL LILIATH</h1>
         <p class="hero-subtitle">Where Luxury Meets Elegance</p>
         <div class="hero-divider"></div>
-        <p class="hero-description">
-          Rasakan kemewahan tak terbatas di jantung Jakarta
-        </p>
+        <p class="hero-description">Rasakan kemewahan tak terbatas di jantung Jakarta</p>
         <div class="hero-buttons">
           <a href="#booking" class="btn btn-luxury">Reservasi Sekarang</a>
-          <a href="rooms.html" class="btn btn-outline-luxury-light"
-            >Lihat Kamar</a
-          >
+          <a href="rooms.html" class="btn btn-outline-luxury-light">Lihat Kamar</a>
         </div>
       </div>
       <div class="scroll-indicator">
@@ -198,22 +132,13 @@
           <div class="member-benefits-content">
             <h4>Jadi Member Liliath!</h4>
             <p>
-              Login dengan Google untuk mendapatkan
-              <strong>voucher WELCOME5</strong> (diskon 5%), kumpulkan poin, dan
-              nikmati berbagai keuntungan eksklusif!
+              Daftar atau login untuk mendapatkan
+              <strong>voucher WELCOME5</strong> (diskon 5%), kumpulkan poin, dan nikmati berbagai keuntungan eksklusif!
             </p>
           </div>
           <div class="member-benefits-action">
-            <button
-              class="btn btn-member-login"
-              onclick="showLoginModal()"
-              id="memberCTA"
-            >
-              <i class="fab fa-google me-2"></i> Login Sekarang
-            </button>
-            <a href="membership.html" class="btn btn-member-info">
-              <i class="fas fa-info-circle me-2"></i> Pelajari
-            </a>
+            <button class="btn btn-member-login" onclick="showLoginModal()" id="memberCTA"><i class="fas fa-sign-in-alt me-2"></i> Login Sekarang</button>
+            <a href="membership.html" class="btn btn-member-info"> <i class="fas fa-info-circle me-2"></i> Pelajari </a>
           </div>
         </div>
       </div>
@@ -226,11 +151,7 @@
           <!-- Image Column -->
           <div class="col-lg-6" data-aos="fade-right">
             <div class="about-image-wrapper">
-              <img
-                src="/frontend/assets/lobbyy.avif"
-                alt="Hotel Liliath"
-                class="img-fluid rounded-luxury"
-              />
+              <img src="/frontend/assets/lobbyy.avif" alt="Hotel Liliath" class="img-fluid rounded-luxury" />
               <div class="floating-badge">
                 <div class="badge-content">
                   <i class="fas fa-star"></i>
@@ -245,20 +166,10 @@
           <div class="col-lg-6" data-aos="fade-left">
             <div class="section-header">
               <span class="section-subtitle">Tentang Kami</span>
-              <h2 class="section-title">
-                Hotel Bintang Lima di Jantung Jakarta
-              </h2>
+              <h2 class="section-title">Hotel Bintang Lima di Jantung Jakarta</h2>
             </div>
-            <p class="section-text">
-              Hotel Liliath berdiri megah di pusat kota Jakarta, menawarkan
-              pengalaman menginap yang tak terlupakan dengan perpaduan sempurna
-              antara <strong>kemewahan modern</strong> dan keanggunan klasik.
-            </p>
-            <p class="section-text">
-              Dengan <strong>250+ kamar dan suite</strong> yang dirancang oleh
-              arsitek internasional, setiap sudut Hotel Liliath memancarkan
-              kemewahan dan kenyamanan.
-            </p>
+            <p class="section-text">Hotel Liliath berdiri megah di pusat kota Jakarta, menawarkan pengalaman menginap yang tak terlupakan dengan perpaduan sempurna antara <strong>kemewahan modern</strong> dan keanggunan klasik.</p>
+            <p class="section-text">Dengan <strong>250+ kamar dan suite</strong> yang dirancang oleh arsitek internasional, setiap sudut Hotel Liliath memancarkan kemewahan dan kenyamanan.</p>
             <div class="about-features">
               <div class="feature-item">
                 <i class="fas fa-award"></i>
@@ -275,9 +186,7 @@
                 </div>
               </div>
             </div>
-            <a href="rooms.html" class="btn btn-luxury mt-3"
-              >Lihat Semua Kamar</a
-            >
+            <a href="rooms.html" class="btn btn-luxury mt-3">Lihat Semua Kamar</a>
           </div>
         </div>
       </div>
@@ -289,9 +198,7 @@
         <div class="section-header text-center" data-aos="fade-up">
           <span class="section-subtitle">AKOMODASI</span>
           <h2 class="section-title">Kamar Unggulan Kami</h2>
-          <p class="section-description">
-            Pilihan kamar terbaik dengan fasilitas premium untuk kenyamanan Anda
-          </p>
+          <p class="section-description">Pilihan kamar terbaik dengan fasilitas premium untuk kenyamanan Anda</p>
         </div>
 
         <div class="row g-4">
@@ -299,14 +206,9 @@
           <div class="col-lg-4 col-md-6" data-aos="fade-up">
             <div class="room-card-new">
               <div class="room-image-wrapper">
-                <img
-                  src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600"
-                  alt="Deluxe Room"
-                />
+                <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600" alt="Deluxe Room" />
                 <div class="room-overlay">
-                  <a href="rooms.html#deluxe" class="btn btn-view-room">
-                    <i class="fas fa-eye me-2"></i> Lihat Detail
-                  </a>
+                  <a href="rooms.html#deluxe" class="btn btn-view-room"> <i class="fas fa-eye me-2"></i> Lihat Detail </a>
                 </div>
                 <span class="room-category">Deluxe</span>
               </div>
@@ -329,36 +231,20 @@
                     <span class="price-value">Rp 850.000</span>
                     <span class="price-per">/malam</span>
                   </div>
-                  <a
-                    href="#booking"
-                    class="btn btn-book-room"
-                    onclick="selectRoom('Deluxe Room')"
-                    >Pesan</a
-                  >
+                  <a href="#booking" class="btn btn-book-room" onclick="selectRoom('Deluxe Room')">Pesan</a>
                 </div>
               </div>
             </div>
           </div>
 
           <!-- Executive Suite (Featured) -->
-          <div
-            class="col-lg-4 col-md-6"
-            data-aos="fade-up"
-            data-aos-delay="100"
-          >
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
             <div class="room-card-new featured">
-              <div class="room-popular-badge">
-                <i class="fas fa-fire me-1"></i> Paling Populer
-              </div>
+              <div class="room-popular-badge"><i class="fas fa-fire me-1"></i> Paling Populer</div>
               <div class="room-image-wrapper">
-                <img
-                  src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600"
-                  alt="Executive Suite"
-                />
+                <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600" alt="Executive Suite" />
                 <div class="room-overlay">
-                  <a href="rooms.html#executive" class="btn btn-view-room">
-                    <i class="fas fa-eye me-2"></i> Lihat Detail
-                  </a>
+                  <a href="rooms.html#executive" class="btn btn-view-room"> <i class="fas fa-eye me-2"></i> Lihat Detail </a>
                 </div>
                 <span class="room-category premium">Executive</span>
               </div>
@@ -382,33 +268,19 @@
                     <span class="price-value">Rp 1.500.000</span>
                     <span class="price-per">/malam</span>
                   </div>
-                  <a
-                    href="#booking"
-                    class="btn btn-book-room"
-                    onclick="selectRoom('Executive Suite')"
-                    >Pesan</a
-                  >
+                  <a href="#booking" class="btn btn-book-room" onclick="selectRoom('Executive Suite')">Pesan</a>
                 </div>
               </div>
             </div>
           </div>
 
           <!-- Presidential Suite -->
-          <div
-            class="col-lg-4 col-md-6"
-            data-aos="fade-up"
-            data-aos-delay="200"
-          >
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
             <div class="room-card-new">
               <div class="room-image-wrapper">
-                <img
-                  src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600"
-                  alt="Presidential Suite"
-                />
+                <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600" alt="Presidential Suite" />
                 <div class="room-overlay">
-                  <a href="rooms.html#presidential" class="btn btn-view-room">
-                    <i class="fas fa-eye me-2"></i> Lihat Detail
-                  </a>
+                  <a href="rooms.html#presidential" class="btn btn-view-room"> <i class="fas fa-eye me-2"></i> Lihat Detail </a>
                 </div>
                 <span class="room-category exclusive">Presidential</span>
               </div>
@@ -433,12 +305,7 @@
                     <span class="price-value">Rp 3.500.000</span>
                     <span class="price-per">/malam</span>
                   </div>
-                  <a
-                    href="#booking"
-                    class="btn btn-book-room"
-                    onclick="selectRoom('Presidential Suite')"
-                    >Pesan</a
-                  >
+                  <a href="#booking" class="btn btn-book-room" onclick="selectRoom('Presidential Suite')">Pesan</a>
                 </div>
               </div>
             </div>
@@ -446,9 +313,7 @@
         </div>
 
         <div class="text-center mt-5" data-aos="fade-up">
-          <a href="rooms.html" class="btn btn-outline-luxury btn-lg">
-            <i class="fas fa-door-open me-2"></i> Lihat Semua Kamar (12 Tipe)
-          </a>
+          <a href="rooms.html" class="btn btn-outline-luxury btn-lg"> <i class="fas fa-door-open me-2"></i> Lihat Semua Kamar (12 Tipe) </a>
         </div>
       </div>
     </section>
@@ -459,9 +324,7 @@
         <div class="section-header text-center" data-aos="fade-up">
           <span class="section-subtitle text-gold">FASILITAS</span>
           <h2 class="section-title text-white">Fasilitas Kelas Dunia</h2>
-          <p class="section-description text-white-50">
-            Nikmati berbagai fasilitas premium untuk pengalaman menginap terbaik
-          </p>
+          <p class="section-description text-white-50">Nikmati berbagai fasilitas premium untuk pengalaman menginap terbaik</p>
         </div>
 
         <!-- Scroll Buttons -->
@@ -487,36 +350,23 @@
               </div>
               <div class="facility-content">
                 <h5>Infinity Pool</h5>
-                <p>
-                  Kolam renang rooftop dengan pemandangan spektakuler kota
-                  Jakarta di lantai 25.
-                </p>
-                <div class="facility-hours">
-                  <i class="fas fa-clock"></i> 06:00 - 22:00 WIB
-                </div>
+                <p>Kolam renang rooftop dengan pemandangan spektakuler kota Jakarta di lantai 25.</p>
+                <div class="facility-hours"><i class="fas fa-clock"></i> 06:00 - 22:00 WIB</div>
               </div>
             </div>
 
             <!-- Luxury Spa -->
             <div class="facility-card-new">
               <div class="facility-image">
-                <img
-                  src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600"
-                  alt="Luxury Spa"
-                />
+                <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600" alt="Luxury Spa" />
                 <div class="facility-overlay">
                   <i class="fas fa-spa"></i>
                 </div>
               </div>
               <div class="facility-content">
                 <h5>Luxury Spa & Wellness</h5>
-                <p>
-                  Treatment premium dari terapis profesional bersertifikat
-                  internasional.
-                </p>
-                <div class="facility-hours">
-                  <i class="fas fa-clock"></i> 09:00 - 21:00 WIB
-                </div>
+                <p>Treatment premium dari terapis profesional bersertifikat internasional.</p>
+                <div class="facility-hours"><i class="fas fa-clock"></i> 09:00 - 21:00 WIB</div>
               </div>
             </div>
 
@@ -530,13 +380,8 @@
               </div>
               <div class="facility-content">
                 <h5>Fine Dining Restaurant</h5>
-                <p>
-                  Restaurant mewah dengan chef bintang Michelin dan menu
-                  internasional.
-                </p>
-                <div class="facility-hours">
-                  <i class="fas fa-clock"></i> 11:00 - 23:00 WIB
-                </div>
+                <p>Restaurant mewah dengan chef bintang Michelin dan menu internasional.</p>
+                <div class="facility-hours"><i class="fas fa-clock"></i> 11:00 - 23:00 WIB</div>
               </div>
             </div>
 
@@ -550,13 +395,8 @@
               </div>
               <div class="facility-content">
                 <h5>Fitness Center</h5>
-                <p>
-                  Gym modern dengan peralatan terbaru dan personal trainer
-                  profesional.
-                </p>
-                <div class="facility-hours">
-                  <i class="fas fa-clock"></i> 24 Jam
-                </div>
+                <p>Gym modern dengan peralatan terbaru dan personal trainer profesional.</p>
+                <div class="facility-hours"><i class="fas fa-clock"></i> 24 Jam</div>
               </div>
             </div>
 
@@ -570,13 +410,8 @@
               </div>
               <div class="facility-content">
                 <h5>Sky Bar & Lounge</h5>
-                <p>
-                  Bar eksklusif di lantai 28 dengan panorama malam Jakarta yang
-                  memukau.
-                </p>
-                <div class="facility-hours">
-                  <i class="fas fa-clock"></i> 17:00 - 02:00 WIB
-                </div>
+                <p>Bar eksklusif di lantai 28 dengan panorama malam Jakarta yang memukau.</p>
+                <div class="facility-hours"><i class="fas fa-clock"></i> 17:00 - 02:00 WIB</div>
               </div>
             </div>
 
@@ -590,13 +425,8 @@
               </div>
               <div class="facility-content">
                 <h5>Business Center</h5>
-                <p>
-                  Ruang meeting modern dengan teknologi canggih untuk keperluan
-                  bisnis Anda.
-                </p>
-                <div class="facility-hours">
-                  <i class="fas fa-clock"></i> 24 Jam
-                </div>
+                <p>Ruang meeting modern dengan teknologi canggih untuk keperluan bisnis Anda.</p>
+                <div class="facility-hours"><i class="fas fa-clock"></i> 24 Jam</div>
               </div>
             </div>
 
@@ -610,36 +440,23 @@
               </div>
               <div class="facility-content">
                 <h5>Kids Club</h5>
-                <p>
-                  Area bermain anak dengan pengawasan profesional dan kegiatan
-                  edukatif.
-                </p>
-                <div class="facility-hours">
-                  <i class="fas fa-clock"></i> 08:00 - 20:00 WIB
-                </div>
+                <p>Area bermain anak dengan pengawasan profesional dan kegiatan edukatif.</p>
+                <div class="facility-hours"><i class="fas fa-clock"></i> 08:00 - 20:00 WIB</div>
               </div>
             </div>
 
             <!-- Ballroom -->
             <div class="facility-card-new">
               <div class="facility-image">
-                <img
-                  src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=600"
-                  alt="Grand Ballroom"
-                />
+                <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=600" alt="Grand Ballroom" />
                 <div class="facility-overlay">
                   <i class="fas fa-crown"></i>
                 </div>
               </div>
               <div class="facility-content">
                 <h5>Grand Ballroom</h5>
-                <p>
-                  Ballroom mewah kapasitas 1000 tamu untuk wedding dan corporate
-                  events.
-                </p>
-                <div class="facility-hours">
-                  <i class="fas fa-clock"></i> By Reservation
-                </div>
+                <p>Ballroom mewah kapasitas 1000 tamu untuk wedding dan corporate events.</p>
+                <div class="facility-hours"><i class="fas fa-clock"></i> By Reservation</div>
               </div>
             </div>
           </div>
@@ -656,9 +473,7 @@
         <div class="section-header text-center" data-aos="fade-up">
           <span class="section-subtitle">EVENTS</span>
           <h2 class="section-title">Event & Acara Mendatang</h2>
-          <p class="section-description">
-            Jangan lewatkan berbagai acara spesial di Hotel Liliath
-          </p>
+          <p class="section-description">Jangan lewatkan berbagai acara spesial di Hotel Liliath</p>
         </div>
 
         <div class="row g-4">
@@ -666,10 +481,7 @@
           <div class="col-lg-6" data-aos="fade-up">
             <div class="event-card featured">
               <div class="event-image">
-                <img
-                  src="https://images.unsplash.com/photo-1467810563316-b5476525c0f9?w=800"
-                  alt="New Year's Eve Gala"
-                />
+                <img src="https://images.unsplash.com/photo-1467810563316-b5476525c0f9?w=800" alt="New Year's Eve Gala" />
                 <div class="event-date-badge">
                   <span class="day">31</span>
                   <span class="month">DES</span>
@@ -682,35 +494,18 @@
                   <span><i class="fas fa-clock"></i> 19:00 - 01:00 WIB</span>
                 </div>
                 <h4 class="event-title">New Year's Eve Gala Dinner 2026</h4>
-                <p class="event-description">
-                  Rayakan malam pergantian tahun dengan kemewahan! Nikmati gala
-                  dinner eksklusif dengan live music, unlimited champagne, dan
-                  pesta kembang api spektakuler dari rooftop.
-                </p>
+                <p class="event-description">Rayakan malam pergantian tahun dengan kemewahan! Nikmati gala dinner eksklusif dengan live music, unlimited champagne, dan pesta kembang api spektakuler dari rooftop.</p>
                 <div class="event-details">
                   <div class="event-price">
                     <span class="label">Mulai dari</span>
                     <span class="price">Rp 2.500.000</span>
                     <span class="per">/orang</span>
                   </div>
-                  <div class="event-location">
-                    <i class="fas fa-map-marker-alt"></i> Grand Ballroom &
-                    Rooftop
-                  </div>
+                  <div class="event-location"><i class="fas fa-map-marker-alt"></i> Grand Ballroom & Rooftop</div>
                 </div>
                 <div class="event-actions">
-                  <a
-                    href="#booking"
-                    class="btn btn-luxury"
-                    onclick="selectEvent('newyear')"
-                    >Reservasi</a
-                  >
-                  <button
-                    class="btn btn-outline-luxury"
-                    onclick="showEventDetails('newyear')"
-                  >
-                    <i class="fas fa-info-circle"></i> Detail
-                  </button>
+                  <a href="#booking" class="btn btn-luxury" onclick="selectEvent('newyear')">Reservasi</a>
+                  <button class="btn btn-outline-luxury" onclick="showEventDetails('newyear')"><i class="fas fa-info-circle"></i> Detail</button>
                 </div>
               </div>
             </div>
@@ -720,10 +515,7 @@
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
             <div class="event-card">
               <div class="event-image">
-                <img
-                  src="https://images.unsplash.com/photo-1482517967863-00e15c9b44be?w=800"
-                  alt="Christmas Celebration"
-                />
+                <img src="https://images.unsplash.com/photo-1482517967863-00e15c9b44be?w=800" alt="Christmas Celebration" />
                 <div class="event-date-badge">
                   <span class="day">25</span>
                   <span class="month">DES</span>
@@ -735,37 +527,19 @@
                   <span><i class="fas fa-calendar"></i> 25 Desember 2025</span>
                   <span><i class="fas fa-clock"></i> 12:00 - 22:00 WIB</span>
                 </div>
-                <h4 class="event-title">
-                  Christmas Celebration Brunch & Dinner
-                </h4>
-                <p class="event-description">
-                  Rayakan Natal bersama keluarga dengan Christmas Brunch &
-                  Dinner buffet mewah. Sajian spesial, dekorasi meriah, dan
-                  kunjungan Santa Claus untuk si kecil!
-                </p>
+                <h4 class="event-title">Christmas Celebration Brunch & Dinner</h4>
+                <p class="event-description">Rayakan Natal bersama keluarga dengan Christmas Brunch & Dinner buffet mewah. Sajian spesial, dekorasi meriah, dan kunjungan Santa Claus untuk si kecil!</p>
                 <div class="event-details">
                   <div class="event-price">
                     <span class="label">Mulai dari</span>
                     <span class="price">Rp 750.000</span>
                     <span class="per">/orang</span>
                   </div>
-                  <div class="event-location">
-                    <i class="fas fa-map-marker-alt"></i> Liliath Restaurant
-                  </div>
+                  <div class="event-location"><i class="fas fa-map-marker-alt"></i> Liliath Restaurant</div>
                 </div>
                 <div class="event-actions">
-                  <a
-                    href="#booking"
-                    class="btn btn-luxury"
-                    onclick="selectEvent('christmas')"
-                    >Reservasi</a
-                  >
-                  <button
-                    class="btn btn-outline-luxury"
-                    onclick="showEventDetails('christmas')"
-                  >
-                    <i class="fas fa-info-circle"></i> Detail
-                  </button>
+                  <a href="#booking" class="btn btn-luxury" onclick="selectEvent('christmas')">Reservasi</a>
+                  <button class="btn btn-outline-luxury" onclick="showEventDetails('christmas')"><i class="fas fa-info-circle"></i> Detail</button>
                 </div>
               </div>
             </div>
@@ -775,10 +549,7 @@
           <div class="col-lg-4" data-aos="fade-up">
             <div class="event-card compact">
               <div class="event-image">
-                <img
-                  src="https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?w=600"
-                  alt="Jazz Night"
-                />
+                <img src="https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?w=600" alt="Jazz Night" />
                 <div class="event-date-badge small">
                   <span class="day">SAB</span>
                   <span class="month">Weekly</span>
@@ -790,20 +561,12 @@
                   <span><i class="fas fa-clock"></i> 20:00 WIB</span>
                 </div>
                 <h5 class="event-title">Weekend Jazz Night</h5>
-                <p class="event-description">
-                  Live jazz performance dari musisi ternama setiap Sabtu malam
-                  di Sky Bar.
-                </p>
+                <p class="event-description">Live jazz performance dari musisi ternama setiap Sabtu malam di Sky Bar.</p>
                 <div class="event-price-inline">
                   <span class="price">Rp 350.000</span>
                   <span class="note">termasuk 2 cocktails</span>
                 </div>
-                <a
-                  href="#booking"
-                  class="btn btn-sm btn-luxury w-100 mt-3"
-                  onclick="selectEvent('jazz')"
-                  >Reservasi</a
-                >
+                <a href="#booking" class="btn btn-sm btn-luxury w-100 mt-3" onclick="selectEvent('jazz')">Reservasi</a>
               </div>
             </div>
           </div>
@@ -812,10 +575,7 @@
           <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
             <div class="event-card compact">
               <div class="event-image">
-                <img
-                  src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=600"
-                  alt="Wine Tasting"
-                />
+                <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=600" alt="Wine Tasting" />
                 <div class="event-date-badge small">
                   <span class="day">20</span>
                   <span class="month">DES</span>
@@ -827,20 +587,12 @@
                   <span><i class="fas fa-clock"></i> 19:00 WIB</span>
                 </div>
                 <h5 class="event-title">Premium Wine Tasting Night</h5>
-                <p class="event-description">
-                  Eksplorasi wine premium dari berbagai negara bersama sommelier
-                  profesional.
-                </p>
+                <p class="event-description">Eksplorasi wine premium dari berbagai negara bersama sommelier profesional.</p>
                 <div class="event-price-inline">
                   <span class="price">Rp 1.200.000</span>
                   <span class="note">8 premium wines</span>
                 </div>
-                <a
-                  href="#booking"
-                  class="btn btn-sm btn-luxury w-100 mt-3"
-                  onclick="selectEvent('wine')"
-                  >Reservasi</a
-                >
+                <a href="#booking" class="btn btn-sm btn-luxury w-100 mt-3" onclick="selectEvent('wine')">Reservasi</a>
               </div>
             </div>
           </div>
@@ -849,10 +601,7 @@
           <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
             <div class="event-card compact">
               <div class="event-image">
-                <img
-                  src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600"
-                  alt="Holiday Spa"
-                />
+                <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600" alt="Holiday Spa" />
                 <div class="event-date-badge small">
                   <span class="day">DES</span>
                   <span class="month">Promo</span>
@@ -861,25 +610,15 @@
               </div>
               <div class="event-content">
                 <div class="event-meta">
-                  <span
-                    ><i class="fas fa-calendar"></i> 1-31 Desember 2025</span
-                  >
+                  <span><i class="fas fa-calendar"></i> 1-31 Desember 2025</span>
                 </div>
                 <h5 class="event-title">Holiday Spa Retreat Package</h5>
-                <p class="event-description">
-                  Paket spa lengkap selama bulan Desember dengan diskon hingga
-                  30%!
-                </p>
+                <p class="event-description">Paket spa lengkap selama bulan Desember dengan diskon hingga 30%!</p>
                 <div class="event-price-inline">
                   <span class="price-old">Rp 2.000.000</span>
                   <span class="price">Rp 1.400.000</span>
                 </div>
-                <a
-                  href="#booking"
-                  class="btn btn-sm btn-luxury w-100 mt-3"
-                  onclick="selectEvent('spa')"
-                  >Reservasi</a
-                >
+                <a href="#booking" class="btn btn-sm btn-luxury w-100 mt-3" onclick="selectEvent('spa')">Reservasi</a>
               </div>
             </div>
           </div>
@@ -888,34 +627,20 @@
           <div class="col-lg-6" data-aos="fade-up">
             <div class="event-card horizontal">
               <div class="event-image">
-                <img
-                  src="/frontend/assets/stay.avif"
-                  alt="Staycation Package"
-                />
+                <img src="/frontend/assets/stay.avif" alt="Staycation Package" />
                 <span class="event-tag">🏨 Staycation</span>
               </div>
               <div class="event-content">
                 <div class="event-meta">
-                  <span
-                    ><i class="fas fa-calendar"></i> 30 Des 2025 - 2 Jan
-                    2026</span
-                  >
+                  <span><i class="fas fa-calendar"></i> 30 Des 2025 - 2 Jan 2026</span>
                 </div>
                 <h5 class="event-title">New Year Staycation Package</h5>
-                <p class="event-description">
-                  Paket menginap spesial dengan akses ke New Year's Eve Party,
-                  breakfast, dan late checkout.
-                </p>
+                <p class="event-description">Paket menginap spesial dengan akses ke New Year's Eve Party, breakfast, dan late checkout.</p>
                 <div class="event-price-inline">
                   <span class="price">Rp 5.500.000</span>
                   <span class="note">2 malam di Executive Suite</span>
                 </div>
-                <a
-                  href="#booking"
-                  class="btn btn-sm btn-luxury mt-2"
-                  onclick="selectEvent('staycation')"
-                  >Reservasi</a
-                >
+                <a href="#booking" class="btn btn-sm btn-luxury mt-2" onclick="selectEvent('staycation')">Reservasi</a>
               </div>
             </div>
           </div>
@@ -932,20 +657,12 @@
                   <span><i class="fas fa-calendar"></i> Januari 2026</span>
                 </div>
                 <h5 class="event-title">January Wellness Detox Program</h5>
-                <p class="event-description">
-                  Program detox dan wellness setelah liburan. Termasuk healthy
-                  meals, yoga sessions, dan spa treatments.
-                </p>
+                <p class="event-description">Program detox dan wellness setelah liburan. Termasuk healthy meals, yoga sessions, dan spa treatments.</p>
                 <div class="event-price-inline">
                   <span class="price">Rp 8.500.000</span>
                   <span class="note">3D2N package</span>
                 </div>
-                <a
-                  href="#booking"
-                  class="btn btn-sm btn-luxury mt-2"
-                  onclick="selectEvent('wellness')"
-                  >Reservasi</a
-                >
+                <a href="#booking" class="btn btn-sm btn-luxury mt-2" onclick="selectEvent('wellness')">Reservasi</a>
               </div>
             </div>
           </div>
@@ -954,32 +671,17 @@
           <div class="col-12" data-aos="fade-up">
             <div class="event-banner">
               <div class="event-banner-bg">
-                <img
-                  src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=1200"
-                  alt="Valentine Preview"
-                />
+                <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=1200" alt="Valentine Preview" />
               </div>
               <div class="event-banner-content">
                 <span class="event-tag upcoming">💕 Coming in February</span>
                 <h3>Valentine's Day Special 2026</h3>
-                <p>
-                  Romantic dinner, couple spa, dan rose petal turndown service.
-                  Pre-book sekarang dan dapatkan early bird discount 15%!
-                </p>
+                <p>Romantic dinner, couple spa, dan rose petal turndown service. Pre-book sekarang dan dapatkan early bird discount 15%!</p>
                 <div class="event-banner-details">
                   <span><i class="fas fa-calendar"></i> 14 Februari 2026</span>
-                  <span
-                    ><i class="fas fa-tag"></i> Early Bird: Rp
-                    3.500.000/couple</span
-                  >
+                  <span><i class="fas fa-tag"></i> Early Bird: Rp 3.500.000/couple</span>
                 </div>
-                <a
-                  href="#booking"
-                  class="btn btn-luxury mt-3"
-                  onclick="selectEvent('valentine')"
-                >
-                  <i class="fas fa-heart me-2"></i> Reservasi Valentine Package
-                </a>
+                <a href="#booking" class="btn btn-luxury mt-3" onclick="selectEvent('valentine')"> <i class="fas fa-heart me-2"></i> Reservasi Valentine Package </a>
               </div>
             </div>
           </div>
@@ -987,9 +689,7 @@
 
         <!-- View More Events -->
         <div class="text-center mt-5" data-aos="fade-up">
-          <a href="#" class="btn btn-outline-luxury btn-lg">
-            <i class="fas fa-calendar-alt me-2"></i> Lihat Semua Event
-          </a>
+          <a href="#" class="btn btn-outline-luxury btn-lg"> <i class="fas fa-calendar-alt me-2"></i> Lihat Semua Event </a>
         </div>
       </div>
     </section>
@@ -1001,20 +701,13 @@
           <!-- Content Column -->
           <div class="col-lg-6" data-aos="fade-right">
             <span class="section-subtitle text-gold">LILIATH REWARDS</span>
-            <h2 class="section-title text-white">
-              Dapatkan Lebih Banyak Keuntungan
-            </h2>
-            <p class="text-white-80 mb-4">
-              Bergabunglah dengan program membership kami dan nikmati berbagai
-              keuntungan eksklusif:
-            </p>
+            <h2 class="section-title text-white">Dapatkan Lebih Banyak Keuntungan</h2>
+            <p class="text-white-80 mb-4">Bergabunglah dengan program membership kami dan nikmati berbagai keuntungan eksklusif:</p>
 
             <div class="membership-benefits-list">
               <div class="benefit-item-preview">
                 <i class="fas fa-check-circle text-gold"></i>
-                <span class="text-white"
-                  >Voucher Welcome 5% untuk member baru</span
-                >
+                <span class="text-white">Voucher Welcome 5% untuk member baru</span>
               </div>
               <div class="benefit-item-preview">
                 <i class="fas fa-check-circle text-gold"></i>
@@ -1026,9 +719,7 @@
               </div>
               <div class="benefit-item-preview">
                 <i class="fas fa-check-circle text-gold"></i>
-                <span class="text-white"
-                  >Voucher eksklusif berdasarkan spending</span
-                >
+                <span class="text-white">Voucher eksklusif berdasarkan spending</span>
               </div>
               <div class="benefit-item-preview">
                 <i class="fas fa-check-circle text-gold"></i>
@@ -1037,34 +728,18 @@
             </div>
 
             <div class="mt-4">
-              <a href="membership.html" class="btn btn-luxury me-2">
-                Pelajari Selengkapnya
-              </a>
-              <button
-                class="btn btn-outline-luxury-light"
-                onclick="showLoginModal()"
-                id="joinNowBtn"
-              >
-                Gabung Sekarang
-              </button>
+              <a href="membership.html" class="btn btn-luxury me-2">Pelajari Selengkapnya</a>
+              <button class="btn btn-outline-luxury-light" onclick="showLoginModal()" id="joinNowBtn">Gabung Sekarang</button>
             </div>
           </div>
 
           <!-- Tier Cards Column -->
           <div class="col-lg-6" data-aos="fade-left">
             <div class="tier-preview-cards">
-              <div class="tier-mini bronze">
-                <i class="fas fa-medal"></i> Bronze
-              </div>
-              <div class="tier-mini silver">
-                <i class="fas fa-medal"></i> Silver
-              </div>
-              <div class="tier-mini gold">
-                <i class="fas fa-crown"></i> Gold
-              </div>
-              <div class="tier-mini platinum">
-                <i class="fas fa-gem"></i> Platinum
-              </div>
+              <div class="tier-mini bronze"><i class="fas fa-medal"></i> Bronze</div>
+              <div class="tier-mini silver"><i class="fas fa-medal"></i> Silver</div>
+              <div class="tier-mini gold"><i class="fas fa-crown"></i> Gold</div>
+              <div class="tier-mini platinum"><i class="fas fa-gem"></i> Platinum</div>
             </div>
           </div>
         </div>
@@ -1084,20 +759,13 @@
           <div class="col-md-4" data-aos="fade-up">
             <div class="review-card">
               <div class="review-header">
-                <img
-                  src="https://randomuser.me/api/portraits/men/32.jpg"
-                  alt="User"
-                  class="review-avatar"
-                />
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User" class="review-avatar" />
                 <div>
                   <h6 class="review-name">John Doe</h6>
                   <div class="review-stars">★★★★★</div>
                 </div>
               </div>
-              <p class="review-text">
-                "Pengalaman terbaik! Kamar mewah dan pelayanan top-notch. Sistem
-                membership-nya juga sangat menguntungkan!"
-              </p>
+              <p class="review-text">"Pengalaman terbaik! Kamar mewah dan pelayanan top-notch. Sistem membership-nya juga sangat menguntungkan!"</p>
               <span class="review-tier">Gold Member</span>
             </div>
           </div>
@@ -1106,20 +774,13 @@
           <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
             <div class="review-card">
               <div class="review-header">
-                <img
-                  src="https://randomuser.me/api/portraits/women/44.jpg"
-                  alt="User"
-                  class="review-avatar"
-                />
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User" class="review-avatar" />
                 <div>
                   <h6 class="review-name">Jane Smith</h6>
                   <div class="review-stars">★★★★★</div>
                 </div>
               </div>
-              <p class="review-text">
-                "Spa-nya luar biasa! Poin yang terkumpul bisa ditukar spa
-                treatment gratis. Pasti kembali lagi!"
-              </p>
+              <p class="review-text">"Spa-nya luar biasa! Poin yang terkumpul bisa ditukar spa treatment gratis. Pasti kembali lagi!"</p>
               <span class="review-tier">Platinum Member</span>
             </div>
           </div>
@@ -1128,20 +789,13 @@
           <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
             <div class="review-card">
               <div class="review-header">
-                <img
-                  src="https://randomuser.me/api/portraits/men/67.jpg"
-                  alt="User"
-                  class="review-avatar"
-                />
+                <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="User" class="review-avatar" />
                 <div>
                   <h6 class="review-name">Alex Johnson</h6>
                   <div class="review-stars">★★★★★</div>
                 </div>
               </div>
-              <p class="review-text">
-                "Lokasi strategis, makanan enak. Voucher dari membership sangat
-                membantu untuk business trip!"
-              </p>
+              <p class="review-text">"Lokasi strategis, makanan enak. Voucher dari membership sangat membantu untuk business trip!"</p>
               <span class="review-tier">Silver Member</span>
             </div>
           </div>
@@ -1160,17 +814,12 @@
         <!-- Login Reminder -->
         <div class="login-reminder mb-4" id="loginReminder" data-aos="fade-up">
           <div class="alert alert-gold">
-            <div
-              class="d-flex align-items-center justify-content-between flex-wrap gap-3"
-            >
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
               <div>
                 <i class="fas fa-gift me-2"></i>
-                <strong>Belum login?</strong> Login sekarang untuk mendapatkan
-                voucher WELCOME5 (diskon 5%) dan mulai kumpulkan poin!
+                <strong>Belum login?</strong> Login sekarang untuk mendapatkan voucher WELCOME5 (diskon 5%) dan mulai kumpulkan poin!
               </div>
-              <button class="btn btn-sm btn-dark" onclick="showLoginModal()">
-                Login
-              </button>
+              <button class="btn btn-sm btn-dark" onclick="showLoginModal()">Login</button>
             </div>
           </div>
         </div>
@@ -1182,46 +831,27 @@
                 <div class="row g-4">
                   <!-- ========== PERSONAL INFO ========== -->
                   <div class="col-12">
-                    <h5 class="form-section-title">
-                      <i class="fas fa-user me-2"></i>Informasi Tamu
-                    </h5>
+                    <h5 class="form-section-title"><i class="fas fa-user me-2"></i>Informasi Tamu</h5>
                   </div>
 
                   <div class="col-md-4">
                     <label class="form-label">Nama Lengkap *</label>
-                    <input
-                      type="text"
-                      class="form-control"
-                      id="guestName"
-                      required
-                    />
+                    <input type="text" class="form-control" id="guestName" required />
                   </div>
 
                   <div class="col-md-4">
                     <label class="form-label">Email *</label>
-                    <input
-                      type="email"
-                      class="form-control"
-                      id="guestEmail"
-                      required
-                    />
+                    <input type="email" class="form-control" id="guestEmail" required />
                   </div>
 
                   <div class="col-md-4">
                     <label class="form-label">No. Telepon *</label>
-                    <input
-                      type="tel"
-                      class="form-control"
-                      id="guestPhone"
-                      required
-                    />
+                    <input type="tel" class="form-control" id="guestPhone" required />
                   </div>
 
                   <!-- ========== ROOM SELECTION ========== -->
                   <div class="col-12 mt-4">
-                    <h5 class="form-section-title">
-                      <i class="fas fa-bed me-2"></i>Pilihan Kamar
-                    </h5>
+                    <h5 class="form-section-title"><i class="fas fa-bed me-2"></i>Pilihan Kamar</h5>
                   </div>
 
                   <div class="col-md-6">
@@ -1229,121 +859,59 @@
                     <select class="form-select" id="roomType" required>
                       <option value="">Pilih Tipe Kamar</option>
                       <optgroup label="🏠 Deluxe (Lantai 5-12)">
-                        <option value="Deluxe Room" data-price="850000">
-                          Deluxe Room - Rp 850.000/malam
-                        </option>
-                        <option value="Deluxe Twin" data-price="900000">
-                          Deluxe Twin - Rp 900.000/malam
-                        </option>
-                        <option value="Superior Deluxe" data-price="1100000">
-                          Superior Deluxe - Rp 1.100.000/malam
-                        </option>
+                        <option value="Deluxe Room" data-price="850000">Deluxe Room - Rp 850.000/malam</option>
+                        <option value="Deluxe Twin" data-price="900000">Deluxe Twin - Rp 900.000/malam</option>
+                        <option value="Superior Deluxe" data-price="1100000">Superior Deluxe - Rp 1.100.000/malam</option>
                       </optgroup>
                       <optgroup label="⭐ Executive (Lantai 12-20)">
-                        <option value="Executive Suite" data-price="1500000">
-                          Executive Suite - Rp 1.500.000/malam
-                        </option>
-                        <option value="Executive Family" data-price="2200000">
-                          Executive Family - Rp 2.200.000/malam
-                        </option>
-                        <option value="Junior Suite" data-price="1800000">
-                          Junior Suite - Rp 1.800.000/malam
-                        </option>
-                        <option value="Honeymoon Suite" data-price="2800000">
-                          Honeymoon Suite - Rp 2.800.000/malam
-                        </option>
+                        <option value="Executive Suite" data-price="1500000">Executive Suite - Rp 1.500.000/malam</option>
+                        <option value="Executive Family" data-price="2200000">Executive Family - Rp 2.200.000/malam</option>
+                        <option value="Junior Suite" data-price="1800000">Junior Suite - Rp 1.800.000/malam</option>
+                        <option value="Honeymoon Suite" data-price="2800000">Honeymoon Suite - Rp 2.800.000/malam</option>
                       </optgroup>
                       <optgroup label="👑 Presidential (Lantai 20-25)">
-                        <option value="Presidential Suite" data-price="3500000">
-                          Presidential Suite - Rp 3.500.000/malam
-                        </option>
-                        <option value="Royal Presidential" data-price="5500000">
-                          Royal Presidential - Rp 5.500.000/malam
-                        </option>
-                        <option value="Ambassador Suite" data-price="4500000">
-                          Ambassador Suite - Rp 4.500.000/malam
-                        </option>
+                        <option value="Presidential Suite" data-price="3500000">Presidential Suite - Rp 3.500.000/malam</option>
+                        <option value="Royal Presidential" data-price="5500000">Royal Presidential - Rp 5.500.000/malam</option>
+                        <option value="Ambassador Suite" data-price="4500000">Ambassador Suite - Rp 4.500.000/malam</option>
                       </optgroup>
                       <optgroup label="💎 Penthouse (Lantai 28-30)">
-                        <option value="Sky Penthouse" data-price="15000000">
-                          Sky Penthouse - Rp 15.000.000/malam
-                        </option>
-                        <option value="Royal Penthouse" data-price="35000000">
-                          Royal Penthouse - Rp 35.000.000/malam
-                        </option>
+                        <option value="Sky Penthouse" data-price="15000000">Sky Penthouse - Rp 15.000.000/malam</option>
+                        <option value="Royal Penthouse" data-price="35000000">Royal Penthouse - Rp 35.000.000/malam</option>
                       </optgroup>
                     </select>
-                    <a
-                      href="rooms.html"
-                      class="small text-gold mt-1 d-inline-block"
-                    >
-                      <i class="fas fa-info-circle me-1"></i>Lihat detail semua
-                      kamar
-                    </a>
+                    <a href="rooms.html" class="small text-gold mt-1 d-inline-block"> <i class="fas fa-info-circle me-1"></i>Lihat detail semua kamar </a>
                   </div>
 
                   <div class="col-md-6">
                     <label class="form-label">Jumlah Tamu *</label>
-                    <input
-                      type="number"
-                      class="form-control"
-                      id="guestCount"
-                      min="1"
-                      max="10"
-                      value="2"
-                      required
-                    />
+                    <input type="number" class="form-control" id="guestCount" min="1" max="10" value="2" required />
                   </div>
 
                   <div class="col-md-6">
                     <label class="form-label">Check-in *</label>
-                    <input
-                      type="date"
-                      class="form-control"
-                      id="checkinDate"
-                      required
-                    />
+                    <input type="date" class="form-control" id="checkinDate" required />
                   </div>
 
                   <div class="col-md-6">
                     <label class="form-label">Check-out *</label>
-                    <input
-                      type="date"
-                      class="form-control"
-                      id="checkoutDate"
-                      required
-                    />
+                    <input type="date" class="form-control" id="checkoutDate" required />
                   </div>
 
                   <!-- Special Request -->
                   <div class="col-12">
                     <label class="form-label">Permintaan Khusus</label>
-                    <textarea
-                      class="form-control"
-                      id="specialRequest"
-                      rows="2"
-                      placeholder="Contoh: Kamar lantai tinggi, extra pillow, dll"
-                    ></textarea>
+                    <textarea class="form-control" id="specialRequest" rows="2" placeholder="Contoh: Kamar lantai tinggi, extra pillow, dll"></textarea>
                   </div>
 
                   <!-- ========== ADD-ONS (EXPERIENCES) ========== -->
                   <div class="col-12 mt-4">
-                    <h5 class="form-section-title">
-                      <i class="fas fa-plus-circle me-2"></i>Tambahan Pengalaman
-                      (Opsional)
-                    </h5>
+                    <h5 class="form-section-title"><i class="fas fa-plus-circle me-2"></i>Tambahan Pengalaman (Opsional)</h5>
                   </div>
 
                   <div class="col-12">
                     <div class="addons-grid">
                       <div class="addon-item">
-                        <input
-                          class="addon-checkbox"
-                          type="checkbox"
-                          value="150000"
-                          id="expYoga"
-                          data-name="Sunrise Yoga"
-                        />
+                        <input class="addon-checkbox" type="checkbox" value="150000" id="expYoga" data-name="Sunrise Yoga" />
                         <label for="expYoga">
                           <span class="addon-icon">🧘</span>
                           <span class="addon-name">Sunrise Yoga</span>
@@ -1352,13 +920,7 @@
                       </div>
 
                       <div class="addon-item">
-                        <input
-                          class="addon-checkbox"
-                          type="checkbox"
-                          value="500000"
-                          id="expSpa"
-                          data-name="Couple Spa"
-                        />
+                        <input class="addon-checkbox" type="checkbox" value="500000" id="expSpa" data-name="Couple Spa" />
                         <label for="expSpa">
                           <span class="addon-icon">💆</span>
                           <span class="addon-name">Couple Spa</span>
@@ -1367,13 +929,7 @@
                       </div>
 
                       <div class="addon-item">
-                        <input
-                          class="addon-checkbox"
-                          type="checkbox"
-                          value="750000"
-                          id="expCar"
-                          data-name="City Tour"
-                        />
+                        <input class="addon-checkbox" type="checkbox" value="750000" id="expCar" data-name="City Tour" />
                         <label for="expCar">
                           <span class="addon-icon">🚗</span>
                           <span class="addon-name">City Tour</span>
@@ -1382,13 +938,7 @@
                       </div>
 
                       <div class="addon-item">
-                        <input
-                          class="addon-checkbox"
-                          type="checkbox"
-                          value="350000"
-                          id="expDinner"
-                          data-name="Romantic Dinner"
-                        />
+                        <input class="addon-checkbox" type="checkbox" value="350000" id="expDinner" data-name="Romantic Dinner" />
                         <label for="expDinner">
                           <span class="addon-icon">🍽️</span>
                           <span class="addon-name">Romantic Dinner</span>
@@ -1400,37 +950,21 @@
 
                   <!-- ========== EVENT ADD-ONS ========== -->
                   <div class="col-12 mt-4">
-                    <h5 class="form-section-title">
-                      <i class="fas fa-calendar-star me-2"></i>Tambahan Event
-                      (Opsional)
-                    </h5>
-                    <p class="text-muted small mb-3">
-                      Tambahkan event spesial ke reservasi Anda
-                    </p>
+                    <h5 class="form-section-title"><i class="fas fa-calendar-star me-2"></i>Tambahan Event (Opsional)</h5>
+                    <p class="text-muted small mb-3">Tambahkan event spesial ke reservasi Anda</p>
                   </div>
 
                   <div class="col-12">
                     <div class="event-addons-grid">
                       <!-- New Year's Eve Gala -->
                       <div class="event-addon-item">
-                        <input
-                          class="event-addon-checkbox"
-                          type="checkbox"
-                          value="2500000"
-                          id="eventNewyear"
-                          data-name="New Year's Eve Gala Dinner"
-                          data-perperson="true"
-                        />
+                        <input class="event-addon-checkbox" type="checkbox" value="2500000" id="eventNewyear" data-name="New Year's Eve Gala Dinner" data-perperson="true" />
                         <label for="eventNewyear">
                           <div class="event-addon-header">
                             <span class="event-addon-icon">🎉</span>
                             <div class="event-addon-info">
-                              <span class="event-addon-name"
-                                >New Year's Eve Gala Dinner 2026</span
-                              >
-                              <span class="event-addon-date"
-                                >31 Desember 2025 | 19:00 WIB</span
-                              >
+                              <span class="event-addon-name">New Year's Eve Gala Dinner 2026</span>
+                              <span class="event-addon-date">31 Desember 2025 | 19:00 WIB</span>
                             </div>
                           </div>
                           <div class="event-addon-price">
@@ -1439,38 +973,20 @@
                           </div>
                           <div class="event-addon-qty">
                             <label>Jumlah Orang:</label>
-                            <input
-                              type="number"
-                              class="form-control form-control-sm event-qty-input"
-                              id="qtyNewyear"
-                              min="1"
-                              max="20"
-                              value="2"
-                            />
+                            <input type="number" class="form-control form-control-sm event-qty-input" id="qtyNewyear" min="1" max="20" value="2" />
                           </div>
                         </label>
                       </div>
 
                       <!-- Christmas Celebration -->
                       <div class="event-addon-item">
-                        <input
-                          class="event-addon-checkbox"
-                          type="checkbox"
-                          value="750000"
-                          id="eventChristmasCheck"
-                          data-name="Christmas Brunch & Dinner"
-                          data-perperson="true"
-                        />
+                        <input class="event-addon-checkbox" type="checkbox" value="750000" id="eventChristmasCheck" data-name="Christmas Brunch & Dinner" data-perperson="true" />
                         <label for="eventChristmasCheck">
                           <div class="event-addon-header">
                             <span class="event-addon-icon">🎄</span>
                             <div class="event-addon-info">
-                              <span class="event-addon-name"
-                                >Christmas Celebration Brunch & Dinner</span
-                              >
-                              <span class="event-addon-date"
-                                >25 Desember 2025 | 12:00 WIB</span
-                              >
+                              <span class="event-addon-name">Christmas Celebration Brunch & Dinner</span>
+                              <span class="event-addon-date">25 Desember 2025 | 12:00 WIB</span>
                             </div>
                           </div>
                           <div class="event-addon-price">
@@ -1479,38 +995,20 @@
                           </div>
                           <div class="event-addon-qty">
                             <label>Jumlah Orang:</label>
-                            <input
-                              type="number"
-                              class="form-control form-control-sm event-qty-input"
-                              id="qtyChristmas"
-                              min="1"
-                              max="20"
-                              value="2"
-                            />
+                            <input type="number" class="form-control form-control-sm event-qty-input" id="qtyChristmas" min="1" max="20" value="2" />
                           </div>
                         </label>
                       </div>
 
                       <!-- Weekend Jazz Night -->
                       <div class="event-addon-item">
-                        <input
-                          class="event-addon-checkbox"
-                          type="checkbox"
-                          value="350000"
-                          id="eventJazzCheck"
-                          data-name="Weekend Jazz Night"
-                          data-perperson="true"
-                        />
+                        <input class="event-addon-checkbox" type="checkbox" value="350000" id="eventJazzCheck" data-name="Weekend Jazz Night" data-perperson="true" />
                         <label for="eventJazzCheck">
                           <div class="event-addon-header">
                             <span class="event-addon-icon">🎷</span>
                             <div class="event-addon-info">
-                              <span class="event-addon-name"
-                                >Weekend Jazz Night</span
-                              >
-                              <span class="event-addon-date"
-                                >Setiap Sabtu | 20:00 WIB</span
-                              >
+                              <span class="event-addon-name">Weekend Jazz Night</span>
+                              <span class="event-addon-date">Setiap Sabtu | 20:00 WIB</span>
                             </div>
                           </div>
                           <div class="event-addon-price">
@@ -1519,38 +1017,20 @@
                           </div>
                           <div class="event-addon-qty">
                             <label>Jumlah Orang:</label>
-                            <input
-                              type="number"
-                              class="form-control form-control-sm event-qty-input"
-                              id="qtyJazz"
-                              min="1"
-                              max="10"
-                              value="2"
-                            />
+                            <input type="number" class="form-control form-control-sm event-qty-input" id="qtyJazz" min="1" max="10" value="2" />
                           </div>
                         </label>
                       </div>
 
                       <!-- Wine Tasting -->
                       <div class="event-addon-item">
-                        <input
-                          class="event-addon-checkbox"
-                          type="checkbox"
-                          value="1200000"
-                          id="eventWineCheck"
-                          data-name="Premium Wine Tasting Night"
-                          data-perperson="true"
-                        />
+                        <input class="event-addon-checkbox" type="checkbox" value="1200000" id="eventWineCheck" data-name="Premium Wine Tasting Night" data-perperson="true" />
                         <label for="eventWineCheck">
                           <div class="event-addon-header">
                             <span class="event-addon-icon">🍷</span>
                             <div class="event-addon-info">
-                              <span class="event-addon-name"
-                                >Premium Wine Tasting Night</span
-                              >
-                              <span class="event-addon-date"
-                                >20 Desember 2025 | 19:00 WIB</span
-                              >
+                              <span class="event-addon-name">Premium Wine Tasting Night</span>
+                              <span class="event-addon-date">20 Desember 2025 | 19:00 WIB</span>
                             </div>
                           </div>
                           <div class="event-addon-price">
@@ -1559,38 +1039,20 @@
                           </div>
                           <div class="event-addon-qty">
                             <label>Jumlah Orang:</label>
-                            <input
-                              type="number"
-                              class="form-control form-control-sm event-qty-input"
-                              id="qtyWine"
-                              min="1"
-                              max="10"
-                              value="2"
-                            />
+                            <input type="number" class="form-control form-control-sm event-qty-input" id="qtyWine" min="1" max="10" value="2" />
                           </div>
                         </label>
                       </div>
 
                       <!-- Holiday Spa -->
                       <div class="event-addon-item">
-                        <input
-                          class="event-addon-checkbox"
-                          type="checkbox"
-                          value="1400000"
-                          id="eventSpaPkgCheck"
-                          data-name="Holiday Spa Retreat Package"
-                          data-perperson="false"
-                        />
+                        <input class="event-addon-checkbox" type="checkbox" value="1400000" id="eventSpaPkgCheck" data-name="Holiday Spa Retreat Package" data-perperson="false" />
                         <label for="eventSpaPkgCheck">
                           <div class="event-addon-header">
                             <span class="event-addon-icon">💆‍♀️</span>
                             <div class="event-addon-info">
-                              <span class="event-addon-name"
-                                >Holiday Spa Retreat Package</span
-                              >
-                              <span class="event-addon-date"
-                                >Desember 2025 | Promo 30% OFF</span
-                              >
+                              <span class="event-addon-name">Holiday Spa Retreat Package</span>
+                              <span class="event-addon-date">Desember 2025 | Promo 30% OFF</span>
                             </div>
                           </div>
                           <div class="event-addon-price">
@@ -1602,24 +1064,13 @@
 
                       <!-- Valentine Package (Pre-order) -->
                       <div class="event-addon-item">
-                        <input
-                          class="event-addon-checkbox"
-                          type="checkbox"
-                          value="3500000"
-                          id="eventValentineCheck"
-                          data-name="Valentine's Day Special 2026"
-                          data-perperson="false"
-                        />
+                        <input class="event-addon-checkbox" type="checkbox" value="3500000" id="eventValentineCheck" data-name="Valentine's Day Special 2026" data-perperson="false" />
                         <label for="eventValentineCheck">
                           <div class="event-addon-header">
                             <span class="event-addon-icon">💕</span>
                             <div class="event-addon-info">
-                              <span class="event-addon-name"
-                                >Valentine's Day Special 2026</span
-                              >
-                              <span class="event-addon-date"
-                                >14 Februari 2026 | Early Bird</span
-                              >
+                              <span class="event-addon-name">Valentine's Day Special 2026</span>
+                              <span class="event-addon-date">14 Februari 2026 | Early Bird</span>
                             </div>
                             <span class="event-addon-badge">PRE-ORDER</span>
                           </div>
@@ -1634,47 +1085,27 @@
 
                   <!-- ========== VOUCHER ========== -->
                   <div class="col-12 mt-4">
-                    <h5 class="form-section-title">
-                      <i class="fas fa-ticket-alt me-2"></i>Kode Voucher
-                    </h5>
+                    <h5 class="form-section-title"><i class="fas fa-ticket-alt me-2"></i>Kode Voucher</h5>
                   </div>
 
                   <div class="col-md-8">
                     <div class="input-group">
-                      <input
-                        type="text"
-                        class="form-control"
-                        id="voucherInput"
-                        placeholder="Masukkan kode voucher"
-                      />
-                      <button
-                        class="btn btn-outline-luxury"
-                        type="button"
-                        onclick="applyVoucher()"
-                      >
-                        <i class="fas fa-tag me-1"></i> Terapkan
-                      </button>
+                      <input type="text" class="form-control" id="voucherInput" placeholder="Masukkan kode voucher" />
+                      <button class="btn btn-outline-luxury" type="button" onclick="applyVoucher()"><i class="fas fa-tag me-1"></i> Terapkan</button>
                     </div>
-                    <small id="voucherStatus" class="text-muted">
-                      Login untuk mendapatkan voucher eksklusif!
-                    </small>
+                    <small id="voucherStatus" class="text-muted">Login untuk mendapatkan voucher eksklusif!</small>
                   </div>
 
                   <div class="col-md-4">
                     <div id="availableVouchersSection" style="display: none">
                       <label class="form-label small">Voucher Tersedia:</label>
-                      <div
-                        id="availableVouchersList"
-                        class="d-flex flex-wrap gap-2"
-                      ></div>
+                      <div id="availableVouchersList" class="d-flex flex-wrap gap-2"></div>
                     </div>
                   </div>
 
-                  <!-- ========== REWARDS SELECTION (NEW!) ========== -->
+                  <!-- ========== REWARDS SELECTION ========== -->
                   <div class="col-12 mt-4">
-                    <h5 class="form-section-title">
-                      <i class="fas fa-gift me-2"></i>Gunakan Reward (Opsional)
-                    </h5>
+                    <h5 class="form-section-title"><i class="fas fa-gift me-2"></i>Gunakan Reward (Opsional)</h5>
                   </div>
 
                   <div class="col-12">
@@ -1686,52 +1117,28 @@
                   <!-- ========== PRICE SUMMARY ========== -->
                   <div class="col-12 mt-4">
                     <div class="price-summary">
-                      <h5 class="mb-3">
-                        <i class="fas fa-receipt me-2"></i>Ringkasan Harga
-                      </h5>
+                      <h5 class="mb-3"><i class="fas fa-receipt me-2"></i>Ringkasan Harga</h5>
                       <div class="price-breakdown">
                         <div class="price-row">
                           <span>Harga Kamar</span>
                           <span id="roomPriceDisplay">Rp 0</span>
                         </div>
-                        <div
-                          class="price-row"
-                          id="addonsRow"
-                          style="display: none"
-                        >
+                        <div class="price-row" id="addonsRow" style="display: none">
                           <span>Tambahan Pengalaman</span>
                           <span id="addonsPrice">Rp 0</span>
                         </div>
-                        <div
-                          class="price-row"
-                          id="eventsRow"
-                          style="display: none"
-                        >
+                        <div class="price-row" id="eventsRow" style="display: none">
                           <span>Tambahan Event</span>
                           <span id="eventsPrice">Rp 0</span>
                         </div>
-                        <div
-                          class="price-row discount-row"
-                          id="discountRow"
-                          style="display: none"
-                        >
+                        <div class="price-row discount-row" id="discountRow" style="display: none">
                           <span id="discountLabel">Diskon Voucher</span>
-                          <span class="text-success" id="discountAmount"
-                            >- Rp 0</span
-                          >
+                          <span class="text-success" id="discountAmount">- Rp 0</span>
                         </div>
                         <!-- REWARD DISCOUNT ROW -->
-                        <div
-                          class="price-row reward-row"
-                          id="rewardDiscountRow"
-                          style="display: none"
-                        >
-                          <span id="rewardDiscountLabel">
-                            <i class="fas fa-gift me-1"></i>Potongan Reward
-                          </span>
-                          <span class="text-success" id="rewardDiscountAmount"
-                            >- Rp 0</span
-                          >
+                        <div class="price-row reward-row" id="rewardDiscountRow" style="display: none">
+                          <span id="rewardDiscountLabel"> <i class="fas fa-gift me-1"></i>Potongan Reward </span>
+                          <span class="text-success" id="rewardDiscountAmount">- Rp 0</span>
                         </div>
                         <div class="price-row total-row">
                           <span>
@@ -1743,25 +1150,14 @@
                       </div>
 
                       <!-- Points Info (untuk member) -->
-                      <div
-                        class="points-info-row"
-                        id="pointsPreviewSection"
-                        style="display: none"
-                      >
-                        <div
-                          class="d-flex justify-content-between align-items-center"
-                        >
+                      <div class="points-info-row" id="pointsPreviewSection" style="display: none">
+                        <div class="d-flex justify-content-between align-items-center">
                           <div>
                             <i class="fas fa-coins text-warning me-2"></i>
                             <span>Poin yang Akan Didapat</span>
-                            <small class="text-muted ms-2">
-                              (Tier: <span id="userTierDisplay">Bronze</span> |
-                              Multiplier: <span id="pointsMultiplier">1x</span>)
-                            </small>
+                            <small class="text-muted ms-2"> (Tier: <span id="userTierDisplay">Bronze</span> | Multiplier: <span id="pointsMultiplier">1x</span>) </small>
                           </div>
-                          <span class="text-gold fw-bold" id="pointsEarned"
-                            >+0 Poin</span
-                          >
+                          <span class="text-gold fw-bold" id="pointsEarned">+0 Poin</span>
                         </div>
                       </div>
                     </div>
@@ -1769,10 +1165,7 @@
 
                   <!-- ========== SUBMIT BUTTON ========== -->
                   <div class="col-12">
-                    <button type="submit" class="btn btn-luxury w-100 btn-lg">
-                      <i class="fas fa-check-circle me-2"></i> Konfirmasi
-                      Reservasi
-                    </button>
+                    <button type="submit" class="btn btn-luxury w-100 btn-lg"><i class="fas fa-check-circle me-2"></i> Konfirmasi Reservasi</button>
                   </div>
                 </div>
               </form>
@@ -1849,11 +1242,7 @@
     </section>
 
     <!-- ==================== CONFIRMATION PAGE (Hidden) ==================== -->
-    <section
-      id="confirmationPage"
-      class="section-padding"
-      style="display: none"
-    >
+    <section id="confirmationPage" class="section-padding" style="display: none">
       <div class="container">
         <div class="row justify-content-center">
           <div class="col-lg-8">
@@ -1862,16 +1251,10 @@
                 <i class="fas fa-check-circle"></i>
               </div>
               <h2 class="text-center mb-4">Reservasi Berhasil!</h2>
-              <p class="text-center text-muted mb-4">
-                Detail reservasi telah dikirim ke email Anda.
-              </p>
+              <p class="text-center text-muted mb-4">Detail reservasi telah dikirim ke email Anda.</p>
 
               <!-- Points Earned Banner -->
-              <div
-                class="points-earned-banner"
-                id="pointsEarnedBanner"
-                style="display: none"
-              >
+              <div class="points-earned-banner" id="pointsEarnedBanner" style="display: none">
                 <i class="fas fa-coins fa-2x text-warning mb-2"></i>
                 <h4>
                   Selamat! Anda mendapatkan
@@ -1884,11 +1267,7 @@
               </div>
 
               <!-- Voucher Unlocked Banner -->
-              <div
-                class="voucher-unlocked-banner"
-                id="voucherUnlockedBanner"
-                style="display: none"
-              >
+              <div class="voucher-unlocked-banner" id="voucherUnlockedBanner" style="display: none">
                 <i class="fas fa-gift fa-2x text-success mb-2"></i>
                 <h4>🎉 Voucher Baru Terbuka!</h4>
                 <p id="unlockedVoucherText"></p>
@@ -1900,10 +1279,7 @@
 
                 <div class="detail-row">
                   <span class="detail-label">Kode Booking:</span>
-                  <span
-                    class="detail-value fw-bold text-gold"
-                    id="conf-booking-code"
-                  ></span>
+                  <span class="detail-value fw-bold text-gold" id="conf-booking-code"></span>
                 </div>
 
                 <div class="detail-row">
@@ -1956,38 +1332,22 @@
                   <span class="detail-value" id="conf-guests"></span>
                 </div>
 
-                <div
-                  class="detail-row"
-                  id="conf-addons-row"
-                  style="display: none"
-                >
+                <div class="detail-row" id="conf-addons-row" style="display: none">
                   <span class="detail-label">Tambahan:</span>
                   <span class="detail-value" id="conf-addons"></span>
                 </div>
 
-                <div
-                  class="detail-row"
-                  id="conf-events-row"
-                  style="display: none"
-                >
+                <div class="detail-row" id="conf-events-row" style="display: none">
                   <span class="detail-label">Event yang Dipesan:</span>
                   <span class="detail-value" id="conf-events"></span>
                 </div>
 
-                <div
-                  class="detail-row"
-                  id="conf-voucher-row"
-                  style="display: none"
-                >
+                <div class="detail-row" id="conf-voucher-row" style="display: none">
                   <span class="detail-label">Voucher:</span>
                   <span class="detail-value" id="conf-voucher"></span>
                 </div>
 
-                <div
-                  class="detail-row"
-                  id="conf-rewards-row"
-                  style="display: none"
-                >
+                <div class="detail-row" id="conf-rewards-row" style="display: none">
                   <span class="detail-label">Reward Digunakan:</span>
                   <span class="detail-value" id="conf-rewards"></span>
                 </div>
@@ -2000,15 +1360,8 @@
 
               <!-- Action Buttons -->
               <div class="text-center mt-4">
-                <button
-                  class="btn btn-luxury me-2"
-                  onclick="printConfirmation()"
-                >
-                  <i class="fas fa-print me-2"></i> Cetak
-                </button>
-                <button class="btn btn-outline-luxury" onclick="backToHome()">
-                  <i class="fas fa-home me-2"></i> Beranda
-                </button>
+                <button class="btn btn-luxury me-2" onclick="printConfirmation()"><i class="fas fa-print me-2"></i> Cetak</button>
+                <button class="btn btn-outline-luxury" onclick="backToHome()"><i class="fas fa-home me-2"></i> Beranda</button>
               </div>
             </div>
           </div>
@@ -2022,12 +1375,8 @@
         <div class="row">
           <!-- Brand Column -->
           <div class="col-lg-4 mb-4">
-            <h3 class="footer-brand">
-              <span class="brand-icon">✦</span> LILIATH
-            </h3>
-            <p>
-              Hotel mewah di jantung Jakarta dengan standar pelayanan tertinggi.
-            </p>
+            <h3 class="footer-brand"><span class="brand-icon">✦</span> LILIATH</h3>
+            <p>Hotel mewah di jantung Jakarta dengan standar pelayanan tertinggi.</p>
             <div class="social-links">
               <a href="#"><i class="fab fa-facebook-f"></i></a>
               <a href="#"><i class="fab fa-instagram"></i></a>
@@ -2062,8 +1411,8 @@
           <div class="col-lg-4 col-md-4 mb-4">
             <h5 class="footer-title">Newsletter</h5>
             <p>Dapatkan penawaran spesial dari kami</p>
-            <form class="newsletter-form">
-              <input type="email" placeholder="Email Anda" />
+            <form class="newsletter-form" onsubmit="return handleNewsletter(event)">
+              <input type="email" placeholder="Email Anda" required />
               <button type="submit">
                 <i class="fas fa-paper-plane"></i>
               </button>
@@ -2079,61 +1428,187 @@
 
     <!-- ==================== MODALS ==================== -->
 
-    <!-- Login Modal -->
+    <!-- Login Modal (dengan Tab Login & Signup) -->
     <div class="modal fade" id="loginModal" tabindex="-1">
-      <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content modal-luxury">
           <div class="modal-header border-0">
-            <h5 class="modal-title">
-              <i class="fas fa-user-circle me-2"></i>Login Member
-            </h5>
-            <button
-              type="button"
-              class="btn-close btn-close-white"
-              data-bs-dismiss="modal"
-            ></button>
+            <h5 class="modal-title"><i class="fas fa-user-circle me-2"></i>Masuk ke Akun</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
           </div>
-          <div class="modal-body text-center py-4">
-            <div class="login-illustration">
-              <i class="fas fa-hotel fa-4x text-gold mb-3"></i>
-            </div>
-            <h4>Selamat Datang di Liliath</h4>
-            <p class="text-muted mb-4">
-              Login untuk mendapatkan voucher eksklusif dan mulai kumpulkan
-              poin!
-            </p>
+          <div class="modal-body py-4">
+            <div class="row">
+              <!-- Left: Login/Signup Form -->
+              <div class="col-lg-6">
+                <div class="auth-form-container">
+                  <!-- Tab Pills -->
+                  <ul class="nav nav-pills auth-tabs mb-4" id="authTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                      <button class="nav-link active" id="login-tab" data-bs-toggle="pill" data-bs-target="#loginPane" type="button"><i class="fas fa-sign-in-alt me-2"></i>Login</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <button class="nav-link" id="signup-tab" data-bs-toggle="pill" data-bs-target="#signupPane" type="button"><i class="fas fa-user-plus me-2"></i>Daftar</button>
+                    </li>
+                  </ul>
 
-            <div class="login-benefits mb-4">
-              <div class="benefit-item">
-                <i class="fas fa-check-circle text-success"></i> Voucher Welcome
-                5%
+                  <div class="tab-content" id="authTabsContent">
+                    <!-- LOGIN FORM -->
+                    <div class="tab-pane fade show active" id="loginPane" role="tabpanel">
+                      <form id="loginForm" onsubmit="handleLocalLogin(event)">
+                        <div class="mb-3">
+                          <label class="form-label">Email atau Username</label>
+                          <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-user"></i></span>
+                            <input type="text" class="form-control" id="loginIdentifier" placeholder="Masukkan email atau username" required />
+                          </div>
+                        </div>
+                        <div class="mb-3">
+                          <label class="form-label">Password</label>
+                          <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                            <input type="password" class="form-control" id="loginPassword" placeholder="Masukkan password" required />
+                            <button class="btn btn-outline-secondary" type="button" onclick="togglePassword('loginPassword', this)">
+                              <i class="fas fa-eye"></i>
+                            </button>
+                          </div>
+                        </div>
+                        <div class="mb-3 d-flex justify-content-between align-items-center">
+                          <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe" />
+                            <label class="form-check-label" for="rememberMe">Ingat saya</label>
+                          </div>
+                          <a href="#" class="text-gold small" onclick="showForgotPassword()">Lupa password?</a>
+                        </div>
+                        <button type="submit" class="btn btn-luxury w-100 mb-3" id="loginBtn"><i class="fas fa-sign-in-alt me-2"></i>Login</button>
+
+                        <div id="loginMessage" class="auth-message" style="display: none"></div>
+                      </form>
+
+                      <div class="divider-text my-3">
+                        <span>atau masuk dengan</span>
+                      </div>
+
+                      <button class="btn btn-google w-100" onclick="loginWithGoogle()">
+                        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" class="me-2" style="width: 20px" />
+                        Masuk dengan Google
+                      </button>
+                    </div>
+
+                    <!-- SIGNUP FORM -->
+                    <div class="tab-pane fade" id="signupPane" role="tabpanel">
+                      <form id="signupForm" onsubmit="handleLocalSignup(event)">
+                        <div class="mb-3">
+                          <label class="form-label">Nama Lengkap <span class="text-danger">*</span></label>
+                          <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-user"></i></span>
+                            <input type="text" class="form-control" id="signupName" placeholder="John Doe" required />
+                          </div>
+                        </div>
+                        <div class="mb-3">
+                          <label class="form-label">Username <span class="text-danger">*</span></label>
+                          <div class="input-group">
+                            <span class="input-group-text">@</span>
+                            <input type="text" class="form-control" id="signupUsername" placeholder="johndoe123" required pattern="[a-zA-Z0-9_]{3,20}" />
+                          </div>
+                          <small class="text-muted">3-20 karakter (huruf, angka, underscore)</small>
+                        </div>
+                        <div class="mb-3">
+                          <label class="form-label">Email <span class="text-danger">*</span></label>
+                          <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                            <input type="email" class="form-control" id="signupEmail" placeholder="john@email.com" required />
+                          </div>
+                        </div>
+                        <div class="mb-3">
+                          <label class="form-label">Password <span class="text-danger">*</span></label>
+                          <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                            <input type="password" class="form-control" id="signupPassword" placeholder="Min. 8 karakter" required minlength="8" />
+                            <button class="btn btn-outline-secondary" type="button" onclick="togglePassword('signupPassword', this)">
+                              <i class="fas fa-eye"></i>
+                            </button>
+                          </div>
+                          <div class="password-strength mt-2" id="passwordStrength"></div>
+                        </div>
+                        <div class="mb-3">
+                          <label class="form-label">Konfirmasi Password <span class="text-danger">*</span></label>
+                          <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                            <input type="password" class="form-control" id="signupConfirmPassword" placeholder="Ulangi password" required />
+                            <button class="btn btn-outline-secondary" type="button" onclick="togglePassword('signupConfirmPassword', this)">
+                              <i class="fas fa-eye"></i>
+                            </button>
+                          </div>
+                        </div>
+                        <div class="mb-3 form-check">
+                          <input type="checkbox" class="form-check-input" id="agreeTerms" required />
+                          <label class="form-check-label small" for="agreeTerms"> Saya setuju dengan <a href="#" class="text-gold">Syarat & Ketentuan</a> </label>
+                        </div>
+                        <button type="submit" class="btn btn-luxury w-100 mb-3" id="signupBtn"><i class="fas fa-user-plus me-2"></i>Daftar Sekarang</button>
+
+                        <div id="signupMessage" class="auth-message" style="display: none"></div>
+                      </form>
+
+                      <div class="divider-text my-3">
+                        <span>atau daftar dengan</span>
+                      </div>
+
+                      <button class="btn btn-google w-100" onclick="loginWithGoogle()">
+                        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" class="me-2" style="width: 20px" />
+                        Daftar dengan Google
+                      </button>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="benefit-item">
-                <i class="fas fa-check-circle text-success"></i> Kumpulkan Poin
-                Setiap Booking
-              </div>
-              <div class="benefit-item">
-                <i class="fas fa-check-circle text-success"></i> Tukar Poin
-                untuk Rewards
-              </div>
-              <div class="benefit-item">
-                <i class="fas fa-check-circle text-success"></i> Birthday
-                Surprise
+
+              <!-- Right: Benefits -->
+              <div class="col-lg-6 d-none d-lg-block">
+                <div class="auth-benefits-panel">
+                  <div class="auth-benefits-icon">
+                    <i class="fas fa-crown"></i>
+                  </div>
+                  <h4 class="text-gold mb-4">Keuntungan Member</h4>
+                  <ul class="benefit-list">
+                    <li>
+                      <i class="fas fa-check-circle text-success"></i>
+                      <div>
+                        <strong>Voucher WELCOME5</strong>
+                        <p>Diskon 5% untuk reservasi pertama</p>
+                      </div>
+                    </li>
+                    <li>
+                      <i class="fas fa-check-circle text-success"></i>
+                      <div>
+                        <strong>Kumpulkan Poin</strong>
+                        <p>Setiap Rp 10.000 = 1 Poin</p>
+                      </div>
+                    </li>
+                    <li>
+                      <i class="fas fa-check-circle text-success"></i>
+                      <div>
+                        <strong>Naik Tier</strong>
+                        <p>Bronze → Silver → Gold → Platinum</p>
+                      </div>
+                    </li>
+                    <li>
+                      <i class="fas fa-check-circle text-success"></i>
+                      <div>
+                        <strong>Multiplier Poin</strong>
+                        <p>Hingga 3x lipat di tier Platinum</p>
+                      </div>
+                    </li>
+                    <li>
+                      <i class="fas fa-check-circle text-success"></i>
+                      <div>
+                        <strong>Tukar Poin</strong>
+                        <p>Free spa, dinner, room upgrade</p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
               </div>
             </div>
-
-            <button
-              class="btn btn-google btn-lg w-100"
-              onclick="loginWithGoogle()"
-            >
-              <img
-                src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
-                alt="Google"
-                class="me-2"
-                style="width: 20px"
-              />
-              Masuk dengan Google
-            </button>
           </div>
         </div>
       </div>
@@ -2144,30 +1619,18 @@
       <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content modal-luxury">
           <div class="modal-header">
-            <h5 class="modal-title">
-              <i class="fas fa-user me-2"></i>Profil Saya
-            </h5>
-            <button
-              type="button"
-              class="btn-close btn-close-white"
-              data-bs-dismiss="modal"
-            ></button>
+            <h5 class="modal-title"><i class="fas fa-user me-2"></i>Profil Saya</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
           </div>
           <div class="modal-body">
             <div class="row">
               <!-- Profile Sidebar -->
               <div class="col-md-4 text-center border-end">
-                <img
-                  id="profileAvatar"
-                  src=""
-                  alt="Avatar"
-                  class="rounded-circle mb-3 profile-avatar"
-                />
+                <img id="profileAvatar" src="" alt="Avatar" class="rounded-circle mb-3 profile-avatar" />
                 <h5 id="profileName">User</h5>
                 <p class="text-muted small" id="profileEmail">user@email.com</p>
-                <div class="member-tier-badge" id="profileTierBadge">
-                  Bronze
-                </div>
+                <p class="text-muted small" id="profileUsername">@username</p>
+                <div class="member-tier-badge" id="profileTierBadge">Bronze</div>
               </div>
 
               <!-- Profile Content -->
@@ -2198,37 +1661,20 @@
 
                 <!-- Tier Progress -->
                 <div class="tier-progress-card mt-4">
-                  <h6>
-                    <i class="fas fa-chart-line me-2"></i>Progress ke Tier
-                    Berikutnya
-                  </h6>
+                  <h6><i class="fas fa-chart-line me-2"></i>Progress ke Tier Berikutnya</h6>
                   <div class="progress">
-                    <div
-                      class="progress-bar bg-gold"
-                      id="tierProgressBar"
-                      style="width: 0%"
-                    ></div>
+                    <div class="progress-bar bg-gold" id="tierProgressBar" style="width: 0%"></div>
                   </div>
-                  <small id="tierProgressText"
-                    >0 / 1000 poin untuk Silver</small
-                  >
+                  <small id="tierProgressText">0 / 1000 poin untuk Silver</small>
                 </div>
 
                 <!-- Spending Progress -->
                 <div class="spending-progress-card mt-3">
-                  <h6>
-                    <i class="fas fa-gift me-2"></i>Progress Voucher Eksklusif
-                  </h6>
+                  <h6><i class="fas fa-gift me-2"></i>Progress Voucher Eksklusif</h6>
                   <div class="progress">
-                    <div
-                      class="progress-bar bg-success"
-                      id="spendingProgressBar"
-                      style="width: 0%"
-                    ></div>
+                    <div class="progress-bar bg-success" id="spendingProgressBar" style="width: 0%"></div>
                   </div>
-                  <small id="spendingProgressText">
-                    Rp 0 / Rp 5.000.000 untuk unlock voucher LOYAL15
-                  </small>
+                  <small id="spendingProgressText"> Rp 0 / Rp 5.000.000 untuk unlock voucher LOYAL15 </small>
                 </div>
               </div>
             </div>
@@ -2239,19 +1685,11 @@
 
     <!-- My Vouchers Modal -->
     <div class="modal fade" id="myVouchersModal" tabindex="-1">
-      <div
-        class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable"
-      >
+      <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
         <div class="modal-content modal-luxury">
           <div class="modal-header">
-            <h5 class="modal-title">
-              <i class="fas fa-ticket-alt me-2"></i>Voucher Saya
-            </h5>
-            <button
-              type="button"
-              class="btn-close btn-close-white"
-              data-bs-dismiss="modal"
-            ></button>
+            <h5 class="modal-title"><i class="fas fa-ticket-alt me-2"></i>Voucher Saya</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
           </div>
           <div class="modal-body">
             <div id="vouchersList" class="vouchers-grid"></div>
@@ -2262,19 +1700,11 @@
 
     <!-- Booking History Modal -->
     <div class="modal fade" id="bookingHistoryModal" tabindex="-1">
-      <div
-        class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable"
-      >
+      <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
         <div class="modal-content modal-luxury">
           <div class="modal-header">
-            <h5 class="modal-title">
-              <i class="fas fa-history me-2"></i>Riwayat Booking
-            </h5>
-            <button
-              type="button"
-              class="btn-close btn-close-white"
-              data-bs-dismiss="modal"
-            ></button>
+            <h5 class="modal-title"><i class="fas fa-history me-2"></i>Riwayat Booking</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
           </div>
           <div class="modal-body">
             <div id="bookingHistoryList"></div>
@@ -2283,21 +1713,13 @@
       </div>
     </div>
 
-    <!-- Points Modal - SAMA DENGAN ROOMS -->
+    <!-- Points Modal -->
     <div class="modal fade" id="pointsModal" tabindex="-1">
-      <div
-        class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable"
-      >
+      <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
         <div class="modal-content modal-luxury">
           <div class="modal-header">
-            <h5 class="modal-title">
-              <i class="fas fa-coins me-2"></i>Poin Saya
-            </h5>
-            <button
-              type="button"
-              class="btn-close btn-close-white"
-              data-bs-dismiss="modal"
-            ></button>
+            <h5 class="modal-title"><i class="fas fa-coins me-2"></i>Poin Saya</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
           </div>
           <div class="modal-body">
             <!-- Points Summary Section -->
@@ -2311,9 +1733,7 @@
                     <div class="saldo-info">
                       <span class="saldo-label">SALDO POIN</span>
                       <span class="saldo-value" id="modalSaldoPoin">0</span>
-                      <span class="saldo-sublabel"
-                        >Dapat ditukarkan dengan reward</span
-                      >
+                      <span class="saldo-sublabel">Dapat ditukarkan dengan reward</span>
                     </div>
                   </div>
                 </div>
@@ -2333,9 +1753,7 @@
                         <i class="fas fa-medal"></i>
                       </div>
                       <div class="stat-info">
-                        <span class="stat-value" id="modalTierName"
-                          >Bronze</span
-                        >
+                        <span class="stat-value" id="modalTierName">Bronze</span>
                         <span class="stat-label">Tier Anda</span>
                       </div>
                     </div>
@@ -2353,60 +1771,29 @@
               </div>
               <div class="tier-info-notice">
                 <i class="fas fa-shield-alt"></i>
-                <span
-                  >Tier ditentukan oleh <strong>Lifetime Poin</strong>. Menukar
-                  poin tidak akan menurunkan tier Anda.</span
-                >
+                <span>Tier ditentukan oleh <strong>Lifetime Poin</strong>. Menukar poin tidak akan menurunkan tier Anda.</span>
               </div>
             </div>
 
             <!-- Tabs -->
             <ul class="nav nav-tabs points-tabs mb-4" role="tablist">
               <li class="nav-item" role="presentation">
-                <button
-                  class="nav-link active"
-                  data-bs-toggle="tab"
-                  data-bs-target="#tabTukarPoin"
-                  type="button"
-                >
-                  <i class="fas fa-exchange-alt me-2"></i>Tukar Poin
-                </button>
+                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabTukarPoin" type="button"><i class="fas fa-exchange-alt me-2"></i>Tukar Poin</button>
               </li>
               <li class="nav-item" role="presentation">
-                <button
-                  class="nav-link"
-                  data-bs-toggle="tab"
-                  data-bs-target="#tabRewardSaya"
-                  type="button"
-                >
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabRewardSaya" type="button">
                   <i class="fas fa-box-open me-2"></i>Reward Saya
-                  <span
-                    class="reward-count-badge"
-                    id="rewardCountBadge"
-                    style="display: none"
-                    >0</span
-                  >
+                  <span class="reward-count-badge" id="rewardCountBadge" style="display: none">0</span>
                 </button>
               </li>
               <li class="nav-item" role="presentation">
-                <button
-                  class="nav-link"
-                  data-bs-toggle="tab"
-                  data-bs-target="#tabRiwayat"
-                  type="button"
-                >
-                  <i class="fas fa-history me-2"></i>Riwayat
-                </button>
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabRiwayat" type="button"><i class="fas fa-history me-2"></i>Riwayat</button>
               </li>
             </ul>
 
             <!-- Tab Content -->
             <div class="tab-content">
-              <div
-                class="tab-pane fade show active"
-                id="tabTukarPoin"
-                role="tabpanel"
-              >
+              <div class="tab-pane fade show active" id="tabTukarPoin" role="tabpanel">
                 <div id="rewardsCatalogContainer"></div>
               </div>
               <div class="tab-pane fade" id="tabRewardSaya" role="tabpanel">

@@ -9,9 +9,7 @@
   height: 100vh;
   min-height: 700px;
   width: 100%;
-  background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)),
-    url("/frontend/assets/hotel.jpg") center/cover fixed;
-
+  background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url("/frontend/assets/hotel.jpg") center/cover fixed;
   position: relative;
   display: flex;
   align-items: center;
@@ -26,11 +24,7 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    135deg,
-    rgba(26, 26, 46, 0.7),
-    rgba(22, 33, 62, 0.5)
-  );
+  background: linear-gradient(135deg, rgba(26, 26, 46, 0.7), rgba(22, 33, 62, 0.5));
 }
 
 .hero-content {
@@ -280,11 +274,7 @@
 .facility-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    135deg,
-    rgba(201, 169, 97, 0.8),
-    rgba(26, 26, 46, 0.9)
-  );
+  background: linear-gradient(135deg, rgba(201, 169, 97, 0.8), rgba(26, 26, 46, 0.9));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -618,11 +608,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    135deg,
-    rgba(26, 26, 46, 0.95),
-    rgba(201, 169, 97, 0.7)
-  );
+  background: linear-gradient(135deg, rgba(26, 26, 46, 0.95), rgba(201, 169, 97, 0.7));
 }
 
 .event-banner-content {
@@ -678,11 +664,7 @@
   right: -10%;
   width: 400px;
   height: 400px;
-  background: radial-gradient(
-    circle,
-    rgba(212, 175, 55, 0.1) 0%,
-    transparent 70%
-  );
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
   border-radius: 50%;
 }
 
@@ -848,11 +830,7 @@
 .room-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    135deg,
-    rgba(26, 26, 46, 0.9),
-    rgba(212, 175, 55, 0.7)
-  );
+  background: linear-gradient(135deg, rgba(26, 26, 46, 0.9), rgba(212, 175, 55, 0.7));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1082,11 +1060,7 @@
    BOOKING FORM
    ============================================================ */
 .alert-gold {
-  background: linear-gradient(
-    135deg,
-    rgba(201, 169, 97, 0.15),
-    rgba(212, 175, 55, 0.1)
-  );
+  background: linear-gradient(135deg, rgba(201, 169, 97, 0.15), rgba(212, 175, 55, 0.1));
   border: 1px solid var(--gold);
   border-radius: 15px;
   padding: 20px 25px;
@@ -1160,11 +1134,7 @@
 }
 
 .addon-item input:checked + label {
-  background: linear-gradient(
-    135deg,
-    rgba(201, 169, 97, 0.1),
-    rgba(212, 175, 55, 0.15)
-  );
+  background: linear-gradient(135deg, rgba(201, 169, 97, 0.1), rgba(212, 175, 55, 0.15));
   border-color: var(--gold);
 }
 
@@ -1215,11 +1185,7 @@
 }
 
 .event-addon-item input.event-addon-checkbox:checked + label {
-  background: linear-gradient(
-    135deg,
-    rgba(201, 169, 97, 0.1),
-    rgba(212, 175, 55, 0.15)
-  );
+  background: linear-gradient(135deg, rgba(201, 169, 97, 0.1), rgba(212, 175, 55, 0.15));
   border-color: var(--gold);
   box-shadow: 0 5px 20px rgba(201, 169, 97, 0.2);
 }
@@ -1340,11 +1306,7 @@
    PRICE SUMMARY
    ============================================================ */
 .points-preview-card {
-  background: linear-gradient(
-    135deg,
-    rgba(201, 169, 97, 0.1),
-    rgba(212, 175, 55, 0.15)
-  );
+  background: linear-gradient(135deg, rgba(201, 169, 97, 0.1), rgba(212, 175, 55, 0.15));
   border: 1px solid var(--gold);
   border-radius: 15px;
   padding: 20px 25px;
@@ -1416,7 +1378,7 @@
 }
 
 /* ============================================================
-   REWARDS IN BOOKING FORM - NEW STYLES
+   REWARDS IN BOOKING FORM
    ============================================================ */
 .rewards-selection-section {
   background: linear-gradient(135deg, #fff8e7, #fff);
@@ -1445,8 +1407,8 @@
 }
 
 .bg-gold {
-  background: var(--gold) !important;
-  color: #fff;
+  background: linear-gradient(135deg, var(--gold), var(--accent)) !important;
+  color: #fff !important;
 }
 
 .rewards-hint {
@@ -1480,11 +1442,7 @@
 
 .reward-checkbox-item:has(input:checked) {
   border-color: var(--success);
-  background: linear-gradient(
-    135deg,
-    rgba(40, 167, 69, 0.05),
-    rgba(32, 201, 151, 0.05)
-  );
+  background: linear-gradient(135deg, rgba(40, 167, 69, 0.05), rgba(32, 201, 151, 0.05));
   box-shadow: 0 5px 25px rgba(40, 167, 69, 0.15);
 }
 
@@ -1582,11 +1540,7 @@
 .selected-rewards-preview {
   margin-top: 20px;
   padding: 15px;
-  background: linear-gradient(
-    135deg,
-    rgba(40, 167, 69, 0.1),
-    rgba(32, 201, 151, 0.05)
-  );
+  background: linear-gradient(135deg, rgba(40, 167, 69, 0.1), rgba(32, 201, 151, 0.05));
   border: 1px solid rgba(40, 167, 69, 0.3);
   border-radius: 12px;
 }
@@ -1676,7 +1630,7 @@
 }
 
 /* ============================================================
-   POINTS & REWARDS MODAL - REDESIGNED
+   POINTS & REWARDS MODAL
    ============================================================ */
 
 /* Points Summary Header */
@@ -1696,11 +1650,7 @@
   right: -20%;
   width: 300px;
   height: 300px;
-  background: radial-gradient(
-    circle,
-    rgba(212, 175, 55, 0.15) 0%,
-    transparent 70%
-  );
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
   border-radius: 50%;
 }
 
@@ -1711,11 +1661,7 @@
   left: -10%;
   width: 200px;
   height: 200px;
-  background: radial-gradient(
-    circle,
-    rgba(212, 175, 55, 0.1) 0%,
-    transparent 70%
-  );
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
   border-radius: 50%;
 }
 
@@ -1800,11 +1746,6 @@
   padding: 4px 8px;
 }
 
-.bg-gold {
-  background: linear-gradient(135deg, var(--gold), var(--accent)) !important;
-  color: #fff !important;
-}
-
 /* Tab Content Area */
 .tab-content {
   min-height: 400px;
@@ -1815,7 +1756,7 @@
 }
 
 /* ============================================================
-   TAB 1: REWARDS CATALOG (Tukar Poin)
+   REWARDS CATALOG (Tukar Poin)
    ============================================================ */
 .rewards-catalog-container {
   display: flex;
@@ -2073,7 +2014,7 @@
 }
 
 /* ============================================================
-   TAB 2: MY REWARDS (Reward Saya)
+   MY REWARDS (Reward Saya)
    ============================================================ */
 .my-rewards-container {
   display: flex;
@@ -2247,7 +2188,7 @@
 }
 
 /* ============================================================
-   TAB 3: POINTS HISTORY (Riwayat Poin)
+   POINTS HISTORY (Riwayat Poin)
    ============================================================ */
 .points-history {
   max-height: 500px;
@@ -2421,132 +2362,7 @@
 }
 
 /* ============================================================
-   RESPONSIVE - POINTS MODAL
-   ============================================================ */
-@media (max-width: 992px) {
-  .reward-catalog-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .points-circle-large {
-    padding: 25px 40px;
-  }
-
-  .points-circle-large h2 {
-    font-size: 2.8rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .points-summary-header {
-    padding: 30px 20px;
-  }
-
-  .points-circle-large {
-    padding: 20px 30px;
-  }
-
-  .points-circle-large i {
-    font-size: 2.5rem;
-  }
-
-  .points-circle-large h2 {
-    font-size: 2.2rem;
-  }
-
-  .nav-tabs-luxury .nav-link {
-    padding: 12px 16px;
-    font-size: 0.85rem;
-  }
-
-  .nav-tabs-luxury .nav-link i {
-    display: none;
-  }
-
-  .reward-catalog-item {
-    flex-wrap: wrap;
-  }
-
-  .reward-catalog-action {
-    width: 100%;
-    margin-top: 10px;
-  }
-
-  .btn-redeem {
-    width: 100%;
-  }
-
-  .my-reward-item {
-    flex-wrap: wrap;
-  }
-
-  .my-reward-status {
-    width: 100%;
-    text-align: left;
-    margin-top: 10px;
-  }
-
-  .points-history-item {
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .points-history-amount {
-    width: 100%;
-    text-align: left;
-    margin-top: 5px;
-    padding-left: 63px;
-  }
-}
-
-@media (max-width: 576px) {
-  .points-summary-header {
-    padding: 25px 15px;
-    margin-bottom: 20px;
-  }
-
-  .points-circle-large {
-    padding: 15px 25px;
-    width: 100%;
-  }
-
-  .points-circle-large h2 {
-    font-size: 2rem;
-  }
-
-  .nav-tabs-luxury {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .nav-tabs-luxury .nav-link {
-    padding: 10px 14px;
-    font-size: 0.8rem;
-    white-space: nowrap;
-  }
-
-  .reward-category-section {
-    padding: 18px;
-  }
-
-  .reward-category-header {
-    flex-wrap: wrap;
-  }
-
-  .my-rewards-filter {
-    flex-wrap: wrap;
-    width: 100%;
-  }
-
-  .filter-btn {
-    flex: 1;
-    text-align: center;
-  }
-}
-
-/* ============================================================
-   MEMBERSHIP PREVIEW SECTION - TIER CARDS
+   MEMBERSHIP PREVIEW - TIER CARDS
    ============================================================ */
 .tier-preview-cards {
   display: grid;
@@ -2621,59 +2437,6 @@
   font-size: 1.1rem;
 }
 
-@media (max-width: 768px) {
-  .tier-preview-cards {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .tier-mini {
-    padding: 15px;
-    font-size: 0.85rem;
-  }
-}
-
-@media (max-width: 576px) {
-  .tier-preview-cards {
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-
-  .tier-mini {
-    padding: 12px;
-    font-size: 0.8rem;
-  }
-
-  .tier-mini i {
-    font-size: 1rem;
-  }
-}
-
-/* Placeholders */
-.no-rewards-placeholder,
-.no-history-placeholder {
-  text-align: center;
-  padding: 50px 20px;
-}
-
-.no-rewards-placeholder i,
-.no-history-placeholder i {
-  font-size: 3rem;
-  color: rgba(201, 162, 39, 0.3);
-  margin-bottom: 15px;
-  display: block;
-}
-
-.no-rewards-placeholder p,
-.no-history-placeholder p {
-  color: rgba(255, 255, 255, 0.6);
-  margin-bottom: 10px;
-}
-
-.no-rewards-placeholder small,
-.no-history-placeholder small {
-  color: rgba(255, 255, 255, 0.4);
-}
-
 /* ============================================================
    CONFIRMATION PAGE
    ============================================================ */
@@ -2697,11 +2460,7 @@
 
 .points-earned-banner,
 .voucher-unlocked-banner {
-  background: linear-gradient(
-    135deg,
-    rgba(40, 167, 69, 0.1),
-    rgba(40, 167, 69, 0.05)
-  );
+  background: linear-gradient(135deg, rgba(40, 167, 69, 0.1), rgba(40, 167, 69, 0.05));
   border: 2px solid var(--success);
   border-radius: 15px;
   padding: 25px;
@@ -2710,11 +2469,7 @@
 }
 
 .voucher-unlocked-banner {
-  background: linear-gradient(
-    135deg,
-    rgba(201, 169, 97, 0.1),
-    rgba(212, 175, 55, 0.15)
-  );
+  background: linear-gradient(135deg, rgba(201, 169, 97, 0.1), rgba(212, 175, 55, 0.15));
   border-color: var(--gold);
 }
 
@@ -2752,11 +2507,7 @@
 }
 
 .detail-row.special {
-  background: linear-gradient(
-    135deg,
-    rgba(201, 169, 97, 0.1),
-    rgba(212, 175, 55, 0.15)
-  );
+  background: linear-gradient(135deg, rgba(201, 169, 97, 0.1), rgba(212, 175, 55, 0.15));
   padding: 20px;
   border-radius: 12px;
   margin-top: 15px;
@@ -2817,7 +2568,522 @@
 }
 
 /* ============================================================
-   RESPONSIVE - INDEX PAGE
+   AUTH MODAL STYLES
+   ============================================================ */
+
+/* Auth Tabs */
+.auth-tabs {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 5px;
+}
+
+.auth-tabs .nav-link {
+  color: rgba(255, 255, 255, 0.6);
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  flex: 1;
+  text-align: center;
+}
+
+.auth-tabs .nav-link:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.auth-tabs .nav-link.active {
+  background: linear-gradient(135deg, var(--gold), var(--accent));
+  color: #fff;
+}
+
+/* Auth Form Container */
+.auth-form-container {
+  padding-right: 30px;
+}
+
+/* Form Inputs in Modal */
+.modal-luxury .form-control,
+.modal-luxury .form-select {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  padding: 12px 15px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.modal-luxury .form-control:focus,
+.modal-luxury .form-select:focus {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201, 169, 97, 0.2);
+  color: #fff;
+}
+
+.modal-luxury .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.modal-luxury .input-group-text {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-right: none;
+  color: var(--gold);
+  padding: 12px 15px;
+}
+
+.modal-luxury .input-group .form-control {
+  border-left: none;
+}
+
+.modal-luxury .input-group .btn-outline-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-left: none;
+  color: rgba(255, 255, 255, 0.6);
+  padding: 12px 15px;
+}
+
+.modal-luxury .input-group .btn-outline-secondary:hover {
+  color: var(--gold);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.modal-luxury .form-label {
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.modal-luxury .form-check-input {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.modal-luxury .form-check-input:checked {
+  background-color: var(--gold);
+  border-color: var(--gold);
+}
+
+.modal-luxury .form-check-label {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.85rem;
+}
+
+/* Divider */
+.divider-text {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.divider-text::before,
+.divider-text::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.divider-text span {
+  padding: 0 15px;
+  font-size: 0.85rem;
+}
+
+/* Google Button */
+.btn-google {
+  background: #fff;
+  color: #333;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.btn-google:hover {
+  background: #f8f9fa;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+  color: #333;
+}
+
+/* Auth Benefits Panel */
+.auth-benefits-panel {
+  background: linear-gradient(135deg, rgba(201, 169, 97, 0.15), rgba(201, 169, 97, 0.05));
+  border: 1px solid rgba(201, 169, 97, 0.3);
+  border-radius: 20px;
+  padding: 30px;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-benefits-panel::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(201, 169, 97, 0.2) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.auth-benefits-icon {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, var(--gold), var(--accent));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  box-shadow: 0 10px 30px rgba(201, 169, 97, 0.4);
+}
+
+.auth-benefits-icon i {
+  font-size: 2rem;
+  color: #fff;
+}
+
+.auth-benefits-panel .benefit-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.auth-benefits-panel .benefit-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.auth-benefits-panel .benefit-list li:last-child {
+  border-bottom: none;
+}
+
+.auth-benefits-panel .benefit-list li i {
+  font-size: 1.1rem;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.auth-benefits-panel .benefit-list li strong {
+  display: block;
+  color: #fff;
+  margin-bottom: 3px;
+  font-size: 0.95rem;
+}
+
+.auth-benefits-panel .benefit-list li p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Password Strength Indicator */
+.password-strength {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.password-strength .strength-bar {
+  height: 100%;
+  transition: all 0.3s ease;
+  border-radius: 2px;
+}
+
+.password-strength .strength-bar.weak {
+  width: 25%;
+  background: #dc3545;
+}
+
+.password-strength .strength-bar.fair {
+  width: 50%;
+  background: #ffc107;
+}
+
+.password-strength .strength-bar.good {
+  width: 75%;
+  background: #17a2b8;
+}
+
+.password-strength .strength-bar.strong {
+  width: 100%;
+  background: #28a745;
+}
+
+.password-strength-text {
+  font-size: 0.75rem;
+  margin-top: 5px;
+  display: block;
+}
+
+.password-strength-text.weak {
+  color: #dc3545;
+}
+
+.password-strength-text.fair {
+  color: #ffc107;
+}
+
+.password-strength-text.good {
+  color: #17a2b8;
+}
+
+.password-strength-text.strong {
+  color: #28a745;
+}
+
+/* Auth Message */
+.auth-message {
+  padding: 12px 15px;
+  border-radius: 10px;
+  margin-top: 15px;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.auth-message.error {
+  background: rgba(220, 53, 69, 0.2);
+  border: 1px solid rgba(220, 53, 69, 0.5);
+  color: #ff6b6b;
+}
+
+.auth-message.success {
+  background: rgba(40, 167, 69, 0.2);
+  border: 1px solid rgba(40, 167, 69, 0.5);
+  color: #28a745;
+}
+
+.auth-message i {
+  font-size: 1.1rem;
+}
+
+/* Loading State for Buttons */
+.btn-loading {
+  position: relative;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.btn-loading::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  top: 50%;
+  left: 50%;
+  margin: -10px 0 0 -10px;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.btn-loading .btn-text {
+  visibility: hidden;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Profile Username */
+#profileUsername {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+/* Voucher Card Styles */
+.vouchers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 15px;
+}
+
+.voucher-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.voucher-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-3px);
+}
+
+.voucher-card.voucher-used {
+  opacity: 0.5;
+}
+
+.voucher-card.voucher-expired {
+  opacity: 0.4;
+}
+
+.voucher-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.voucher-code {
+  background: linear-gradient(135deg, var(--gold), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+  font-size: 1.2rem;
+  font-family: "Courier New", monospace;
+}
+
+.voucher-discount {
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.voucher-description {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+}
+
+/* Booking History Card */
+.booking-history-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 15px;
+}
+
+.booking-history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.booking-date {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.85rem;
+}
+
+.booking-history-body p {
+  margin: 8px 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+}
+
+.booking-history-body strong {
+  color: var(--gold);
+}
+
+/* Points History (Alternative) */
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.history-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.history-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.history-icon.earn {
+  background: rgba(40, 167, 69, 0.2);
+  color: #28a745;
+}
+
+.history-icon.redeem {
+  background: rgba(255, 193, 7, 0.2);
+  color: #ffc107;
+}
+
+.history-info {
+  flex: 1;
+}
+
+.history-info p {
+  margin: 0 0 5px 0;
+  color: #fff;
+  font-weight: 500;
+}
+
+.history-info small {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.history-amount {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.history-amount.positive {
+  color: #28a745;
+}
+
+.history-amount.negative {
+  color: #dc3545;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 50px 20px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.empty-state i {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  opacity: 0.5;
+}
+
+/* ============================================================
+   RESPONSIVE STYLES
    ============================================================ */
 @media (max-width: 992px) {
   .booking-form {
@@ -2864,6 +3130,26 @@
   .btn-member-info {
     width: 100%;
     justify-content: center;
+  }
+
+  .reward-catalog-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .points-circle-large {
+    padding: 25px 40px;
+  }
+
+  .points-circle-large h2 {
+    font-size: 2.8rem;
+  }
+
+  .auth-form-container {
+    padding-right: 0;
+  }
+
+  .auth-benefits-panel {
+    display: none;
   }
 }
 
@@ -2976,6 +3262,75 @@
     margin-top: 10px;
     text-align: left;
   }
+
+  .points-summary-header {
+    padding: 30px 20px;
+  }
+
+  .points-circle-large {
+    padding: 20px 30px;
+  }
+
+  .points-circle-large i {
+    font-size: 2.5rem;
+  }
+
+  .points-circle-large h2 {
+    font-size: 2.2rem;
+  }
+
+  .nav-tabs-luxury .nav-link {
+    padding: 12px 16px;
+    font-size: 0.85rem;
+  }
+
+  .nav-tabs-luxury .nav-link i {
+    display: none;
+  }
+
+  .reward-catalog-item {
+    flex-wrap: wrap;
+  }
+
+  .reward-catalog-action {
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .btn-redeem {
+    width: 100%;
+  }
+
+  .my-reward-item {
+    flex-wrap: wrap;
+  }
+
+  .my-reward-status {
+    width: 100%;
+    text-align: left;
+    margin-top: 10px;
+  }
+
+  .points-history-item {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .points-history-amount {
+    width: 100%;
+    text-align: left;
+    margin-top: 5px;
+    padding-left: 63px;
+  }
+
+  .tier-preview-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tier-mini {
+    padding: 15px;
+    font-size: 0.85rem;
+  }
 }
 
 @media (max-width: 576px) {
@@ -3042,5 +3397,72 @@
   .reward-checkbox-icon {
     width: 40px;
     height: 40px;
+  }
+
+  .points-summary-header {
+    padding: 25px 15px;
+    margin-bottom: 20px;
+  }
+
+  .points-circle-large {
+    padding: 15px 25px;
+    width: 100%;
+  }
+
+  .points-circle-large h2 {
+    font-size: 2rem;
+  }
+
+  .nav-tabs-luxury {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-tabs-luxury .nav-link {
+    padding: 10px 14px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .reward-category-section {
+    padding: 18px;
+  }
+
+  .reward-category-header {
+    flex-wrap: wrap;
+  }
+
+  .my-rewards-filter {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .filter-btn {
+    flex: 1;
+    text-align: center;
+  }
+
+  .tier-preview-cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .tier-mini {
+    padding: 12px;
+    font-size: 0.8rem;
+  }
+
+  .tier-mini i {
+    font-size: 1rem;
+  }
+
+  .auth-tabs .nav-link {
+    padding: 10px 15px;
+    font-size: 0.9rem;
+  }
+
+  .auth-tabs .nav-link i {
+    display: none;
   }
 }
