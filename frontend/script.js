@@ -1,5 +1,5 @@
 // ============================================================
-// HOTEL LILIATH - COMPLETE JAVASCRIPT (FIXED VERSION v2)
+// HOTEL LILIATH - COMPLETE JAVASCRIPT (FIXED VERSION v4)
 // ============================================================
 
 // ============================================================
@@ -37,12 +37,30 @@ const EMAILJS_TEMPLATE_CUSTOMER = "template_qd3annl";
 const EMAILJS_TEMPLATE_ADMIN = "template_5jvvj7r";
 const ADMIN_EMAIL = "ahonoinu@gmail.com";
 
-// Initialize EmailJS
-(function () {
-  if (typeof emailjs !== "undefined") {
-    emailjs.init(EMAILJS_PUBLIC_KEY);
+// Initialize EmailJS - FIXED: Tambahkan pengecekan dan retry
+let emailJSInitialized = false;
+
+function initEmailJS() {
+  if (typeof emailjs !== "undefined" && !emailJSInitialized) {
+    try {
+      emailjs.init(EMAILJS_PUBLIC_KEY);
+      emailJSInitialized = true;
+      console.log("✅ EmailJS initialized successfully");
+    } catch (error) {
+      console.error("❌ EmailJS initialization error:", error);
+    }
   }
-})();
+}
+
+// Initialize on load
+initEmailJS();
+
+// Retry initialization after DOM loaded
+document.addEventListener("DOMContentLoaded", function () {
+  if (!emailJSInitialized) {
+    setTimeout(initEmailJS, 1000);
+  }
+});
 
 // ============================================================
 // GLOBAL VARIABLES
@@ -120,7 +138,7 @@ const Validator = {
 
   sanitize(value) {
     if (!value) return "";
-    return value
+    return String(value)
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
@@ -409,7 +427,7 @@ const masterVouchers = {
 };
 
 // ============================================================
-// MEMBERSHIP TIERS - Menggunakan lifetimePoints
+// MEMBERSHIP TIERS
 // ============================================================
 const membershipTiers = {
   bronze: { min: 0, max: 999, multiplier: 1, name: "Bronze", color: "#cd7f32" },
@@ -436,7 +454,6 @@ const membershipTiers = {
   },
 };
 
-// Urutan tier untuk perbandingan
 const TIER_ORDER = ["bronze", "silver", "gold", "platinum"];
 
 // ============================================================
@@ -580,23 +597,27 @@ function formatDateID(dateStr) {
 
 function formatDateShort(dateString) {
   if (!dateString) return "-";
-  const date = new Date(dateString);
-  if (isNaN(date.getTime())) return "-";
-  const months = [
-    "Jan",
-    "Feb",
-    "Mar",
-    "Apr",
-    "Mei",
-    "Jun",
-    "Jul",
-    "Agu",
-    "Sep",
-    "Okt",
-    "Nov",
-    "Des",
-  ];
-  return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
+  try {
+    const date = new Date(dateString);
+    if (isNaN(date.getTime())) return "-";
+    const months = [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "Mei",
+      "Jun",
+      "Jul",
+      "Agu",
+      "Sep",
+      "Okt",
+      "Nov",
+      "Des",
+    ];
+    return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
+  } catch (e) {
+    return "-";
+  }
 }
 
 function formatCurrency(amount) {
@@ -622,8 +643,9 @@ function showNotification(message, type = "success") {
   )}</span>`;
   document.body.appendChild(toast);
 
+  setTimeout(() => toast.classList.add("show"), 100);
   setTimeout(() => {
-    toast.style.animation = "slideInRight 0.3s ease reverse";
+    toast.classList.remove("show");
     setTimeout(() => toast.remove(), 300);
   }, 3000);
 }
@@ -648,15 +670,22 @@ const ConnectionManager = {
 };
 
 // ============================================================
-// EMAIL FUNCTIONS
+// EMAIL FUNCTIONS - FIXED VERSION
 // ============================================================
 async function sendCustomerEmail(bookingData) {
+  // Pastikan EmailJS sudah diinisialisasi
+  if (!emailJSInitialized) {
+    initEmailJS();
+  }
+
   if (typeof emailjs === "undefined") {
-    console.warn("EmailJS not loaded");
+    console.error("❌ EmailJS library not loaded!");
     return { success: false, error: "EmailJS not loaded" };
   }
 
   const templateParams = {
+    to_email: bookingData.email,
+    to_name: bookingData.name,
     name: bookingData.name,
     email: bookingData.email,
     phone: bookingData.phone,
@@ -674,8 +703,12 @@ async function sendCustomerEmail(bookingData) {
     checkinFormatted: formatDateID(bookingData.checkin),
     checkoutFormatted: formatDateID(bookingData.checkout),
     totalFormatted: formatCurrency(bookingData.totalPrice),
-    to_email: bookingData.email,
+    reply_to: bookingData.email,
+    from_name: "Hotel Liliath",
   };
+
+  console.log("📧 Sending customer email to:", bookingData.email);
+  console.log("📧 Template params:", templateParams);
 
   try {
     const response = await emailjs.send(
@@ -683,15 +716,25 @@ async function sendCustomerEmail(bookingData) {
       EMAILJS_TEMPLATE_CUSTOMER,
       templateParams
     );
-    console.log("✅ Email konfirmasi pelanggan terkirim!", response.status);
+    console.log(
+      "✅ Email konfirmasi pelanggan terkirim!",
+      response.status,
+      response.text
+    );
     return { success: true, response };
   } catch (error) {
-    console.error("❌ Gagal kirim email pelanggan:", error);
+    console.error("❌ Gagal kirim email pelanggan:");
+    console.error("   - Error:", error);
+    console.error("   - Error text:", error.text || "No text");
     return { success: false, error };
   }
 }
 
 async function sendAdminEmail(bookingData) {
+  if (!emailJSInitialized) {
+    initEmailJS();
+  }
+
   if (typeof emailjs === "undefined") {
     console.warn("EmailJS not loaded");
     return { success: false, error: "EmailJS not loaded" };
@@ -741,13 +784,23 @@ async function sendAdminEmail(bookingData) {
 async function sendAllEmails(bookingData) {
   const results = { customer: null, admin: null };
 
+  console.log("📬 Starting email sending process...");
+
   try {
+    // Kirim email customer
     results.customer = await sendCustomerEmail(bookingData);
+
+    // Kirim email admin
     if (EMAILJS_TEMPLATE_ADMIN) {
       results.admin = await sendAdminEmail(bookingData);
     }
+
+    console.log("📬 Email sending results:", {
+      customerSuccess: results.customer?.success,
+      adminSuccess: results.admin?.success,
+    });
   } catch (error) {
-    console.error("Email sending error:", error);
+    console.error("❌ Email sending error:", error);
   }
 
   return results;
@@ -775,7 +828,6 @@ async function loginWithGoogle() {
     const userDoc = await db.collection("users").doc(user.uid).get();
 
     if (!userDoc.exists) {
-      // User baru - buat data awal dengan lifetimePoints
       const newUserData = {
         uid: user.uid,
         email: user.email,
@@ -783,7 +835,7 @@ async function loginWithGoogle() {
         photoURL: user.photoURL,
         createdAt: firebase.firestore.FieldValue.serverTimestamp(),
         points: 0,
-        lifetimePoints: 0, // PERBAIKAN: Tambahkan field lifetimePoints
+        lifetimePoints: 0,
         totalSpending: 0,
         totalBookings: 0,
         tier: "bronze",
@@ -803,7 +855,6 @@ async function loginWithGoogle() {
         html: `
           <p>Hai <strong>${Validator.sanitize(user.displayName)}</strong>!</p>
           <p>Anda mendapatkan voucher <strong>WELCOME5</strong> (Diskon 5%)</p>
-          <p>Mulai kumpulkan poin dan dapatkan lebih banyak keuntungan!</p>
         `,
         confirmButtonColor: "#c9a227",
       });
@@ -814,7 +865,6 @@ async function loginWithGoogle() {
     } else {
       userData = userDoc.data();
 
-      // MIGRASI: Pastikan redeemedRewards dan lifetimePoints ada
       let needsUpdate = false;
       const updateData = {};
 
@@ -825,7 +875,6 @@ async function loginWithGoogle() {
       }
 
       if (userData.lifetimePoints === undefined) {
-        // Hitung lifetimePoints dari history
         let calculatedLifetime = 0;
         if (userData.pointsHistory && userData.pointsHistory.length > 0) {
           userData.pointsHistory.forEach((entry) => {
@@ -834,14 +883,12 @@ async function loginWithGoogle() {
             }
           });
         }
-        // Fallback ke points saat ini jika tidak ada history
         if (calculatedLifetime === 0) {
           calculatedLifetime = userData.points || 0;
         }
         userData.lifetimePoints = calculatedLifetime;
         updateData.lifetimePoints = calculatedLifetime;
         needsUpdate = true;
-        console.log("✅ Migrasi lifetimePoints:", calculatedLifetime);
       }
 
       if (needsUpdate) {
@@ -911,7 +958,7 @@ function logoutUser() {
 }
 
 // ============================================================
-// AUTH STATE OBSERVER - DIPERBAIKI dengan migrasi lifetimePoints
+// AUTH STATE OBSERVER
 // ============================================================
 auth.onAuthStateChanged(async (user) => {
   if (user) {
@@ -921,22 +968,17 @@ auth.onAuthStateChanged(async (user) => {
       if (userDoc.exists) {
         userData = userDoc.data();
 
-        // MIGRASI: Pastikan field-field penting ada
         let needsUpdate = false;
         const updateData = {};
 
-        // Pastikan redeemedRewards ada
         if (!userData.redeemedRewards) {
           userData.redeemedRewards = [];
           updateData.redeemedRewards = [];
           needsUpdate = true;
         }
 
-        // PERBAIKAN: Migrasi lifetimePoints jika belum ada
         if (userData.lifetimePoints === undefined) {
           let calculatedLifetime = 0;
-
-          // Hitung dari pointsHistory
           if (userData.pointsHistory && userData.pointsHistory.length > 0) {
             userData.pointsHistory.forEach((entry) => {
               if (entry.type === "earn") {
@@ -944,19 +986,14 @@ auth.onAuthStateChanged(async (user) => {
               }
             });
           }
-
-          // Fallback: gunakan points saat ini jika tidak ada history
           if (calculatedLifetime === 0) {
             calculatedLifetime = userData.points || 0;
           }
-
           userData.lifetimePoints = calculatedLifetime;
           updateData.lifetimePoints = calculatedLifetime;
           needsUpdate = true;
-          console.log("✅ Migrasi lifetimePoints:", calculatedLifetime);
         }
 
-        // Update Firestore jika ada perubahan
         if (needsUpdate) {
           await db.collection("users").doc(user.uid).update(updateData);
         }
@@ -965,7 +1002,6 @@ auth.onAuthStateChanged(async (user) => {
         updateUIForLoggedInUser();
         renderAvailableRewardsInForm();
       } else {
-        // User ada di Auth tapi tidak di Firestore, buat document baru
         const newUserData = {
           uid: user.uid,
           email: user.email,
@@ -1040,7 +1076,6 @@ function updateUIForLoggedInUser() {
 
   showAvailableVouchers();
 
-  // Auto-fill form jika kosong
   const guestName = DOM.get("guestName");
   const guestEmail = DOM.get("guestEmail");
   if (guestName && !guestName.value) {
@@ -1086,7 +1121,6 @@ function showAvailableVouchers() {
 
   let availableVouchers = [...(userData.vouchers || [])];
 
-  // Add tier-based vouchers
   if (TIER_ORDER.indexOf(tier) >= TIER_ORDER.indexOf("silver")) {
     availableVouchers.push("MEMBER10");
   }
@@ -1097,16 +1131,11 @@ function showAvailableVouchers() {
     availableVouchers.push("PLATINUM20");
   }
 
-  // Filter: unique, not used, not expired
   availableVouchers = [...new Set(availableVouchers)].filter((code) => {
     if ((userData.usedVouchers || []).includes(code)) return false;
-
     const voucher = masterVouchers[code];
     if (!voucher) return false;
-
-    // Check expiry
     if (voucher.expiry && new Date(voucher.expiry) < now) return false;
-
     return true;
   });
 
@@ -1144,18 +1173,10 @@ function showAvailableVouchers() {
 }
 
 // ============================================================
-// MEMBERSHIP & POINTS - DIPERBAIKI
+// MEMBERSHIP & POINTS
 // ============================================================
-
-/**
- * PERBAIKAN UTAMA: getUserTier() sekarang menggunakan lifetimePoints
- * lifetimePoints = total poin yang pernah didapat (tidak berkurang saat redeem)
- * points = saldo poin saat ini (berkurang saat redeem)
- */
 function getUserTier() {
   if (!userData) return "bronze";
-
-  // PERBAIKAN: Gunakan lifetimePoints untuk menentukan tier
   const lifetimePoints = userData.lifetimePoints || 0;
 
   if (lifetimePoints >= membershipTiers.platinum.min) return "platinum";
@@ -1172,9 +1193,6 @@ function calculatePoints(amount) {
   return Math.floor(basePoints * multiplier);
 }
 
-/**
- * PERBAIKAN: addPointsToUser sekarang juga menambah lifetimePoints
- */
 async function addPointsToUser(points, description) {
   if (!currentUser || !userData || points <= 0) return { success: false };
 
@@ -1191,12 +1209,10 @@ async function addPointsToUser(points, description) {
       .doc(currentUser.uid)
       .update({
         points: firebase.firestore.FieldValue.increment(points),
-        // PERBAIKAN: Tambahkan ke lifetimePoints juga (tidak pernah berkurang)
         lifetimePoints: firebase.firestore.FieldValue.increment(points),
         pointsHistory: firebase.firestore.FieldValue.arrayUnion(pointsEntry),
       });
 
-    // Refresh user data
     const userDoc = await db.collection("users").doc(currentUser.uid).get();
     userData = userDoc.data();
 
@@ -1222,7 +1238,6 @@ async function addSpendingToUser(amount) {
         totalBookings: firebase.firestore.FieldValue.increment(1),
       });
 
-    // Refresh user data
     const userDoc = await db.collection("users").doc(currentUser.uid).get();
     userData = userDoc.data();
 
@@ -1270,8 +1285,6 @@ async function checkAndUnlockVouchers(
       await db.collection("users").doc(currentUser.uid).update({
         vouchers: currentVouchers,
       });
-
-      // Refresh user data
       const userDoc = await db.collection("users").doc(currentUser.uid).get();
       userData = userDoc.data();
     } catch (error) {
@@ -1282,26 +1295,21 @@ async function checkAndUnlockVouchers(
   return unlockedVouchers;
 }
 
-/**
- * PERBAIKAN: checkTierUpgrade sekarang memastikan tier HANYA NAIK, tidak pernah turun
- */
 async function checkTierUpgrade() {
   if (!currentUser || !userData) return;
 
   const currentTier = userData.tier || "bronze";
-  const newTier = getUserTier(); // Sekarang menggunakan lifetimePoints
+  const newTier = getUserTier();
 
   const currentTierIndex = TIER_ORDER.indexOf(currentTier);
   const newTierIndex = TIER_ORDER.indexOf(newTier);
 
-  // PERBAIKAN: Tier hanya bisa NAIK, tidak pernah turun
   if (newTierIndex > currentTierIndex) {
     try {
       await db.collection("users").doc(currentUser.uid).update({
         tier: newTier,
       });
 
-      // Refresh user data
       const userDoc = await db.collection("users").doc(currentUser.uid).get();
       userData = userDoc.data();
 
@@ -1323,7 +1331,6 @@ async function checkTierUpgrade() {
       console.error("Error updating tier:", error);
     }
   }
-  // Jika newTierIndex <= currentTierIndex, TIDAK melakukan apa-apa (tier tidak turun)
 }
 
 // ============================================================
@@ -1356,7 +1363,6 @@ function applyVoucher() {
     return;
   }
 
-  // Check login requirement
   if (voucher.requireLogin && !currentUser) {
     if (status) {
       status.innerHTML =
@@ -1367,7 +1373,6 @@ function applyVoucher() {
     return;
   }
 
-  // Check member-only vouchers
   if (voucher.memberOnly && userData) {
     const hasVoucher = (userData.vouchers || []).includes(input);
     const tier = getUserTier();
@@ -1390,7 +1395,6 @@ function applyVoucher() {
       }
     }
 
-    // Check if already used
     if ((userData.usedVouchers || []).includes(input)) {
       if (status) {
         status.innerHTML =
@@ -1402,7 +1406,6 @@ function applyVoucher() {
     }
   }
 
-  // Check expiry
   if (voucher.expiry && new Date(voucher.expiry) < new Date()) {
     if (status) {
       status.innerHTML =
@@ -1413,7 +1416,6 @@ function applyVoucher() {
     return;
   }
 
-  // Check minimum booking amount for CASHBACK vouchers
   if (
     voucher.minBookingAmount &&
     currentTotalPrice < voucher.minBookingAmount
@@ -1428,7 +1430,6 @@ function applyVoucher() {
     return;
   }
 
-  // Voucher valid!
   appliedVoucher = { code: input, ...voucher };
   const discountText =
     voucher.type === "percent"
@@ -1447,8 +1448,12 @@ function applyVoucher() {
 }
 
 // ============================================================
-// REWARDS SYSTEM
+// REWARDS SYSTEM - FIXED: Reward hanya bisa dipakai sekali
 // ============================================================
+
+/**
+ * Get user rewards dari Firestore atau localStorage
+ */
 function getUserRewards() {
   if (currentUser && userData && userData.redeemedRewards) {
     return userData.redeemedRewards;
@@ -1461,28 +1466,26 @@ function getUserRewards() {
   }
 }
 
-async function saveUserRewards(rewards) {
-  try {
-    localStorage.setItem("userRewards", JSON.stringify(rewards));
-
-    if (currentUser) {
-      await db.collection("users").doc(currentUser.uid).update({
-        redeemedRewards: rewards,
-      });
-      userData.redeemedRewards = rewards;
-    }
-  } catch (error) {
-    console.error("Error saving rewards:", error);
-  }
-}
-
+/**
+ * getAvailableRewards - FIXED: Filter reward yang belum dipakai
+ */
 function getAvailableRewards() {
   const rewards = getUserRewards();
+  if (!rewards || rewards.length === 0) return [];
+
   const now = new Date();
 
   return rewards.filter((reward) => {
-    if (reward.isUsed) return false;
-    if (reward.expiresAt && new Date(reward.expiresAt) < now) return false;
+    // PENTING: Cek apakah reward sudah digunakan
+    if (reward.isUsed === true) {
+      console.log(`⛔ Reward ${reward.id} sudah digunakan`);
+      return false;
+    }
+    // Cek apakah reward sudah expired
+    if (reward.expiresAt && new Date(reward.expiresAt) < now) {
+      console.log(`⛔ Reward ${reward.id} sudah expired`);
+      return false;
+    }
     return true;
   });
 }
@@ -1497,17 +1500,27 @@ function getSelectedRewardsData() {
   }
 
   const selectedRewards = [];
+  const availableRewards = getAvailableRewards();
 
   checkboxes.forEach((cb) => {
-    selectedRewards.push({
-      id: cb.value,
-      name: cb.dataset.name || "",
-      value: parseFloat(cb.dataset.value) || 0,
-      discountPercent: parseFloat(cb.dataset.discount) || 0,
-      isDiscount: cb.dataset.isDiscount === "true",
-      isUpgrade: cb.dataset.isUpgrade === "true",
-      isFreeNight: cb.dataset.isFreenight === "true",
-    });
+    // FIXED: Verifikasi bahwa reward masih tersedia
+    const rewardId = cb.value;
+    const isStillAvailable = availableRewards.some((r) => r.id === rewardId);
+
+    if (isStillAvailable) {
+      selectedRewards.push({
+        id: rewardId,
+        name: cb.dataset.name || "",
+        value: parseFloat(cb.dataset.value) || 0,
+        discountPercent: parseFloat(cb.dataset.discount) || 0,
+        isDiscount: cb.dataset.isDiscount === "true",
+        isUpgrade: cb.dataset.isUpgrade === "true",
+        isFreeNight: cb.dataset.isFreenight === "true",
+      });
+    } else {
+      console.warn(`⚠️ Reward ${rewardId} tidak tersedia lagi`);
+      cb.checked = false;
+    }
   });
 
   return selectedRewards;
@@ -1552,7 +1565,7 @@ function calculateRewardDiscount(subtotal) {
 }
 
 /**
- * PERBAIKAN: redeemReward hanya mengurangi points, TIDAK mengurangi lifetimePoints
+ * redeemReward - Menukar poin dengan reward
  */
 async function redeemReward(rewardId, pointsCost) {
   if (!currentUser || !userData) {
@@ -1607,7 +1620,6 @@ async function redeemReward(rewardId, pointsCost) {
         <p style="font-size: 0.85rem; color: #888;">Sisa poin: ${(
           (userData.points || 0) - pointsCost
         ).toLocaleString("id-ID")}</p>
-        <p style="font-size: 0.75rem; color: #28a745;"><i class="fas fa-info-circle me-1"></i>Tier membership Anda tidak akan turun</p>
       </div>
     `,
     showCancelButton: true,
@@ -1627,7 +1639,6 @@ async function redeemReward(rewardId, pointsCost) {
       didOpen: () => Swal.showLoading(),
     });
 
-    // Buat reward baru
     const newReward = {
       id: `RWD-${Date.now()}-${Math.random()
         .toString(36)
@@ -1644,13 +1655,12 @@ async function redeemReward(rewardId, pointsCost) {
       isUpgrade: reward.isUpgrade || false,
       isFreeNight: reward.isFreeNight || false,
       redeemedAt: new Date().toISOString(),
-      isUsed: false,
+      isUsed: false, // PENTING: Default belum digunakan
       usedInBooking: null,
       usedAt: null,
       expiresAt: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString(),
     };
 
-    // Points history entry
     const pointsEntry = {
       amount: pointsCost,
       description: `Redeem: ${reward.name}`,
@@ -1658,29 +1668,23 @@ async function redeemReward(rewardId, pointsCost) {
       type: "redeem",
     };
 
-    // Ambil data terbaru dari Firestore
     const freshDoc = await db.collection("users").doc(currentUser.uid).get();
     const freshData = freshDoc.data();
 
-    // Ambil redeemedRewards yang sudah ada
     const existingRewards = freshData.redeemedRewards || [];
     const updatedRewards = [...existingRewards, newReward];
 
-    // PERBAIKAN: Update Firestore - HANYA kurangi points, TIDAK kurangi lifetimePoints
     await db
       .collection("users")
       .doc(currentUser.uid)
       .update({
         points: firebase.firestore.FieldValue.increment(-pointsCost),
-        // lifetimePoints TIDAK dikurangi - tier tidak akan turun
         pointsHistory: firebase.firestore.FieldValue.arrayUnion(pointsEntry),
         redeemedRewards: updatedRewards,
       });
 
-    // Simpan ke localStorage sebagai backup
     localStorage.setItem("userRewards", JSON.stringify(updatedRewards));
 
-    // Refresh userData dari Firestore
     const userDoc = await db.collection("users").doc(currentUser.uid).get();
     userData = userDoc.data();
 
@@ -1689,27 +1693,15 @@ async function redeemReward(rewardId, pointsCost) {
     }
 
     console.log("✅ Reward saved:", newReward);
-    console.log("✅ Points after redeem:", userData.points);
-    console.log("✅ Lifetime points (unchanged):", userData.lifetimePoints);
 
     Swal.fire({
       icon: "success",
       title: "Berhasil Ditukar!",
       html: `
         <div style="text-align: center;">
-          <div style="font-size: 3rem; margin-bottom: 15px; color: #28a745;">
-            <i class="fas fa-check-circle"></i>
-          </div>
           <h4>${Validator.sanitize(reward.name)}</h4>
           <p style="color: #666;">Reward dapat digunakan saat reservasi</p>
           <p style="font-size: 0.85rem; color: #888;">Berlaku hingga 90 hari ke depan</p>
-          <hr>
-          <p style="font-size: 0.85rem;">Sisa poin: <strong>${(
-            userData.points || 0
-          ).toLocaleString("id-ID")}</strong></p>
-          <p style="font-size: 0.75rem; color: #28a745;">Tier Anda tetap: <strong>${
-            membershipTiers[getUserTier()].name
-          }</strong></p>
         </div>
       `,
       confirmButtonColor: "#c9a227",
@@ -1719,12 +1711,10 @@ async function redeemReward(rewardId, pointsCost) {
       confetti({ particleCount: 100, spread: 70 });
     }
 
-    // Update UI
     updateUIForLoggedInUser();
     renderAvailableRewardsInForm();
     updateRewardBadgeCount();
 
-    // Refresh modal jika masih terbuka
     const pointsModal = document.getElementById("pointsModal");
     if (pointsModal && pointsModal.classList.contains("show")) {
       showPointsModal();
@@ -1800,7 +1790,7 @@ function renderAvailableRewardsInForm() {
                    onchange="handleRewardSelectionChange()">
             <div class="reward-checkbox-content">
               <div class="reward-checkbox-icon">
-                <i class="fas ${reward.icon}"></i>
+                <i class="fas ${reward.icon || "fa-gift"}"></i>
               </div>
               <div class="reward-checkbox-info">
                 <span class="reward-checkbox-name">${Validator.sanitize(
@@ -1910,37 +1900,71 @@ function handleRewardSelectionChange() {
   updateTotalPrice();
 }
 
+// ============================================================
+// MARK REWARDS AS USED - FIXED: Pastikan reward ditandai sebagai sudah dipakai
+// ============================================================
 async function markRewardsAsUsed(rewardIds, bookingId) {
   if (!rewardIds || rewardIds.length === 0) return;
+  if (!currentUser || !userData) return;
 
-  const rewards = getUserRewards();
-  let updated = false;
+  console.log("📝 Marking rewards as used:", rewardIds);
 
-  rewards.forEach((reward) => {
-    if (rewardIds.includes(reward.id)) {
-      reward.isUsed = true;
-      reward.usedInBooking = bookingId;
-      reward.usedAt = new Date().toISOString();
-      updated = true;
+  try {
+    // Ambil data terbaru dari Firestore
+    const userDoc = await db.collection("users").doc(currentUser.uid).get();
+    const freshData = userDoc.data();
+
+    let rewards = freshData.redeemedRewards || [];
+    let updated = false;
+
+    rewards = rewards.map((reward) => {
+      if (rewardIds.includes(reward.id)) {
+        // FIXED: Pastikan isUsed di-set menjadi true
+        if (!reward.isUsed) {
+          updated = true;
+          console.log(`✅ Marking reward ${reward.id} as used`);
+          return {
+            ...reward,
+            isUsed: true,
+            usedInBooking: bookingId,
+            usedAt: new Date().toISOString(),
+          };
+        }
+      }
+      return reward;
+    });
+
+    if (updated) {
+      // Update ke Firestore
+      await db.collection("users").doc(currentUser.uid).update({
+        redeemedRewards: rewards,
+      });
+
+      // Update localStorage
+      localStorage.setItem("userRewards", JSON.stringify(rewards));
+
+      // Update userData lokal
+      userData.redeemedRewards = rewards;
+
+      // Re-render form rewards
+      renderAvailableRewardsInForm();
+
+      console.log("✅ Rewards marked as used successfully");
     }
-  });
-
-  if (updated) {
-    await saveUserRewards(rewards);
+  } catch (error) {
+    console.error("❌ Error marking rewards as used:", error);
+    throw error; // Re-throw untuk handling di caller
   }
 }
 
 // ============================================================
 // UPDATE TOTAL PRICE
 // ============================================================
-const debouncedUpdateTotalPrice = debounce(updateTotalPrice, 100);
-
 function updateTotalPrice() {
   const roomType = DOM.get("roomType")?.value;
   const checkin = DOM.get("checkinDate")?.value;
   const checkout = DOM.get("checkoutDate")?.value;
 
-  // Reset if data incomplete
   if (!roomType || !checkin || !checkout) {
     DOM.setText("roomPriceDisplay", "Rp 0");
     DOM.setDisplay("addonsRow", "none");
@@ -1969,13 +1993,11 @@ function updateTotalPrice() {
   );
   const basePrice = (roomPrices[roomType] || 0) * nights;
 
-  // Calculate experience add-ons
   let experiencePrice = 0;
   document.querySelectorAll(".addon-checkbox:checked").forEach((cb) => {
     experiencePrice += parseInt(cb.value) || 0;
   });
 
-  // Calculate event add-ons
   let eventPrice = 0;
   document.querySelectorAll(".event-addon-checkbox:checked").forEach((cb) => {
     const baseValue = parseInt(cb.value) || 0;
@@ -1993,10 +2015,8 @@ function updateTotalPrice() {
 
   const subtotal = basePrice + experiencePrice + eventPrice;
 
-  // Display room price
   DOM.setText("roomPriceDisplay", formatCurrency(basePrice));
 
-  // Display experience add-ons
   if (experiencePrice > 0) {
     DOM.setDisplay("addonsRow", "flex");
     DOM.setText("addonsPrice", formatCurrency(experiencePrice));
@@ -2004,7 +2024,6 @@ function updateTotalPrice() {
     DOM.setDisplay("addonsRow", "none");
   }
 
-  // Display event add-ons
   if (eventPrice > 0) {
     DOM.setDisplay("eventsRow", "flex");
     DOM.setText("eventsPrice", formatCurrency(eventPrice));
@@ -2012,7 +2031,6 @@ function updateTotalPrice() {
     DOM.setDisplay("eventsRow", "none");
   }
 
-  // Calculate voucher discount
   let voucherDiscountValue = 0;
   if (appliedVoucher) {
     voucherDiscountValue =
@@ -2030,7 +2048,6 @@ function updateTotalPrice() {
     DOM.setDisplay("discountRow", "none");
   }
 
-  // Calculate reward discount
   let rewardDiscountValue = 0;
   const subtotalAfterVoucher = subtotal - voucherDiscountValue;
   const rewardData = calculateRewardDiscount(subtotalAfterVoucher);
@@ -2057,7 +2074,6 @@ function updateTotalPrice() {
   DOM.setText("totalPrice", formatCurrency(total));
   currentTotalPrice = total;
 
-  // Calculate points
   if (currentUser && userData) {
     const points = calculatePoints(total);
     DOM.setText("pointsEarned", "+" + points.toLocaleString("id-ID") + " Poin");
@@ -2098,226 +2114,6 @@ function bookRoom(type) {
 }
 
 // ============================================================
-// SELECT EVENT FUNCTION
-// ============================================================
-function selectEvent(eventType) {
-  const eventMap = {
-    newyear: "eventNewyear",
-    christmas: "eventChristmasCheck",
-    jazz: "eventJazzCheck",
-    wine: "eventWineCheck",
-    spa: "eventSpaPkgCheck",
-    staycation: "eventNewyear",
-    wellness: null,
-    valentine: "eventValentineCheck",
-  };
-
-  const checkboxId = eventMap[eventType];
-  if (checkboxId) {
-    const checkbox = document.getElementById(checkboxId);
-    if (checkbox && !checkbox.checked) {
-      checkbox.checked = true;
-      updateTotalPrice();
-    }
-  }
-
-  setTimeout(() => {
-    document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" });
-  }, 100);
-}
-
-// ============================================================
-// FACILITIES SCROLL FUNCTION
-// ============================================================
-function scrollFacilities(direction) {
-  const container = DOM.get("facilitiesScroll");
-  if (!container) return;
-
-  const scrollAmount = 350;
-  container.scrollBy({
-    left: direction * scrollAmount,
-    behavior: "smooth",
-  });
-}
-
-function initFacilitiesDots() {
-  const container = DOM.get("facilitiesScroll");
-  const dotsContainer = DOM.get("facilitiesDots");
-
-  if (!container || !dotsContainer) return;
-
-  const cards = container.querySelectorAll(".facility-card-new");
-  const totalDots = Math.ceil(cards.length / 3);
-
-  dotsContainer.innerHTML = "";
-
-  for (let i = 0; i < totalDots; i++) {
-    const dot = document.createElement("div");
-    dot.className = "facility-dot" + (i === 0 ? " active" : "");
-    dot.onclick = () => {
-      container.scrollTo({
-        left: i * (350 * 3),
-        behavior: "smooth",
-      });
-    };
-    dotsContainer.appendChild(dot);
-  }
-
-  container.addEventListener("scroll", () => {
-    const scrollPos = container.scrollLeft;
-    const cardWidth = 350;
-    const activeIndex = Math.round(scrollPos / (cardWidth * 3));
-
-    document.querySelectorAll(".facility-dot").forEach((dot, index) => {
-      dot.classList.toggle("active", index === activeIndex);
-    });
-  });
-}
-
-function initTouchScroll() {
-  const container = DOM.get("facilitiesScroll");
-  if (!container) return;
-
-  let isDown = false;
-  let startX;
-  let scrollLeft;
-
-  container.addEventListener("mousedown", (e) => {
-    isDown = true;
-    container.style.cursor = "grabbing";
-    startX = e.pageX - container.offsetLeft;
-    scrollLeft = container.scrollLeft;
-  });
-
-  container.addEventListener("mouseleave", () => {
-    isDown = false;
-    container.style.cursor = "grab";
-  });
-
-  container.addEventListener("mouseup", () => {
-    isDown = false;
-    container.style.cursor = "grab";
-  });
-
-  container.addEventListener("mousemove", (e) => {
-    if (!isDown) return;
-    e.preventDefault();
-    const x = e.pageX - container.offsetLeft;
-    const walk = (x - startX) * 2;
-    container.scrollLeft = scrollLeft - walk;
-  });
-}
-
-// ============================================================
-// SHOW EVENT DETAILS MODAL
-// ============================================================
-function showEventDetails(eventType) {
-  const eventDetails = {
-    newyear: {
-      title: "New Year's Eve Gala Dinner 2026",
-      content: `
-        <h5>Rayakan Pergantian Tahun dengan Kemewahan!</h5>
-        <p>Nikmati malam terspesial di tahun ini dengan New Year's Eve Gala Dinner di Hotel Liliath.</p>
-        
-        <h6 class="mt-4 text-gold">Yang Termasuk:</h6>
-        <ul>
-          <li>Welcome drink dan canapés</li>
-          <li>6-course gala dinner oleh Executive Chef</li>
-          <li>Unlimited champagne, wine, dan cocktails</li>
-          <li>Live entertainment dari band ternama</li>
-          <li>Countdown party dengan DJ</li>
-          <li>Akses ke rooftop untuk fireworks viewing</li>
-          <li>Party favors dan lucky draw berhadiah</li>
-        </ul>
-        
-        <h6 class="mt-4 text-gold">Paket Harga:</h6>
-        <ul>
-          <li><strong>Regular Seating:</strong> Rp 2.500.000/orang</li>
-          <li><strong>VIP Table (8 pax):</strong> Rp 25.000.000</li>
-          <li><strong>VVIP with Bottle Service:</strong> Rp 35.000.000</li>
-        </ul>
-        
-        <p class="mt-4"><strong>Dress Code:</strong> Formal / Black Tie</p>
-      `,
-    },
-    christmas: {
-      title: "Christmas Celebration 2025",
-      content: `
-        <h5>🎄 Rayakan Natal Bersama Keluarga</h5>
-        <p>Nikmati suasana Natal yang hangat dengan hidangan spesial dan kegiatan seru untuk seluruh keluarga.</p>
-        
-        <h6 class="mt-4 text-gold">Christmas Brunch (12:00 - 15:00):</h6>
-        <ul>
-          <li>Buffet internasional dengan menu Natal spesial</li>
-          <li>Roasted turkey dan ham station</li>
-          <li>Free flow of soft drinks dan coffee/tea</li>
-          <li>Kunjungan Santa Claus dengan hadiah untuk anak</li>
-          <li>Live Christmas caroling</li>
-        </ul>
-        <p><strong>Harga:</strong> Rp 750.000/dewasa | Rp 375.000/anak (4-12 tahun)</p>
-        
-        <h6 class="mt-4 text-gold">Christmas Dinner (18:00 - 22:00):</h6>
-        <ul>
-          <li>5-course set dinner</li>
-          <li>Pilihan main course: Turkey, Prime Rib, atau Salmon</li>
-          <li>Glass of champagne</li>
-          <li>Christmas dessert platter</li>
-        </ul>
-        <p><strong>Harga:</strong> Rp 950.000/orang</p>
-      `,
-    },
-  };
-
-  const event = eventDetails[eventType];
-  if (!event) return;
-
-  Swal.fire({
-    title: event.title,
-    html: event.content,
-    width: 700,
-    showCloseButton: true,
-    showConfirmButton: true,
-    confirmButtonText: "Reservasi Sekarang",
-    confirmButtonColor: "#c9a227",
-    customClass: {
-      popup: "event-detail-modal",
-    },
-  }).then((result) => {
-    if (result.isConfirmed) {
-      document
-        .getElementById("booking")
-        ?.scrollIntoView({ behavior: "smooth" });
-    }
-  });
-}
-
-// ============================================================
-// ROOM FILTER
-// ============================================================
-function initRoomFilter() {
-  document.querySelectorAll(".filter-btn").forEach((btn) => {
-    btn.addEventListener("click", function () {
-      const filter = this.dataset.filter;
-
-      document
-        .querySelectorAll(".filter-btn")
-        .forEach((b) => b.classList.remove("active"));
-      this.classList.add("active");
-
-      document.querySelectorAll("#roomsContainer > div").forEach((card) => {
-        const category = card.dataset.category;
-        if (filter === "all" || category === filter) {
-          card.style.display = "block";
-          card.style.animation = "fadeInUp 0.5s ease";
-        } else {
-          card.style.display = "none";
-        }
-      });
-    });
-  });
-}
-
-// ============================================================
 // RESET BOOKING FORM
 // ============================================================
 function resetBookingForm() {
@@ -2326,11 +2122,9 @@ function resetBookingForm() {
     document.getElementById("bookingForm");
   if (form) form.reset();
 
-  // Reset global state
   appliedVoucher = null;
   currentTotalPrice = 0;
 
-  // Reset all checkboxes
   document
     .querySelectorAll(
       ".addon-checkbox, .event-addon-checkbox, input[name='selectedRewards']"
@@ -2339,22 +2133,18 @@ function resetBookingForm() {
       cb.checked = false;
     });
 
-  // Hide all qty containers
   document.querySelectorAll(".event-addon-qty").forEach((el) => {
     el.style.display = "none";
   });
 
-  // Reset voucher UI
   const voucherStatus = DOM.get("voucherStatus");
   const voucherInput = DOM.get("voucherInput");
   if (voucherStatus) voucherStatus.innerHTML = "";
   if (voucherInput) voucherInput.value = "";
 
-  // Reset reward preview
   const rewardPreview = DOM.get("selectedRewardsPreview");
   if (rewardPreview) rewardPreview.style.display = "none";
 
-  // Re-fill user data if logged in
   if (currentUser) {
     const guestName = DOM.get("guestName");
     const guestEmail = DOM.get("guestEmail");
@@ -2362,17 +2152,15 @@ function resetBookingForm() {
     if (guestEmail) guestEmail.value = currentUser.email || "";
   }
 
-  // Update price display
   updateTotalPrice();
 
-  // Re-render rewards if logged in
   if (currentUser) {
     renderAvailableRewardsInForm();
   }
 }
 
 // ============================================================
-// HANDLE RESERVATION SUBMIT
+// HANDLE RESERVATION SUBMIT - FIXED VERSION
 // ============================================================
 async function handleReservationSubmit(e) {
   e.preventDefault();
@@ -2383,7 +2171,9 @@ async function handleReservationSubmit(e) {
     return;
   }
 
-  // Get form values with sanitization
+  console.log("📝 Starting reservation process...");
+
+  // Get form values
   const formData = {
     name: Validator.sanitize(DOM.get("guestName")?.value?.trim() || ""),
     email: DOM.get("guestEmail")?.value?.trim() || "",
@@ -2396,6 +2186,8 @@ async function handleReservationSubmit(e) {
       DOM.get("specialRequest")?.value?.trim() || ""
     ),
   };
+
+  console.log("📋 Form data:", formData);
 
   // Validate
   const errors = Validator.validateBooking(formData);
@@ -2435,13 +2227,14 @@ async function handleReservationSubmit(e) {
     return;
   }
 
+  // Set processing flag
   isProcessingBooking = true;
 
   const nights = Math.ceil(
     (checkoutDate - checkinDate) / (1000 * 60 * 60 * 24)
   );
 
-  // Get experience add-ons
+  // Get add-ons
   const addons = [];
   let addonsTotalPrice = 0;
   document.querySelectorAll(".addon-checkbox:checked").forEach((cb) => {
@@ -2453,7 +2246,7 @@ async function handleReservationSubmit(e) {
     addonsTotalPrice += parseInt(cb.value) || 0;
   });
 
-  // Get event add-ons
+  // Get events
   const events = [];
   let eventTotalPrice = 0;
   document.querySelectorAll(".event-addon-checkbox:checked").forEach((cb) => {
@@ -2472,15 +2265,11 @@ async function handleReservationSubmit(e) {
       eventPrice = baseValue * qty;
     }
 
-    events.push({
-      name: eventName,
-      quantity: qty,
-      price: eventPrice,
-    });
+    events.push({ name: eventName, quantity: qty, price: eventPrice });
     eventTotalPrice += eventPrice;
   });
 
-  // Get selected rewards
+  // Get selected rewards - FIXED: Validasi ulang
   const selectedRewards = getSelectedRewardsData();
   let rewardDiscountValue = 0;
 
@@ -2503,16 +2292,13 @@ async function handleReservationSubmit(e) {
     rewardDiscountValue = rewardCalc.totalDiscount;
   }
 
-  // Generate booking code and get room
+  // Generate booking data
   const bookingCode = generateBookingCode();
   const assigned = getAvailableRoom(formData.roomType);
-
-  // Calculate points
   const pointsEarnedValue = currentUser
     ? calculatePoints(currentTotalPrice)
     : 0;
 
-  // Calculate voucher discount amount
   let voucherDiscountAmount = 0;
   if (appliedVoucher) {
     const subtotal =
@@ -2525,7 +2311,6 @@ async function handleReservationSubmit(e) {
         : Math.min(appliedVoucher.discount, subtotal);
   }
 
-  // Create booking data object
   const bookingData = {
     bookingCode,
     name: formData.name,
@@ -2563,6 +2348,8 @@ async function handleReservationSubmit(e) {
     userId: currentUser?.uid || null,
   };
 
+  console.log("📝 Booking data:", bookingData);
+
   // Show loading
   Swal.fire({
     title: "Memproses Reservasi...",
@@ -2583,6 +2370,8 @@ async function handleReservationSubmit(e) {
 
     // If logged in, update user data
     if (currentUser && userData) {
+      console.log("👤 Updating user data...");
+
       await db
         .collection("users")
         .doc(currentUser.uid)
@@ -2607,25 +2396,28 @@ async function handleReservationSubmit(e) {
           });
       }
 
-      // Mark rewards as used
+      // FIXED: Mark rewards as used BEFORE saving booking
       if (selectedRewards.length > 0) {
         const rewardIds = selectedRewards.map((r) => r.id);
+        console.log("🎁 Marking rewards as used:", rewardIds);
         await markRewardsAsUsed(rewardIds, bookingCode);
       }
     }
 
     // Save booking to Firestore
+    console.log("💾 Saving booking to Firestore...");
     await db.collection("bookings").add(bookingData);
+    console.log("✅ Booking saved successfully!");
 
-    // Send emails (non-blocking)
-    sendAllEmails(bookingData).catch((err) =>
-      console.error("Email sending error:", err)
-    );
+    // Send emails - FIXED: Await untuk memastikan terkirim
+    console.log("📧 Sending confirmation emails...");
+    const emailResults = await sendAllEmails(bookingData);
+    console.log("📧 Email results:", emailResults);
 
     // Close loading
     Swal.close();
 
-    // Prepare data for reservation detail page
+    // Prepare reservation detail
     const pricePerNight = roomPrices[bookingData.roomType] || 0;
 
     const reservationForDetail = {
@@ -2656,6 +2448,7 @@ async function handleReservationSubmit(e) {
       unlockedVouchers: unlockedVouchers,
       createdAt: bookingData.createdAt,
       status: "confirmed",
+      emailSent: emailResults.customer?.success || false,
     };
 
     // Save to localStorage
@@ -2667,14 +2460,30 @@ async function handleReservationSubmit(e) {
     // Reset form
     resetBookingForm();
 
+    // Show success message with email status
+    const emailStatus = emailResults.customer?.success
+      ? "Email konfirmasi telah dikirim ke " + bookingData.email
+      : "Catatan: Email konfirmasi mungkin memerlukan waktu beberapa menit";
+
+    await Swal.fire({
+      icon: "success",
+      title: "Reservasi Berhasil!",
+      html: `
+        <p>Kode Booking: <strong>${bookingCode}</strong></p>
+        <p>${emailStatus}</p>
+      `,
+      confirmButtonColor: "#c9a227",
+      confirmButtonText: "Lihat Detail Reservasi",
+    });
+
     // Redirect to reservation detail page
     window.location.href = "reservation-detail.html";
   } catch (error) {
-    console.error("Booking error:", error);
+    console.error("❌ Booking error:", error);
     Swal.fire({
       icon: "error",
       title: "Gagal",
-      text: "Terjadi kesalahan. Silakan coba lagi.",
+      text: "Terjadi kesalahan: " + error.message,
       confirmButtonColor: "#c9a227",
     });
   } finally {
@@ -2683,230 +2492,217 @@ async function handleReservationSubmit(e) {
 }
 
 // ============================================================
-// MEMBERSHIP PAGE FUNCTIONS
+// MODAL FUNCTIONS
 // ============================================================
-function updateMembershipPageUI() {
-  if (!currentUser || !userData) return;
-
-  const statusSection = DOM.get("userStatusSection");
-  if (statusSection) {
-    statusSection.style.display = "block";
-
-    const statusAvatar = DOM.get("statusAvatar");
-    const statusName = DOM.get("statusName");
-    const statusPoints = DOM.get("statusPoints");
-    const statusBookings = DOM.get("statusBookings");
-    const statusSpending = DOM.get("statusSpending");
-    const statusTierBadge = DOM.get("statusTierBadge");
-
-    if (statusAvatar) {
-      statusAvatar.src =
-        currentUser.photoURL || "https://via.placeholder.com/80";
-    }
-    if (statusName) {
-      statusName.textContent = currentUser.displayName || "User";
-    }
-    if (statusPoints) {
-      statusPoints.textContent = (userData.points || 0).toLocaleString("id-ID");
-    }
-    if (statusBookings) {
-      statusBookings.textContent = userData.totalBookings || 0;
-    }
-    if (statusSpending) {
-      statusSpending.textContent = formatCurrency(userData.totalSpending || 0);
-    }
-
-    const tier = getUserTier();
-    if (statusTierBadge) {
-      statusTierBadge.textContent = membershipTiers[tier].name;
-      statusTierBadge.className = "member-tier-badge " + tier;
-    }
+function showPointsModal() {
+  if (!currentUser || !userData) {
+    showNotification("Silakan login terlebih dahulu", "warning");
+    showLoginModal();
+    return;
   }
 
-  DOM.setDisplay("ctaLoginBtn", "none");
-  DOM.setDisplay("ctaBookBtn", "inline-block");
+  const modalEl = document.getElementById("pointsModal");
+  if (!modalEl) {
+    console.error("Points modal not found");
+    return;
+  }
 
-  highlightCurrentTier();
-}
+  const modal = new bootstrap.Modal(modalEl);
 
-function highlightCurrentTier() {
-  if (!userData) return;
-
+  const currentPoints = userData.points || 0;
+  const lifetimePoints = userData.lifetimePoints || currentPoints;
   const tier = getUserTier();
+  const tierConfig = membershipTiers[tier];
 
-  document.querySelectorAll(".tier-card").forEach((card) => {
-    card.classList.remove("current-tier");
-  });
+  const saldoPoin = document.getElementById("modalSaldoPoin");
+  if (saldoPoin) saldoPoin.textContent = currentPoints.toLocaleString("id-ID");
 
-  const tierCard = document.querySelector(`.tier-card.${tier}`);
-  if (tierCard) {
-    tierCard.classList.add("current-tier");
-  }
+  const lifetimePoin = document.getElementById("modalLifetimePoin");
+  if (lifetimePoin)
+    lifetimePoin.textContent = lifetimePoints.toLocaleString("id-ID");
+
+  const tierName = document.getElementById("modalTierName");
+  if (tierName) tierName.textContent = tierConfig?.name || tier;
+
+  const multiplier = document.getElementById("modalMultiplier");
+  if (multiplier) multiplier.textContent = `${tierConfig?.multiplier || 1}x`;
+
+  renderRewardsCatalog();
+  renderMyRewards();
+  renderPointsHistory();
+  updateRewardBadgeCount();
+
+  modal.show();
 }
 
-function showPointsCalculator() {
-  const tier = currentUser && userData ? getUserTier() : "bronze";
-  const multiplier = membershipTiers[tier].multiplier;
+function renderRewardsCatalog() {
+  const container = document.getElementById("rewardsCatalogContainer");
+  if (!container || !userData) return;
 
-  Swal.fire({
-    title: '<i class="fas fa-calculator me-2"></i>Kalkulator Poin',
-    html: `
-      <div class="points-calculator">
-        <div class="mb-4">
-          <label class="form-label fw-bold">Estimasi Total Booking (Rp)</label>
-          <input type="number" id="calcAmount" class="form-control form-control-lg" 
-                 placeholder="Contoh: 1500000" min="0" step="100000">
-        </div>
-        
-        <div class="calculator-info mb-3">
-          <div class="d-flex justify-content-between">
-            <span>Tier Anda:</span>
-            <span class="fw-bold">${membershipTiers[tier].name}</span>
-          </div>
-          <div class="d-flex justify-content-between">
-            <span>Multiplier:</span>
-            <span class="fw-bold text-gold">${multiplier}x</span>
-          </div>
-        </div>
+  const userPoints = userData.points || 0;
 
-        <div class="alert alert-dark" id="calcResult" style="display: none;">
-          <div class="d-flex justify-content-between align-items-center">
-            <span>Poin yang akan didapat:</span>
-            <span class="fs-4 fw-bold text-gold" id="calcPoints">0</span>
-          </div>
-        </div>
-
-        <div class="mt-3 text-muted small">
-          <i class="fas fa-info-circle me-1"></i>
-          Formula: (Total / 10.000) × ${multiplier} = Poin
-        </div>
-      </div>
-    `,
-    showCloseButton: true,
-    showConfirmButton: false,
-    width: 450,
-    didOpen: () => {
-      const input = document.getElementById("calcAmount");
-      const result = document.getElementById("calcResult");
-      const pointsDisplay = document.getElementById("calcPoints");
-
-      if (input) {
-        input.addEventListener("input", function () {
-          const amount = parseInt(this.value) || 0;
-          if (amount > 0) {
-            const basePoints = Math.floor(amount / 10000);
-            const totalPoints = Math.floor(basePoints * multiplier);
-            if (pointsDisplay) {
-              pointsDisplay.textContent =
-                "+" + totalPoints.toLocaleString("id-ID");
-            }
-            if (result) result.style.display = "block";
-          } else {
-            if (result) result.style.display = "none";
-          }
-        });
-      }
-    },
-  });
-}
-
-function showTierDetails(tierName) {
-  const tierInfo = {
-    bronze: {
-      name: "Bronze",
-      range: "0 - 999 Lifetime Poin",
-      multiplier: "1x",
-      benefits: [
-        "Voucher Welcome 5% (WELCOME5)",
-        "Birthday Surprise",
-        "Newsletter Eksklusif",
-        "Akses ke promo Flash Sale",
-      ],
-      color: "#cd7f32",
-    },
-    silver: {
-      name: "Silver",
-      range: "1,000 - 4,999 Lifetime Poin",
-      multiplier: "1.5x",
-      benefits: [
-        "Semua benefit Bronze",
-        "Voucher MEMBER10 (10%)",
-        "Free Late Checkout (subject to availability)",
-        "Priority Email Support",
-        "Early Access ke promo spesial",
-      ],
-      color: "#c0c0c0",
-    },
-    gold: {
-      name: "Gold",
-      range: "5,000 - 14,999 Lifetime Poin",
-      multiplier: "2x",
-      benefits: [
-        "Semua benefit Silver",
-        "Voucher GOLD15 (15%)",
-        "Free Room Upgrade (subject to availability)",
-        "Priority Booking",
-        "Executive Lounge Access",
-        "Welcome Fruit Basket",
-      ],
-      color: "#ffd700",
-    },
-    platinum: {
-      name: "Platinum",
-      range: "15,000+ Lifetime Poin",
-      multiplier: "3x",
-      benefits: [
-        "Semua benefit Gold",
-        "Voucher PLATINUM20 (20%)",
-        "Guaranteed Room Upgrade",
-        "Free Airport Transfer",
-        "Personal Concierge",
-        "Suite Upgrade (subject to availability)",
-        "Exclusive Events Invitation",
-        "Complimentary Spa Treatment",
-      ],
-      color: "#e5e4e2",
-    },
+  const categories = {
+    discount: { name: "Diskon", icon: "fa-percent", rewards: [] },
+    dining: { name: "Kuliner", icon: "fa-utensils", rewards: [] },
+    wellness: { name: "Spa & Wellness", icon: "fa-spa", rewards: [] },
+    room: { name: "Kamar & Menginap", icon: "fa-bed", rewards: [] },
+    service: { name: "Layanan", icon: "fa-concierge-bell", rewards: [] },
   };
 
-  const tier = tierInfo[tierName];
-  if (!tier) return;
-
-  Swal.fire({
-    title: `<span style="color: ${tier.color}">${tier.name} Member</span>`,
-    html: `
-      <div class="tier-details text-start">
-        <div class="tier-info-row mb-3">
-          <span class="text-muted">Requirement:</span>
-          <strong>${tier.range}</strong>
-        </div>
-        <div class="tier-info-row mb-3">
-          <span class="text-muted">Poin Multiplier:</span>
-          <strong class="text-gold">${tier.multiplier}</strong>
-        </div>
-        <hr>
-        <h6 class="mb-3">Benefits:</h6>
-        <ul class="tier-benefits-list">
-          ${tier.benefits
-            .map(
-              (b) =>
-                `<li><i class="fas fa-check text-success me-2"></i>${Validator.sanitize(
-                  b
-                )}</li>`
-            )
-            .join("")}
-        </ul>
-        <hr>
-        <p class="text-muted small"><i class="fas fa-info-circle me-1"></i>Tier ditentukan berdasarkan total poin yang pernah dikumpulkan (lifetime), bukan saldo saat ini. Tier tidak akan turun meskipun poin ditukar dengan reward.</p>
-      </div>
-    `,
-    confirmButtonColor: "#c9a227",
-    confirmButtonText: "Mengerti",
+  Object.entries(rewardsCatalog).forEach(([id, reward]) => {
+    const category = reward.category || "service";
+    if (categories[category]) {
+      categories[category].rewards.push({ id, ...reward });
+    }
   });
+
+  let html = "";
+
+  Object.entries(categories).forEach(([key, category]) => {
+    if (category.rewards.length === 0) return;
+    category.rewards.sort((a, b) => a.points - b.points);
+
+    html += `
+      <div class="reward-category">
+        <div class="reward-category-header">
+          <i class="fas ${category.icon}"></i>
+          <h6>${category.name}</h6>
+        </div>
+        <div class="reward-list">
+          ${category.rewards
+            .map((reward) => {
+              const canRedeem = userPoints >= reward.points;
+              return `
+              <div class="reward-item ${!canRedeem ? "disabled" : ""}">
+                <div class="reward-item-icon"><i class="fas ${
+                  reward.icon
+                }"></i></div>
+                <div class="reward-item-info">
+                  <div class="reward-item-name">${reward.name}</div>
+                  <div class="reward-item-desc">${reward.description}</div>
+                  <span class="reward-points-badge">
+                    <i class="fas fa-coins"></i> ${reward.points.toLocaleString(
+                      "id-ID"
+                    )}
+                  </span>
+                </div>
+                <button class="btn-reward ${
+                  canRedeem ? "btn-reward-active" : "btn-reward-locked"
+                }"
+                  onclick="redeemReward('${reward.id}', ${reward.points})" ${
+                !canRedeem ? "disabled" : ""
+              }>
+                  ${
+                    canRedeem
+                      ? '<i class="fas fa-exchange-alt me-1"></i>Tukar'
+                      : '<i class="fas fa-lock me-1"></i>Terkunci'
+                  }
+                </button>
+              </div>
+            `;
+            })
+            .join("")}
+        </div>
+      </div>
+    `;
+  });
+
+  container.innerHTML =
+    html || '<div class="empty-state"><p>Tidak ada reward</p></div>';
+}
+
+function renderMyRewards() {
+  const container = document.getElementById("myRewardsContainer");
+  if (!container) return;
+
+  const rewards = getAvailableRewards();
+
+  if (rewards.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <i class="fas fa-box-open"></i>
+        <p>Belum ada reward yang siap digunakan</p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = `
+    <div class="my-rewards-list">
+      ${rewards
+        .map(
+          (reward) => `
+        <div class="my-reward-item">
+          <div class="my-reward-icon"><i class="fas ${
+            reward.icon || "fa-gift"
+          }"></i></div>
+          <div class="my-reward-info">
+            <h6>${reward.name}</h6>
+            <p>${reward.description}</p>
+            <small><i class="fas fa-clock me-1"></i>Berlaku hingga ${formatDateShort(
+              reward.expiresAt
+            )}</small>
+          </div>
+          <span class="my-reward-status"><i class="fas fa-check me-1"></i>Siap Pakai</span>
+        </div>
+      `
+        )
+        .join("")}
+    </div>
+  `;
+}
+
+function renderPointsHistory() {
+  const container = document.getElementById("pointsHistoryContainer");
+  if (!container || !userData) return;
+
+  const history = userData.pointsHistory || [];
+
+  if (history.length === 0) {
+    container.innerHTML = `<div class="empty-state"><p>Belum ada riwayat poin</p></div>`;
+    return;
+  }
+
+  const sorted = [...history]
+    .sort((a, b) => new Date(b.date) - new Date(a.date))
+    .slice(0, 20);
+
+  container.innerHTML = `
+    <div class="history-list">
+      ${sorted
+        .map((item) => {
+          const isEarn = item.type === "earn";
+          return `
+          <div class="history-item">
+            <div class="history-icon ${isEarn ? "earn" : "redeem"}">
+              <i class="fas ${isEarn ? "fa-plus" : "fa-gift"}"></i>
+            </div>
+            <div class="history-info">
+              <p>${item.description || "Transaksi poin"}</p>
+              <small>${formatDateID(item.date?.split("T")[0])}</small>
+            </div>
+            <span class="history-amount ${isEarn ? "positive" : "negative"}">
+              ${isEarn ? "+" : "-"}${(item.amount || 0).toLocaleString("id-ID")}
+            </span>
+          </div>
+        `;
+        })
+        .join("")}
+    </div>
+  `;
+}
+
+function updateRewardBadgeCount() {
+  const rewards = getAvailableRewards();
+  const badge = document.getElementById("rewardCountBadge");
+  if (badge) {
+    badge.textContent = rewards.length;
+    badge.style.display = rewards.length > 0 ? "inline-block" : "none";
+  }
 }
 
 // ============================================================
-// MODAL FUNCTIONS
+// PROFILE MODAL - FIXED dengan Progress Bar
 // ============================================================
 function showProfileModal() {
   if (!currentUser || !userData) return;
@@ -2916,6 +2712,7 @@ function showProfileModal() {
 
   const modal = new bootstrap.Modal(modalEl);
 
+  // Update basic info
   const profileAvatar = document.getElementById("profileAvatar");
   const profileName = document.getElementById("profileName");
   const profileEmail = document.getElementById("profileEmail");
@@ -2927,6 +2724,9 @@ function showProfileModal() {
   if (profileAvatar) {
     profileAvatar.src =
       currentUser.photoURL || "https://via.placeholder.com/120";
+    profileAvatar.onerror = function () {
+      this.src = "https://via.placeholder.com/120";
+    };
   }
   if (profileName) {
     profileName.textContent = currentUser.displayName || "User";
@@ -2944,96 +2744,153 @@ function showProfileModal() {
     profileSpending.textContent = formatCurrency(userData.totalSpending || 0);
   }
 
+  // Update tier badge
   const tier = getUserTier();
   if (profileTierBadge) {
     profileTierBadge.textContent = membershipTiers[tier].name;
     profileTierBadge.className = "member-tier-badge " + tier;
   }
 
-  // PERBAIKAN: Gunakan lifetimePoints untuk progress tier
-  const lifetimePoints = userData.lifetimePoints || 0;
-  let progress = 100;
-  let progressText = "Tier maksimal tercapai!";
+  // ============================================================
+  // TIER PROGRESS - Menggunakan lifetimePoints
+  // ============================================================
+  const lifetimePoints = userData.lifetimePoints || userData.points || 0;
+  let tierProgress = 100;
+  let tierProgressText = "🎉 Tier maksimal tercapai!";
+  let nextTierName = "";
+  let pointsNeeded = 0;
 
   if (tier === "bronze") {
-    progress = (lifetimePoints / membershipTiers.silver.min) * 100;
-    progressText = `${lifetimePoints.toLocaleString(
+    const target = membershipTiers.silver.min;
+    tierProgress = Math.min((lifetimePoints / target) * 100, 100);
+    pointsNeeded = target - lifetimePoints;
+    nextTierName = "Silver";
+    tierProgressText = `${lifetimePoints.toLocaleString(
       "id-ID"
-    )} / ${membershipTiers.silver.min.toLocaleString(
-      "id-ID"
-    )} lifetime poin untuk Silver`;
+    )} / ${target.toLocaleString("id-ID")} lifetime poin untuk ${nextTierName}`;
   } else if (tier === "silver") {
-    progress =
-      ((lifetimePoints - membershipTiers.silver.min) /
-        (membershipTiers.gold.min - membershipTiers.silver.min)) *
-      100;
-    progressText = `${lifetimePoints.toLocaleString(
+    const prevTarget = membershipTiers.silver.min;
+    const target = membershipTiers.gold.min;
+    tierProgress = Math.min(
+      ((lifetimePoints - prevTarget) / (target - prevTarget)) * 100,
+      100
+    );
+    pointsNeeded = target - lifetimePoints;
+    nextTierName = "Gold";
+    tierProgressText = `${lifetimePoints.toLocaleString(
       "id-ID"
-    )} / ${membershipTiers.gold.min.toLocaleString(
-      "id-ID"
-    )} lifetime poin untuk Gold`;
+    )} / ${target.toLocaleString("id-ID")} lifetime poin untuk ${nextTierName}`;
   } else if (tier === "gold") {
-    progress =
-      ((lifetimePoints - membershipTiers.gold.min) /
-        (membershipTiers.platinum.min - membershipTiers.gold.min)) *
-      100;
-    progressText = `${lifetimePoints.toLocaleString(
+    const prevTarget = membershipTiers.gold.min;
+    const target = membershipTiers.platinum.min;
+    tierProgress = Math.min(
+      ((lifetimePoints - prevTarget) / (target - prevTarget)) * 100,
+      100
+    );
+    pointsNeeded = target - lifetimePoints;
+    nextTierName = "Platinum";
+    tierProgressText = `${lifetimePoints.toLocaleString(
       "id-ID"
-    )} / ${membershipTiers.platinum.min.toLocaleString(
-      "id-ID"
-    )} lifetime poin untuk Platinum`;
+    )} / ${target.toLocaleString("id-ID")} lifetime poin untuk ${nextTierName}`;
   }
 
   const tierProgressBar = document.getElementById("tierProgressBar");
-  const tierProgressText = document.getElementById("tierProgressText");
+  const tierProgressText_el = document.getElementById("tierProgressText");
+
   if (tierProgressBar) {
-    tierProgressBar.style.width = Math.min(progress, 100) + "%";
-  }
-  if (tierProgressText) {
-    tierProgressText.textContent = progressText;
+    tierProgressBar.style.width = tierProgress + "%";
+    tierProgressBar.setAttribute("aria-valuenow", tierProgress);
+
+    // Set warna berdasarkan tier
+    tierProgressBar.className = "progress-bar";
+    if (tier === "bronze") {
+      tierProgressBar.style.backgroundColor = "#cd7f32";
+    } else if (tier === "silver") {
+      tierProgressBar.style.backgroundColor = "#c0c0c0";
+    } else if (tier === "gold") {
+      tierProgressBar.style.backgroundColor = "#ffd700";
+    } else {
+      tierProgressBar.style.backgroundColor = "#e5e4e2";
+    }
   }
 
+  if (tierProgressText_el) {
+    tierProgressText_el.innerHTML = tierProgressText;
+    if (pointsNeeded > 0) {
+      tierProgressText_el.innerHTML += `<br><small class="text-muted">Butuh ${pointsNeeded.toLocaleString(
+        "id-ID"
+      )} poin lagi</small>`;
+    }
+  }
+
+  // ============================================================
+  // SPENDING PROGRESS - Untuk unlock voucher
+  // ============================================================
   const spending = userData.totalSpending || 0;
   let spendingProgress = 0;
-  let spendingText = "";
+  let spendingProgressText = "";
+  let nextVoucher = "";
+  let spendingNeeded = 0;
 
-  if (spending < 5000000) {
-    spendingProgress = (spending / 5000000) * 100;
-    spendingText = `${formatCurrency(
-      spending
-    )} / Rp 5.000.000 untuk voucher LOYAL15`;
-  } else if (spending < 10000000) {
-    spendingProgress = (spending / 10000000) * 100;
-    spendingText = `${formatCurrency(
-      spending
-    )} / Rp 10.000.000 untuk voucher VIP20`;
-  } else if (spending < 25000000) {
-    spendingProgress = (spending / 25000000) * 100;
-    spendingText = `${formatCurrency(
-      spending
-    )} / Rp 25.000.000 untuk voucher ELITE25`;
-  } else if (spending < 50000000) {
-    spendingProgress = (spending / 50000000) * 100;
-    spendingText = `${formatCurrency(
-      spending
-    )} / Rp 50.000.000 untuk voucher SUPREME30`;
+  const spendingMilestones = [
+    { threshold: 5000000, voucher: "LOYAL15", discount: "15%" },
+    { threshold: 10000000, voucher: "VIP20", discount: "20%" },
+    { threshold: 25000000, voucher: "ELITE25", discount: "25%" },
+    { threshold: 50000000, voucher: "SUPREME30", discount: "30%" },
+  ];
+
+  // Cari milestone berikutnya
+  let currentMilestone = null;
+  let nextMilestone = null;
+
+  for (let i = 0; i < spendingMilestones.length; i++) {
+    if (spending < spendingMilestones[i].threshold) {
+      nextMilestone = spendingMilestones[i];
+      currentMilestone = i > 0 ? spendingMilestones[i - 1] : null;
+      break;
+    }
+  }
+
+  if (nextMilestone) {
+    const prevThreshold = currentMilestone ? currentMilestone.threshold : 0;
+    spendingProgress =
+      ((spending - prevThreshold) / (nextMilestone.threshold - prevThreshold)) *
+      100;
+    spendingNeeded = nextMilestone.threshold - spending;
+    nextVoucher = nextMilestone.voucher;
+    spendingProgressText = `${formatCurrency(spending)} / ${formatCurrency(
+      nextMilestone.threshold
+    )}`;
   } else {
     spendingProgress = 100;
-    spendingText = "Semua voucher spending sudah terbuka!";
+    spendingProgressText = "🎉 Semua voucher spending sudah terbuka!";
   }
 
   const spendingProgressBar = document.getElementById("spendingProgressBar");
-  const spendingProgressText = document.getElementById("spendingProgressText");
+  const spendingProgressText_el = document.getElementById(
+    "spendingProgressText"
+  );
+
   if (spendingProgressBar) {
     spendingProgressBar.style.width = Math.min(spendingProgress, 100) + "%";
+    spendingProgressBar.setAttribute("aria-valuenow", spendingProgress);
   }
-  if (spendingProgressText) {
-    spendingProgressText.textContent = spendingText;
+
+  if (spendingProgressText_el) {
+    spendingProgressText_el.innerHTML = spendingProgressText;
+    if (spendingNeeded > 0 && nextVoucher) {
+      spendingProgressText_el.innerHTML += `<br><small class="text-muted">Belanja ${formatCurrency(
+        spendingNeeded
+      )} lagi untuk voucher <strong>${nextVoucher}</strong></small>`;
+    }
   }
 
   modal.show();
 }
 
+// ============================================================
+// VOUCHERS MODAL
+// ============================================================
 function showMyVouchersModal() {
   if (!currentUser || !userData) return;
 
@@ -3051,7 +2908,6 @@ function showMyVouchersModal() {
 
   const allVouchers = [];
 
-  // User's vouchers
   (userData.vouchers || []).forEach((code) => {
     if (masterVouchers[code]) {
       const voucher = masterVouchers[code];
@@ -3068,7 +2924,6 @@ function showMyVouchersModal() {
     }
   });
 
-  // Tier vouchers
   const tierVouchers = [
     { code: "MEMBER10", minTier: "silver" },
     { code: "GOLD15", minTier: "gold" },
@@ -3084,30 +2939,6 @@ function showMyVouchersModal() {
           status: usedVouchers.includes(tv.code) ? "used" : "available",
         });
       }
-    }
-  });
-
-  // Spending vouchers
-  const spendingVouchers = [
-    { code: "LOYAL15", threshold: 5000000 },
-    { code: "VIP20", threshold: 10000000 },
-    { code: "ELITE25", threshold: 25000000 },
-    { code: "SUPREME30", threshold: 50000000 },
-  ];
-
-  spendingVouchers.forEach((sv) => {
-    if (!allVouchers.find((v) => v.code === sv.code)) {
-      const isUnlocked = spending >= sv.threshold;
-      allVouchers.push({
-        code: sv.code,
-        ...masterVouchers[sv.code],
-        status: isUnlocked
-          ? usedVouchers.includes(sv.code)
-            ? "used"
-            : "available"
-          : "locked",
-        unlockAt: sv.threshold,
-      });
     }
   });
 
@@ -3131,27 +2962,24 @@ function showMyVouchersModal() {
         } else if (v.status === "used") {
           statusIcon = '<i class="fas fa-times-circle text-danger"></i>';
           statusText = "Sudah Digunakan";
-        } else if (v.status === "expired") {
+        } else {
           statusIcon = '<i class="fas fa-clock text-secondary"></i>';
           statusText = "Kadaluarsa";
-        } else {
-          statusIcon = '<i class="fas fa-lock text-warning"></i>';
-          statusText = `Unlock di ${formatCurrency(v.unlockAt)}`;
         }
 
         return `
-          <div class="voucher-card ${statusClass}">
-            <div class="voucher-header">
-              <span class="voucher-code">${v.code}</span>
-              ${statusIcon}
-            </div>
-            <div class="voucher-discount">Diskon ${discountText}</div>
-            <p class="voucher-description">${Validator.sanitize(
-              v.description
-            )}</p>
-            <small class="text-muted">${statusText}</small>
+        <div class="voucher-card ${statusClass}">
+          <div class="voucher-header">
+            <span class="voucher-code">${v.code}</span>
+            ${statusIcon}
           </div>
-        `;
+          <div class="voucher-discount">Diskon ${discountText}</div>
+          <p class="voucher-description">${Validator.sanitize(
+            v.description
+          )}</p>
+          <small class="text-muted">${statusText}</small>
+        </div>
+      `;
       })
       .join("");
   }
@@ -3159,6 +2987,9 @@ function showMyVouchersModal() {
   modal.show();
 }
 
+// ============================================================
+// BOOKING HISTORY MODAL
+// ============================================================
 function showBookingHistoryModal() {
   if (!currentUser || !userData) return;
 
@@ -3182,448 +3013,179 @@ function showBookingHistoryModal() {
     list.innerHTML = sorted
       .map(
         (booking) => `
-          <div class="booking-history-card">
-            <div class="booking-history-header">
-              <span class="booking-code">${Validator.sanitize(
-                booking.bookingCode
-              )}</span>
-              <span class="booking-date">${formatDateID(
-                booking.createdAt?.split("T")[0]
-              )}</span>
-            </div>
-            <div class="booking-history-body">
-              <p><strong>Kamar:</strong> ${Validator.sanitize(
-                booking.roomType
-              )}</p>
-              <p><strong>Nomor Kamar:</strong> ${booking.roomNumber} (Lt. ${
+      <div class="booking-history-card">
+        <div class="booking-history-header">
+          <span class="booking-code">${Validator.sanitize(
+            booking.bookingCode
+          )}</span>
+          <span class="booking-date">${formatDateID(
+            booking.createdAt?.split("T")[0]
+          )}</span>
+        </div>
+        <div class="booking-history-body">
+          <p><strong>Kamar:</strong> ${Validator.sanitize(booking.roomType)}</p>
+          <p><strong>Nomor Kamar:</strong> ${booking.roomNumber} (Lt. ${
           booking.floor
         })</p>
-              <p><strong>Check-in:</strong> ${formatDateID(booking.checkin)}</p>
-              <p><strong>Check-out:</strong> ${formatDateID(
-                booking.checkout
-              )}</p>
-              <p><strong>Total:</strong> ${formatCurrency(
-                booking.totalPrice
-              )}</p>
-              ${
-                booking.pointsEarned
-                  ? `<p><strong>Poin Diperoleh:</strong> <span class="text-success">+${booking.pointsEarned.toLocaleString(
-                      "id-ID"
-                    )}</span></p>`
-                  : ""
-              }
-            </div>
-          </div>
-        `
+          <p><strong>Check-in:</strong> ${formatDateID(booking.checkin)}</p>
+          <p><strong>Check-out:</strong> ${formatDateID(booking.checkout)}</p>
+          <p><strong>Total:</strong> ${formatCurrency(booking.totalPrice)}</p>
+          ${
+            booking.pointsEarned
+              ? `<p><strong>Poin Diperoleh:</strong> <span class="text-success">+${booking.pointsEarned.toLocaleString(
+                  "id-ID"
+                )}</span></p>`
+              : ""
+          }
+        </div>
+      </div>
+    `
       )
       .join("");
   }
 
   modal.show();
 }
-// ============================================================
-// SHOW POINTS MODAL - UNIFIED VERSION
-// ============================================================
-function showPointsModal() {
-  if (!currentUser || !userData) {
-    showNotification("Silakan login terlebih dahulu", "warning");
-    showLoginModal();
-    return;
-  }
-
-  const modalEl = document.getElementById("pointsModal");
-  if (!modalEl) {
-    console.error("Points modal not found");
-    showNotification("Modal tidak tersedia", "error");
-    return;
-  }
-
-  const modal = new bootstrap.Modal(modalEl);
-
-  // Get user data
-  const currentPoints = userData.points || 0;
-  const lifetimePoints = userData.lifetimePoints || currentPoints;
-  const tier = getUserTier();
-  const tierConfig = membershipTiers[tier];
-
-  // Update Saldo Poin
-  const saldoPoin = document.getElementById("modalSaldoPoin");
-  if (saldoPoin) saldoPoin.textContent = currentPoints.toLocaleString("id-ID");
-
-  // Update Lifetime Poin
-  const lifetimePoin = document.getElementById("modalLifetimePoin");
-  if (lifetimePoin)
-    lifetimePoin.textContent = lifetimePoints.toLocaleString("id-ID");
-
-  // Update Tier Name
-  const tierName = document.getElementById("modalTierName");
-  if (tierName) {
-    tierName.textContent = tier;
-    // Update tier icon color
-    const tierIcon = tierName.closest(".stat-row")?.querySelector(".stat-icon");
-    if (tierIcon && tierConfig) {
-      tierIcon.style.background = `rgba(${hexToRgb(tierConfig.color)}, 0.15)`;
-      tierIcon.style.color = tierConfig.color;
-    }
-  }
-
-  // Update Multiplier
-  const multiplier = document.getElementById("modalMultiplier");
-  if (multiplier) multiplier.textContent = `${tierConfig?.multiplier || 1}x`;
-
-  // Render all tabs content
-  renderRewardsCatalog();
-  renderMyRewards();
-  renderPointsHistory();
-  updateRewardBadgeCount();
-
-  modal.show();
-}
-
-// Helper: Convert hex to RGB
-function hexToRgb(hex) {
-  if (!hex) return "255, 255, 255";
-  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-  return result
-    ? `${parseInt(result[1], 16)}, ${parseInt(result[2], 16)}, ${parseInt(
-        result[3],
-        16
-      )}`
-    : "255, 255, 255";
-}
 
 // ============================================================
-// RENDER REWARDS CATALOG
+// ADDITIONAL HELPER FUNCTIONS
 // ============================================================
-function renderRewardsCatalog() {
-  const container = document.getElementById("rewardsCatalogContainer");
-  if (!container || !userData) return;
+function initRoomFilter() {
+  document.querySelectorAll(".filter-btn").forEach((btn) => {
+    btn.addEventListener("click", function () {
+      const filter = this.dataset.filter;
 
-  const userPoints = userData.points || 0;
+      document
+        .querySelectorAll(".filter-btn")
+        .forEach((b) => b.classList.remove("active"));
+      this.classList.add("active");
 
-  // Define categories
-  const categories = {
-    discount: { name: "Diskon", icon: "fa-percent", rewards: [] },
-    dining: { name: "Kuliner", icon: "fa-utensils", rewards: [] },
-    wellness: { name: "Spa & Wellness", icon: "fa-spa", rewards: [] },
-    room: { name: "Kamar & Menginap", icon: "fa-bed", rewards: [] },
-    service: { name: "Layanan", icon: "fa-concierge-bell", rewards: [] },
-  };
-
-  // Organize rewards
-  if (typeof rewardsCatalog !== "undefined") {
-    Object.entries(rewardsCatalog).forEach(([id, reward]) => {
-      const category = reward.category || "service";
-      if (categories[category]) {
-        categories[category].rewards.push({ id, ...reward });
-      }
+      document.querySelectorAll("#roomsContainer > div").forEach((card) => {
+        const category = card.dataset.category;
+        if (filter === "all" || category === filter) {
+          card.style.display = "block";
+        } else {
+          card.style.display = "none";
+        }
+      });
     });
-  }
-
-  // Build HTML
-  let html = "";
-
-  Object.entries(categories).forEach(([key, category]) => {
-    if (category.rewards.length === 0) return;
-
-    category.rewards.sort((a, b) => a.points - b.points);
-
-    html += `
-      <div class="reward-category">
-        <div class="reward-category-header">
-          <i class="fas ${category.icon}"></i>
-          <h6>${category.name}</h6>
-        </div>
-        <div class="reward-list">
-          ${category.rewards
-            .map((reward) => {
-              const canRedeem = userPoints >= reward.points;
-              const discountBadge = reward.isDiscount
-                ? `<span class="reward-discount-badge">-${reward.discountPercent}%</span>`
-                : "";
-
-              return `
-              <div class="reward-item ${!canRedeem ? "disabled" : ""}">
-                <div class="reward-item-icon">
-                  <i class="fas ${reward.icon}"></i>
-                </div>
-                <div class="reward-item-info">
-                  <div class="reward-item-name">${reward.name}</div>
-                  <div class="reward-item-desc">${reward.description}</div>
-                  <div class="reward-item-meta">
-                    <span class="reward-points-badge">
-                      <i class="fas fa-coins"></i> ${reward.points.toLocaleString(
-                        "id-ID"
-                      )}
-                    </span>
-                    ${discountBadge}
-                  </div>
-                </div>
-                <button 
-                  class="btn-reward ${
-                    canRedeem ? "btn-reward-active" : "btn-reward-locked"
-                  }"
-                  onclick="redeemReward('${reward.id}', ${reward.points})"
-                  ${!canRedeem ? "disabled" : ""}>
-                  ${
-                    canRedeem
-                      ? '<i class="fas fa-exchange-alt me-1"></i>Tukar'
-                      : '<i class="fas fa-lock me-1"></i>Terkunci'
-                  }
-                </button>
-              </div>
-            `;
-            })
-            .join("")}
-        </div>
-      </div>
-    `;
   });
-
-  // Footer info
-  html += `
-    <div class="catalog-footer-info">
-      <p><i class="fas fa-info-circle text-info me-2"></i>
-        Menukar poin tidak akan menurunkan tier Anda. Tier berdasarkan lifetime poin: 
-        <strong>${(userData.lifetimePoints || 0).toLocaleString(
-          "id-ID"
-        )}</strong> poin.
-      </p>
-    </div>
-  `;
-
-  container.innerHTML =
-    html ||
-    '<div class="empty-state"><i class="fas fa-gift"></i><p>Tidak ada reward</p></div>';
 }
 
-// ============================================================
-// RENDER MY REWARDS
-// ============================================================
-function renderMyRewards() {
-  const container = document.getElementById("myRewardsContainer");
+function initFacilitiesDots() {
+  const container = DOM.get("facilitiesScroll");
+  const dotsContainer = DOM.get("facilitiesDots");
+
+  if (!container || !dotsContainer) return;
+
+  const cards = container.querySelectorAll(".facility-card-new");
+  const totalDots = Math.ceil(cards.length / 3);
+
+  dotsContainer.innerHTML = "";
+
+  for (let i = 0; i < totalDots; i++) {
+    const dot = document.createElement("div");
+    dot.className = "facility-dot" + (i === 0 ? " active" : "");
+    dot.onclick = () => {
+      container.scrollTo({ left: i * (350 * 3), behavior: "smooth" });
+    };
+    dotsContainer.appendChild(dot);
+  }
+}
+
+function initTouchScroll() {
+  const container = DOM.get("facilitiesScroll");
   if (!container) return;
 
-  const rewards = getAvailableRewards();
+  let isDown = false;
+  let startX;
+  let scrollLeft;
 
-  if (rewards.length === 0) {
-    container.innerHTML = `
-      <div class="empty-state">
-        <i class="fas fa-box-open"></i>
-        <p>Belum ada reward yang ditukar</p>
-        <small>Tukarkan poin Anda di tab "Tukar Poin"</small>
-      </div>
-    `;
-    return;
-  }
+  container.addEventListener("mousedown", (e) => {
+    isDown = true;
+    container.style.cursor = "grabbing";
+    startX = e.pageX - container.offsetLeft;
+    scrollLeft = container.scrollLeft;
+  });
 
-  container.innerHTML = `
-    <div class="my-rewards-list">
-      ${rewards
-        .map(
-          (reward) => `
-        <div class="my-reward-item">
-          <div class="my-reward-icon">
-            <i class="fas ${reward.icon || "fa-gift"}"></i>
-          </div>
-          <div class="my-reward-info">
-            <h6>${reward.name}</h6>
-            <p>${reward.description}</p>
-            <small><i class="fas fa-clock me-1"></i>Berlaku hingga ${formatDateShort(
-              reward.expiresAt
-            )}</small>
-          </div>
-          <span class="my-reward-status"><i class="fas fa-check me-1"></i>Siap Pakai</span>
-        </div>
-      `
-        )
-        .join("")}
-    </div>
-    <div class="catalog-footer-info mt-3">
-      <p><i class="fas fa-lightbulb text-warning me-2"></i>Reward dapat digunakan saat melakukan reservasi.</p>
-    </div>
-  `;
-}
+  container.addEventListener("mouseleave", () => {
+    isDown = false;
+    container.style.cursor = "grab";
+  });
 
-// ============================================================
-// RENDER POINTS HISTORY
-// ============================================================
-function renderPointsHistory() {
-  const container = document.getElementById("pointsHistoryContainer");
-  if (!container || !userData) return;
+  container.addEventListener("mouseup", () => {
+    isDown = false;
+    container.style.cursor = "grab";
+  });
 
-  const history = userData.pointsHistory || [];
-
-  if (history.length === 0) {
-    container.innerHTML = `
-      <div class="empty-state">
-        <i class="fas fa-history"></i>
-        <p>Belum ada riwayat poin</p>
-        <small>Riwayat akan muncul setelah Anda mendapatkan atau menukar poin</small>
-      </div>
-    `;
-    return;
-  }
-
-  const sorted = [...history]
-    .sort((a, b) => new Date(b.date) - new Date(a.date))
-    .slice(0, 20);
-
-  container.innerHTML = `
-    <div class="history-list">
-      ${sorted
-        .map((item) => {
-          const isEarn = item.type === "earn";
-          const isRedeem = item.type === "redeem";
-          const iconClass = isEarn ? "earn" : isRedeem ? "redeem" : "spend";
-          const iconName = isEarn
-            ? "fa-plus"
-            : isRedeem
-            ? "fa-gift"
-            : "fa-minus";
-          const amountClass = isEarn ? "positive" : "negative";
-          const amountPrefix = isEarn ? "+" : "-";
-
-          return `
-          <div class="history-item">
-            <div class="history-icon ${iconClass}">
-              <i class="fas ${iconName}"></i>
-            </div>
-            <div class="history-info">
-              <p>${item.description || "Transaksi poin"}</p>
-              <small>${formatDateID(item.date?.split("T")[0])}</small>
-            </div>
-            <span class="history-amount ${amountClass}">
-              ${amountPrefix}${(item.amount || 0).toLocaleString("id-ID")}
-            </span>
-          </div>
-        `;
-        })
-        .join("")}
-    </div>
-  `;
-}
-
-// ============================================================
-// UPDATE REWARD BADGE COUNT
-// ============================================================
-function updateRewardBadgeCount() {
-  const rewards = getAvailableRewards();
-  const badge = document.getElementById("rewardCountBadge");
-  if (badge) {
-    badge.textContent = rewards.length;
-    badge.style.display = rewards.length > 0 ? "inline-block" : "none";
-  }
-}
-
-// ============================================================
-// GET AVAILABLE REWARDS
-// ============================================================
-function getAvailableRewards() {
-  if (!userData || !userData.redeemedRewards) return [];
-  const now = new Date();
-  return userData.redeemedRewards.filter((r) => {
-    if (r.used) return false;
-    if (r.expiresAt && new Date(r.expiresAt) < now) return false;
-    return true;
+  container.addEventListener("mousemove", (e) => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - container.offsetLeft;
+    const walk = (x - startX) * 2;
+    container.scrollLeft = scrollLeft - walk;
   });
 }
 
-// ============================================================
-// FORMAT DATE SHORT
-// ============================================================
-function formatDateShort(dateStr) {
-  if (!dateStr) return "-";
-  try {
-    return new Date(dateStr).toLocaleDateString("id-ID", {
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-    });
-  } catch {
-    return dateStr;
-  }
+function scrollFacilities(direction) {
+  const container = DOM.get("facilitiesScroll");
+  if (!container) return;
+  container.scrollBy({ left: direction * 350, behavior: "smooth" });
 }
 
-// ============================================================
-// NEWSLETTER
-// ============================================================
 function initNewsletter() {
   document.querySelectorAll(".newsletter-form").forEach((form) => {
     form.addEventListener("submit", async function (e) {
       e.preventDefault();
       const emailInput = this.querySelector('input[type="email"]');
       const email = emailInput?.value?.trim();
-
       if (!email || !Validator.email(email)) {
         showNotification("Masukkan email yang valid", "warning");
         return;
       }
-
       try {
         await db.collection("newsletter").add({
           email: email,
           subscribedAt: firebase.firestore.FieldValue.serverTimestamp(),
         });
-
         Swal.fire({
           icon: "success",
           title: "Berhasil!",
-          text: "Terima kasih telah berlangganan newsletter kami.",
           timer: 2000,
           showConfirmButton: false,
         });
-
         emailInput.value = "";
       } catch (error) {
-        console.error("Newsletter error:", error);
         Swal.fire({
           icon: "error",
           title: "Gagal",
-          text: "Terjadi kesalahan. Silakan coba lagi.",
+          text: "Silakan coba lagi.",
         });
       }
     });
   });
 }
 
-// ============================================================
-// CONFIRMATION PAGE FUNCTIONS (FALLBACK)
-// ============================================================
 function printConfirmation() {
   window.print();
 }
 
 function backToHome() {
-  const confirmationPage = document.getElementById("confirmationPage");
-  const bookingSection = document.getElementById("booking");
-
-  if (confirmationPage) confirmationPage.style.display = "none";
-  if (bookingSection) bookingSection.style.display = "block";
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
-
-  updateTotalPrice();
-  if (currentUser) showAvailableVouchers();
+  window.location.href = "index.html";
 }
 
 // ============================================================
-// SINGLE INITIALIZATION - DOMContentLoaded
+// DOMContentLoaded INITIALIZATION
 // ============================================================
 document.addEventListener("DOMContentLoaded", function () {
-  console.log("🚀 Hotel Liliath Script Initialized (v2 - lifetimePoints Fix)");
+  console.log("🚀 Hotel Liliath Script v4 Initialized");
 
   // Initialize AOS
   if (typeof AOS !== "undefined") {
-    AOS.init({
-      duration: 800,
-      easing: "ease-in-out",
-      once: true,
-      offset: 100,
-    });
+    AOS.init({ duration: 800, once: true });
   }
 
-  // Set minimum dates for date inputs
+  // Set date inputs
   const today = new Date().toISOString().split("T")[0];
   const checkinInput = document.getElementById("checkinDate");
   const checkoutInput = document.getElementById("checkoutDate");
@@ -3631,20 +3193,12 @@ document.addEventListener("DOMContentLoaded", function () {
   if (checkinInput) checkinInput.min = today;
   if (checkoutInput) checkoutInput.min = today;
 
-  // Date change listeners
   if (checkinInput) {
     checkinInput.addEventListener("change", function () {
       const checkin = new Date(this.value);
       checkin.setDate(checkin.getDate() + 1);
-      if (checkoutInput) {
+      if (checkoutInput)
         checkoutInput.min = checkin.toISOString().split("T")[0];
-        if (
-          checkoutInput.value &&
-          new Date(checkoutInput.value) <= new Date(this.value)
-        ) {
-          checkoutInput.value = "";
-        }
-      }
       updateTotalPrice();
     });
   }
@@ -3653,96 +3207,58 @@ document.addEventListener("DOMContentLoaded", function () {
     checkoutInput.addEventListener("change", updateTotalPrice);
   }
 
-  // Room type change
   const roomTypeSelect = document.getElementById("roomType");
   if (roomTypeSelect) {
     roomTypeSelect.addEventListener("change", updateTotalPrice);
   }
 
-  // Experience add-on checkboxes
+  // Add-on listeners
   document.querySelectorAll(".addon-checkbox").forEach((cb) => {
     cb.addEventListener("change", updateTotalPrice);
   });
 
-  // Event add-on checkboxes
   document.querySelectorAll(".event-addon-checkbox").forEach((cb) => {
     cb.addEventListener("change", function () {
       const qtyContainer =
         this.closest(".event-addon-item")?.querySelector(".event-addon-qty");
-      if (qtyContainer) {
+      if (qtyContainer)
         qtyContainer.style.display = this.checked ? "flex" : "none";
-      }
       updateTotalPrice();
     });
   });
 
-  // Event quantity inputs
   document.querySelectorAll(".event-qty-input").forEach((input) => {
     input.addEventListener("change", updateTotalPrice);
     input.addEventListener("input", updateTotalPrice);
   });
 
-  // Form submission - support both form IDs
+  // Form submit handler
   const reservationForm =
     document.getElementById("reservationForm") ||
     document.getElementById("bookingForm");
   if (reservationForm) {
     reservationForm.addEventListener("submit", handleReservationSubmit);
-    console.log("✅ Form listener attached to:", reservationForm.id);
   }
 
   // Navbar scroll effect
   window.addEventListener("scroll", function () {
     const navbar = document.getElementById("mainNav");
-    if (navbar) {
-      navbar.classList.toggle("scrolled", window.scrollY > 100);
-    }
+    if (navbar) navbar.classList.toggle("scrolled", window.scrollY > 100);
   });
 
-  // Smooth scroll for anchor links
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener("click", function (e) {
-      const targetId = this.getAttribute("href");
-      if (targetId === "#") return;
-
-      const target = document.querySelector(targetId);
-      if (target) {
-        e.preventDefault();
-        const navbarHeight =
-          document.querySelector(".navbar")?.offsetHeight || 0;
-        const targetPosition =
-          target.getBoundingClientRect().top +
-          window.pageYOffset -
-          navbarHeight;
-        window.scrollTo({ top: targetPosition, behavior: "smooth" });
-      }
-    });
-  });
-
-  // Initialize other modules
+  // Initialize other components
   initRoomFilter();
   initFacilitiesDots();
   initTouchScroll();
   initNewsletter();
   ConnectionManager.init();
 
-  // Check for room parameter in URL
-  const urlParams = new URLSearchParams(window.location.search);
-  const roomParam = urlParams.get("room");
-  if (roomParam && roomTypeSelect) {
-    roomTypeSelect.value = decodeURIComponent(roomParam);
-    updateTotalPrice();
-  }
+  // Render rewards after a delay to ensure user data is loaded
+  setTimeout(() => renderAvailableRewardsInForm(), 1500);
 
-  // Initialize rewards in form (dengan delay untuk auth state ready)
-  setTimeout(() => {
-    renderAvailableRewardsInForm();
-    console.log("✅ Rewards form initialized");
-  }, 1500);
-
-  console.log("✅ All event listeners initialized!");
+  console.log("✅ All components initialized!");
 });
 
 // ============================================================
-// END OF SCRIPT.JS - COMPLETE FIXED VERSION v2
+// END OF SCRIPT.JS v4
 // ============================================================
