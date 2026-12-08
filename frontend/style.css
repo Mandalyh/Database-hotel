@@ -61,6 +61,97 @@ img {
   height: auto;
 }
 
+/* Shared Hotel Liliath styling for SweetAlert popups across the site. */
+.swal2-container .swal2-popup {
+  width: min(32rem, calc(100vw - 2rem));
+  padding: 2rem 1.75rem 1.5rem;
+  border: 1px solid rgba(201, 169, 97, .28);
+  border-radius: 22px;
+  background: linear-gradient(155deg, #fff 0%, #fbfaf6 100%);
+  box-shadow: 0 24px 70px rgba(15, 15, 30, .2);
+}
+
+.swal2-container .swal2-title {
+  margin: .7rem 0 .45rem;
+  color: #1a1a2e;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.45rem, 4vw, 1.85rem);
+  line-height: 1.25;
+}
+
+.swal2-container .swal2-html-container,
+.swal2-container .swal2-content {
+  color: #596173;
+  font-family: "Montserrat", sans-serif;
+  font-size: .96rem;
+  line-height: 1.7;
+}
+
+.swal2-container .swal2-icon.swal2-success {
+  border-color: #c9a961 !important;
+  color: #b38b27 !important;
+}
+
+.swal2-container .swal2-icon.swal2-success [class^="swal2-success-line"] {
+  background-color: #b38b27 !important;
+}
+
+.swal2-container .swal2-icon.swal2-success .swal2-success-ring {
+  border-color: rgba(201, 169, 97, .24) !important;
+}
+
+.swal2-container .swal2-actions {
+  gap: .65rem;
+  margin-top: 1.35rem;
+}
+
+.swal2-container .swal2-styled {
+  min-width: 7rem;
+  margin: 0;
+  padding: .78rem 1.35rem;
+  border: 0;
+  border-radius: 10px;
+  font-family: "Montserrat", sans-serif;
+  font-size: .92rem;
+  font-weight: 700;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.swal2-container .swal2-styled.swal2-confirm {
+  background: linear-gradient(135deg, #c9a961, #b38b27) !important;
+  color: #fff !important;
+  box-shadow: 0 7px 16px rgba(179, 139, 39, .24);
+}
+
+.swal2-container .swal2-styled.swal2-cancel {
+  background: #edf0f4 !important;
+  color: #354052 !important;
+}
+
+.swal2-container .swal2-styled:hover {
+  transform: translateY(-1px);
+}
+
+.swal2-container .swal2-styled.swal2-confirm:hover {
+  box-shadow: 0 10px 20px rgba(179, 139, 39, .3);
+}
+
+.swal2-container .swal2-input,
+.swal2-container .swal2-textarea,
+.swal2-container .swal2-select {
+  border: 1px solid #d9dce4;
+  border-radius: 10px;
+  box-shadow: none;
+  font-family: "Montserrat", sans-serif;
+}
+
+@media (max-width: 480px) {
+  .swal2-container .swal2-popup {
+    padding: 1.5rem 1.15rem 1.2rem;
+    border-radius: 18px;
+  }
+}
+
 /* ============================================================
    SECTION STYLING
    ============================================================ */
@@ -137,7 +228,20 @@ img {
 }
 
 .text-muted {
-  color: rgba(255, 255, 255, 0.6) !important;
+  color: #6c757d !important;
+}
+
+.bg-light .text-muted,
+.section-padding.bg-light .text-muted,
+.room-detail-section .text-muted,
+.modal-luxury.bg-light .text-muted {
+  color: #6c757d !important;
+}
+
+.modal-luxury .text-muted,
+.footer .text-muted,
+.bg-luxury-gradient .text-muted {
+  color: rgba(255, 255, 255, 0.65) !important;
 }
 
 .text-white-80 {
