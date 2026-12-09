@@ -10,6 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="rooms.css" />
+    <link rel="stylesheet" href="responsive.css" />
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
@@ -60,7 +61,7 @@
             <h4>Login untuk Melanjutkan Pemesanan</h4>
             <p class="text-muted mb-4">Login menggunakan Google untuk menyimpan reservasi dan mendapatkan poin.</p>
             <button class="btn btn-google btn-lg w-100" onclick="loginWithGoogle()">
-              <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" class="me-2" style="width:20px" />
+              <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" class="me-2" style="width:20px" loading="lazy" decoding="async" />
               Masuk dengan Google
             </button>
           </div>

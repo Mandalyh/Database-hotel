@@ -6,7 +6,7 @@
 .page-membership .page-header,
 .page-header-membership {
   background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
-    url("https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=1920")
+    url("https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&q=75&w=1920")
       center/cover;
 }
 
@@ -286,151 +286,106 @@
 }
 
 /* ============================================================
-   SPENDING TIMELINE
+   SPENDING VOUCHERS
    ============================================================ */
 .spending-timeline {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: relative;
-  min-height: 240px;
-  padding: 0;
-}
-
-.spending-timeline::before {
-  content: "";
-  position: absolute;
-  top: 120px;
-  left: 5%;
-  right: 5%;
-  height: 4px;
-  background: linear-gradient(
-    90deg,
-    var(--bronze),
-    var(--silver),
-    var(--gold),
-    var(--platinum)
-  );
-  transform: translateY(-50%);
-  z-index: 0;
-  border-radius: 2px;
-}
-
-.spending-timeline::after {
-  content: "";
-  position: absolute;
-  top: 120px;
-  left: 5%;
-  width: var(--spending-progress, 0%);
-  height: 4px;
-  background: #4ade80;
-  transform: translateY(-50%);
-  z-index: 1;
-  border-radius: 2px;
-  transition: width 0.5s ease;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 18px;
 }
 
 .spending-milestone {
-  text-align: center;
-  position: relative;
-  z-index: 1;
-  flex: 1;
-  max-width: 200px;
-  min-height: 240px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
-}
-
-.spending-milestone::before {
-  content: "";
-  position: absolute;
-  top: 112px;
-  left: 50%;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid #e9e3d6;
+  border-radius: 16px;
   background: #fff;
-  border: 4px solid var(--gold);
-  transform: translateX(-50%);
-  z-index: 4;
+  box-shadow: 0 8px 24px rgba(26, 26, 46, .06);
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
 }
 
 .milestone-amount {
-  background: linear-gradient(135deg, #1a1a2e, #2d2d44);
-  color: #fff;
-  width: min(180px, 100%);
-  padding: 12px 15px;
-  border-radius: 10px;
-  font-weight: 600;
-  border: 2px solid var(--gold);
-  font-size: 0.9rem;
-  margin: 10px 0 0;
+  margin: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #eee9df;
+  color: #8a6c20;
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .03em;
 }
 
 .milestone-voucher {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  align-items: center;
-  position: absolute;
-  top: 150px;
-  left: 0;
-  width: 100%;
+  align-items: flex-start;
+  gap: 8px;
 }
 
 .milestone-voucher .voucher-code {
-  background: var(--gold);
-  color: #000;
-  padding: 6px 18px;
-  border-radius: 5px;
+  padding: 7px 11px;
+  border-radius: 8px;
+  background: #f5efdf;
+  color: #735a18;
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: .82rem;
+  letter-spacing: .04em;
 }
 
 .milestone-voucher .voucher-discount {
-  color: #4ade80;
-  font-weight: 600;
-  font-size: 1rem;
+  color: #98751d;
+  font-size: 1.15rem;
+  font-weight: 800;
 }
 
 .milestone-voucher .voucher-name,
 .voucher-card .voucher-name {
-  color: #666;
-  font-size: 0.82rem;
+  color: #687080;
+  font-size: .8rem;
   font-weight: 600;
-  margin: 4px 0 0;
+  margin: 0;
 }
 
 .milestone-status {
-  color: #888;
-  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 2px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #f1f2f4;
+  color: #667085;
+  font-size: .72rem;
   font-weight: 600;
 }
 
+.milestone-status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: #a0a6b0;
+}
+
+.spending-milestone.reached {
+  border-color: rgba(46, 125, 86, .3);
+  background: linear-gradient(160deg, #fff 60%, #f2faf5);
+  box-shadow: 0 10px 28px rgba(46, 125, 86, .1);
+}
+
 .spending-milestone.reached .milestone-status {
-  color: #4ade80;
+  background: #e8f5ed;
+  color: #26734d;
 }
 
-.spending-milestone.reached .milestone-voucher .voucher-code {
-  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25);
-}
-
-.spending-milestone.reached::before {
-  content: "✓";
-  position: absolute;
-  width: 26px;
-  height: 26px;
-  top: 94px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #4ade80;
-  color: #102316;
-  font-size: 0.75rem;
-  font-weight: 800;
-  border: 3px solid #fff;
-  z-index: 5;
+.spending-milestone.reached .milestone-status::before {
+  background: #2e9b62;
 }
 
 /* ============================================================
@@ -494,6 +449,10 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   }
 
+  .spending-timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .tier-card {
     padding: 25px 20px;
   }
@@ -501,50 +460,11 @@
 
 @media (max-width: 768px) {
   .spending-timeline {
-    flex-direction: column;
-    gap: 30px;
-    min-height: 0;
-    padding: 20px 0;
-  }
-
-  .spending-timeline::before {
-    width: 4px;
-    height: calc(100% - 60px);
-    top: 30px;
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%);
-  }
-
-  .spending-timeline::after {
-    width: 4px;
-    height: var(--spending-progress, 0%);
-    left: 50%;
-    top: 30px;
-    right: auto;
-    transform: translateX(-50%);
+    gap: 14px;
   }
 
   .spending-milestone {
-    max-width: 100%;
-    width: 100%;
-    min-height: 160px;
-  }
-
-  .spending-milestone::before {
-    top: 72px;
-  }
-
-  .spending-milestone.reached::before {
-    top: 58px;
-  }
-
-  .milestone-amount {
-    width: 180px;
-  }
-
-  .milestone-voucher {
-    top: 105px;
+    padding: 16px;
   }
 
   .user-status-card .row > div {
@@ -583,8 +503,18 @@
     padding: 25px 20px;
   }
 
-  .milestone-amount {
-    padding: 12px 15px;
-    font-size: 0.85rem;
+  .spending-timeline {
+    gap: 10px;
+  }
+
+  .spending-milestone {
+    gap: 11px;
+    padding: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .spending-timeline {
+    grid-template-columns: 1fr;
   }
 }

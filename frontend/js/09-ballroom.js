@@ -8,7 +8,7 @@ const ballroomCatalog = {
     size: "1.000 m²",
     capacity: 1000,
     basePrice: 25000000,
-    image: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1200",
+    image: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&q=75&w=1200",
     description: "Ruang utama Hotel Liliath untuk pernikahan, gala dinner, konferensi, dan acara berskala besar.",
     facilities: ["Panggung utama", "Proyektor & layar LED", "Sound system", "Lighting panggung", "Ruang rias", "Backstage", "Catering area", "Parkir tamu"],
   },
@@ -19,7 +19,7 @@ const ballroomCatalog = {
     size: "500 m²",
     capacity: 500,
     basePrice: 15000000,
-    image: "https://images.unsplash.com/photo-1507504031003-b417219a0fde?w=1200",
+    image: "https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&q=75&w=1200",
     description: "Ballroom elegan untuk pernikahan intimate, ulang tahun premium, seminar, dan anniversary.",
     facilities: ["Panggung modular", "Sound system", "Lighting panggung", "Ruang rias", "Catering area", "Parkir tamu"],
   },
@@ -30,7 +30,7 @@ const ballroomCatalog = {
     size: "350 m²",
     capacity: 300,
     basePrice: 12000000,
-    image: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=1200",
+    image: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&q=75&w=1200",
     description: "Ballroom bertema skyline dengan pemandangan kota untuk acara eksklusif dan gathering premium.",
     facilities: ["Panggung modular", "Sound system", "LED screen", "Lighting dekoratif", "Ruang rias", "Private lounge"],
   },
@@ -511,8 +511,11 @@ function updateBallroomPrice() {
   document.getElementById("ballroomTotalPrice").textContent = formatCurrency(total);
 }
 
+let isBallroomReservationSubmitting = false;
+
 async function submitBallroomReservation(event) {
   event.preventDefault();
+  if (isBallroomReservationSubmitting) return;
   if (!currentUser) {
     localStorage.setItem("pendingBallroomReservation", "true");
     Swal.fire({
@@ -533,6 +536,10 @@ async function submitBallroomReservation(event) {
     Swal.fire({ icon: "warning", title: "Jumlah Tamu Terlampaui", text: `${room.name} maksimal menampung ${room.capacity.toLocaleString("id-ID")} tamu.` });
     return;
   }
+
+  isBallroomReservationSubmitting = true;
+  const submitButton = event.currentTarget.querySelector('button[type="submit"]');
+  if (submitButton) submitButton.disabled = true;
 
   const guestCountInput = guestCount;
   const packageSelect = document.getElementById("ballroomPackage");
@@ -575,9 +582,23 @@ async function submitBallroomReservation(event) {
   };
 
   Swal.fire({ title: "Mengirim Permintaan...", allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+  let reservationSaved = false;
   try {
-    await db.collection("ballroomReservations").doc(request.code).set(request);
-    await db.collection("users").doc(currentUser.uid).collection("ballroomReservations").doc(request.code).set(request);
+    const reservationRef = db.collection("ballroomReservations").doc(request.code);
+    const userReservationRef = db.collection("users").doc(currentUser.uid)
+      .collection("ballroomReservations").doc(request.code);
+    const reservationBatch = db.batch();
+    reservationBatch.set(reservationRef, request);
+    reservationBatch.set(userReservationRef, request);
+    await reservationBatch.commit();
+    reservationSaved = true;
+
+    try {
+      localStorage.setItem("lastBallroomRequest", JSON.stringify(request));
+    } catch (error) {
+      console.warn("Permintaan tersimpan, tetapi tidak dapat disimpan di browser:", error);
+    }
+
     const emailResults = await sendBallroomRequestEmails(request);
     const adminEmailSent = emailResults.admin?.success === true &&
       emailResults.admin.response?.status === 200;
@@ -608,31 +629,64 @@ async function submitBallroomReservation(event) {
       updatedAt: new Date().toISOString(),
     };
 
-    await db.collection("ballroomReservations").doc(request.code).set(
-      emailDelivery,
-      { merge: true }
-    );
-    await db.collection("users").doc(currentUser.uid)
-      .collection("ballroomReservations").doc(request.code)
-      .set(emailDelivery, { merge: true });
+    let emailStatusSaved = true;
+    try {
+      const emailStatusBatch = db.batch();
+      emailStatusBatch.set(reservationRef, emailDelivery, { merge: true });
+      emailStatusBatch.set(userReservationRef, emailDelivery, { merge: true });
+      await emailStatusBatch.commit();
+    } catch (error) {
+      emailStatusSaved = false;
+      console.error("Permintaan tersimpan, tetapi status email gagal diperbarui:", error);
+    }
 
     Object.assign(request, emailDelivery);
-    localStorage.setItem("lastBallroomRequest", JSON.stringify(request));
+    try {
+      localStorage.setItem("lastBallroomRequest", JSON.stringify(request));
+    } catch (error) {
+      console.warn("Status email tidak dapat disimpan di browser:", error);
+    }
     Swal.close();
     await Swal.fire({
-      icon: adminEmailSent ? "success" : "warning",
+      icon: adminEmailSent && emailStatusSaved ? "success" : "warning",
       title: "Permintaan Tersimpan",
       html: `
         <p>Kode Permintaan: <strong>${request.code}</strong></p>
         ${adminEmailSent
-          ? `<p>Notifikasi ballroom dikirim ke Gmail admin (${ADMIN_EMAIL}).</p>`
+          ? `<p>Notifikasi ballroom dikirim ke Gmail admin (${ADMIN_EMAIL}).${emailStatusSaved ? "" : " Status pengiriman belum tersimpan."}</p>`
           : `<p style="color:#b45309">Data tersimpan, tetapi notifikasi email admin gagal. Admin tetap dapat melihatnya di dashboard.</p><p><strong>Detail:</strong> ${Validator.sanitize(adminEmailError?.text || "Periksa konfigurasi EmailJS.")}${adminEmailError?.status ? ` (HTTP ${adminEmailError.status})` : ""}</p>`}
       `,
       confirmButtonColor: "#c9a227",
     });
-    window.location.href = "ballroom-confirmation.html";
+    window.location.href = `ballroom-confirmation.html?code=${encodeURIComponent(request.code)}`;
   } catch (error) {
-    Swal.fire({ icon: "error", title: "Gagal Mengirim", text: error.message, confirmButtonColor: "#c9a227" });
+    console.error(
+      reservationSaved
+        ? "Ballroom reservation saved, but follow-up processing failed:"
+        : "Ballroom reservation save failed:",
+      error
+    );
+    Swal.close();
+    if (reservationSaved) {
+      await Swal.fire({
+        icon: "warning",
+        title: "Permintaan Sudah Tersimpan",
+        html: `<p>Kode Permintaan: <strong>${request.code}</strong></p><p>Pemesanan sudah tercatat, tetapi ada langkah lanjutan yang gagal. Kamu tetap bisa membuka halaman konfirmasi.</p>`,
+        confirmButtonText: "Lihat Konfirmasi",
+        confirmButtonColor: "#c9a227",
+      });
+      window.location.href = `ballroom-confirmation.html?code=${encodeURIComponent(request.code)}`;
+      return;
+    }
+    await Swal.fire({
+      icon: "error",
+      title: "Reservasi Belum Tersimpan",
+      text: error.message || "Terjadi masalah saat menyimpan permintaan. Silakan coba kembali.",
+      confirmButtonColor: "#c9a227",
+    });
+  } finally {
+    isBallroomReservationSubmitting = false;
+    if (submitButton) submitButton.disabled = false;
   }
 }
 

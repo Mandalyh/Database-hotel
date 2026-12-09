@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Hotel Liliath - Luxury Redefined</title>
+    <link rel="preload" as="image" href="assets/hotel.jpg" fetchpriority="high" />
 
     <!-- CSS Libraries -->
     <link
@@ -22,6 +23,7 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="index.css" />
     <link rel="stylesheet" href="payment.css" />
+    <link rel="stylesheet" href="responsive.css" />
 
     <!-- Firebase -->
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
@@ -98,11 +100,9 @@
               >
                 <img
                   id="userAvatar"
-                  src=""
                   alt="Avatar"
                   class="rounded-circle me-2"
-                  style="width: 32px; height: 32px; object-fit: cover"
-                />
+                  style="width: 32px; height: 32px; object-fit: cover" loading="lazy" decoding="async" />
                 <span id="userName">User</span>
                 <span class="user-tier-badge ms-2" id="navTierBadge"
                   >Bronze</span
@@ -233,8 +233,7 @@
               <img
                 src="assets/lobbyy.avif"
                 alt="Hotel Liliath"
-                class="img-fluid rounded-luxury"
-              />
+                class="img-fluid rounded-luxury" loading="lazy" decoding="async" />
               <div class="floating-badge">
                 <div class="badge-content">
                   <i class="fas fa-star"></i>
@@ -304,9 +303,8 @@
             <div class="room-card-new">
               <div class="room-image-wrapper">
                 <img
-                  src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600"
-                  alt="Deluxe Room"
-                />
+                  src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&q=75&w=600"
+                  alt="Deluxe Room" loading="lazy" decoding="async" />
                 <div class="room-overlay">
                   <a href="room-detail.html?room=deluxe-room" class="btn btn-view-room">
                     <i class="fas fa-eye me-2"></i> Lihat Detail
@@ -355,9 +353,8 @@
               </div>
               <div class="room-image-wrapper">
                 <img
-                  src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600"
-                  alt="Executive Suite"
-                />
+                  src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&q=75&w=600"
+                  alt="Executive Suite" loading="lazy" decoding="async" />
                 <div class="room-overlay">
                   <a href="room-detail.html?room=executive-suite" class="btn btn-view-room">
                     <i class="fas fa-eye me-2"></i> Lihat Detail
@@ -404,9 +401,8 @@
             <div class="room-card-new">
               <div class="room-image-wrapper">
                 <img
-                  src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600"
-                  alt="Presidential Suite"
-                />
+                  src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&q=75&w=600"
+                  alt="Presidential Suite" loading="lazy" decoding="async" />
                 <div class="room-overlay">
                   <a href="room-detail.html?room=presidential-suite" class="btn btn-view-room">
                     <i class="fas fa-eye me-2"></i> Lihat Detail
@@ -481,7 +477,7 @@
             <!-- Infinity Pool -->
             <div class="facility-card-new">
               <div class="facility-image">
-                <img src="assets/pool.jpg" alt="Infinity Pool" />
+                <img src="assets/pool.jpg" alt="Infinity Pool" loading="lazy" decoding="async" />
                 <div class="facility-overlay">
                   <i class="fas fa-swimming-pool"></i>
                 </div>
@@ -502,9 +498,8 @@
             <div class="facility-card-new">
               <div class="facility-image">
                 <img
-                  src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600"
-                  alt="Luxury Spa"
-                />
+                  src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&q=75&w=600"
+                  alt="Luxury Spa" loading="lazy" decoding="async" />
                 <div class="facility-overlay">
                   <i class="fas fa-spa"></i>
                 </div>
@@ -524,7 +519,7 @@
             <!-- Fine Dining -->
             <div class="facility-card-new">
               <div class="facility-image">
-                <img src="assets/eatt.avif" alt="Fine Dining" />
+                <img src="assets/eatt.avif" alt="Fine Dining" loading="lazy" decoding="async" />
                 <div class="facility-overlay">
                   <i class="fas fa-utensils"></i>
                 </div>
@@ -544,7 +539,7 @@
             <!-- Fitness Center -->
             <div class="facility-card-new">
               <div class="facility-image">
-                <img src="assets/gym.jpg" alt="Fitness Center" />
+                <img src="assets/gym.jpg" alt="Fitness Center" loading="lazy" decoding="async" />
                 <div class="facility-overlay">
                   <i class="fas fa-dumbbell"></i>
                 </div>
@@ -564,7 +559,7 @@
             <!-- Sky Bar -->
             <div class="facility-card-new">
               <div class="facility-image">
-                <img src="assets/barr.jpg" alt="Sky Bar" />
+                <img src="assets/barr.jpg" alt="Sky Bar" loading="lazy" decoding="async" />
                 <div class="facility-overlay">
                   <i class="fas fa-cocktail"></i>
                 </div>
@@ -584,7 +579,7 @@
             <!-- Business Center -->
             <div class="facility-card-new">
               <div class="facility-image">
-                <img src="assets/bisnis.jpg" alt="Business Center" />
+                <img src="assets/bisnis.jpg" alt="Business Center" loading="lazy" decoding="async" />
                 <div class="facility-overlay">
                   <i class="fas fa-briefcase"></i>
                 </div>
@@ -604,7 +599,7 @@
             <!-- Kids Club -->
             <div class="facility-card-new">
               <div class="facility-image">
-                <img src="assets/kids.avif" alt="Kids Club" />
+                <img src="assets/kids.avif" alt="Kids Club" loading="lazy" decoding="async" />
                 <div class="facility-overlay">
                   <i class="fas fa-child"></i>
                 </div>
@@ -625,9 +620,8 @@
             <div class="facility-card-new">
               <div class="facility-image">
                 <img
-                  src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=600"
-                  alt="Grand Ballroom"
-                />
+                  src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&q=75&w=600"
+                  alt="Grand Ballroom" loading="lazy" decoding="async" />
                 <div class="facility-overlay">
                   <i class="fas fa-crown"></i>
                 </div>
@@ -671,9 +665,8 @@
             <div class="event-card featured">
               <div class="event-image">
                 <img
-                  src="https://images.unsplash.com/photo-1467810563316-b5476525c0f9?w=800"
-                  alt="New Year's Eve Gala"
-                />
+                  src="https://images.unsplash.com/photo-1467810563316-b5476525c0f9?auto=format&q=75&w=800"
+                  alt="New Year's Eve Gala" loading="lazy" decoding="async" />
                 <div class="event-date-badge">
                   <span class="day">31</span>
                   <span class="month">DES</span>
@@ -724,9 +717,8 @@
             <div class="event-card">
               <div class="event-image">
                 <img
-                  src="https://images.unsplash.com/photo-1482517967863-00e15c9b44be?w=800"
-                  alt="Christmas Celebration"
-                />
+                  src="https://images.unsplash.com/photo-1482517967863-00e15c9b44be?auto=format&q=75&w=800"
+                  alt="Christmas Celebration" loading="lazy" decoding="async" />
                 <div class="event-date-badge">
                   <span class="day">25</span>
                   <span class="month">DES</span>
@@ -779,9 +771,8 @@
             <div class="event-card compact">
               <div class="event-image">
                 <img
-                  src="https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?w=600"
-                  alt="Jazz Night"
-                />
+                  src="https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?auto=format&q=75&w=600"
+                  alt="Jazz Night" loading="lazy" decoding="async" />
                 <div class="event-date-badge small">
                   <span class="day">SAB</span>
                   <span class="month">Weekly</span>
@@ -819,9 +810,8 @@
             <div class="event-card compact">
               <div class="event-image">
                 <img
-                  src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=600"
-                  alt="Wine Tasting"
-                />
+                  src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&q=75&w=600"
+                  alt="Wine Tasting" loading="lazy" decoding="async" />
                 <div class="event-date-badge small">
                   <span class="day">20</span>
                   <span class="month">DES</span>
@@ -859,9 +849,8 @@
             <div class="event-card compact">
               <div class="event-image">
                 <img
-                  src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600"
-                  alt="Holiday Spa"
-                />
+                  src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&q=75&w=600"
+                  alt="Holiday Spa" loading="lazy" decoding="async" />
                 <div class="event-date-badge small">
                   <span class="day">DES</span>
                   <span class="month">Promo</span>
@@ -902,8 +891,7 @@
               <div class="event-image">
                 <img
                   src="assets/stay.avif"
-                  alt="Staycation Package"
-                />
+                  alt="Staycation Package" loading="lazy" decoding="async" />
                 <span class="event-tag">🏨 Staycation</span>
               </div>
               <div class="event-content">
@@ -939,7 +927,7 @@
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
             <div class="event-card horizontal">
               <div class="event-image">
-                <img src="assets/detox.jpg" alt="January Detox" />
+                <img src="assets/detox.jpg" alt="January Detox" loading="lazy" decoding="async" />
                 <span class="event-tag new">✨ Coming Soon</span>
               </div>
               <div class="event-content">
@@ -973,9 +961,8 @@
             <div class="event-banner">
               <div class="event-banner-bg">
                 <img
-                  src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=1200"
-                  alt="Valentine Preview"
-                />
+                  src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&q=75&w=1200"
+                  alt="Valentine Preview" loading="lazy" decoding="async" />
               </div>
               <div class="event-banner-content">
                 <span class="event-tag upcoming">💕 Coming in February</span>
@@ -1108,8 +1095,7 @@
                 <img
                   src="https://randomuser.me/api/portraits/men/32.jpg"
                   alt="User"
-                  class="review-avatar"
-                />
+                  class="review-avatar" loading="lazy" decoding="async" />
                 <div>
                   <h6 class="review-name">John Doe</h6>
                   <div class="review-stars">★★★★★</div>
@@ -1130,8 +1116,7 @@
                 <img
                   src="https://randomuser.me/api/portraits/women/44.jpg"
                   alt="User"
-                  class="review-avatar"
-                />
+                  class="review-avatar" loading="lazy" decoding="async" />
                 <div>
                   <h6 class="review-name">Jane Smith</h6>
                   <div class="review-stars">★★★★★</div>
@@ -1152,8 +1137,7 @@
                 <img
                   src="https://randomuser.me/api/portraits/men/67.jpg"
                   alt="User"
-                  class="review-avatar"
-                />
+                  class="review-avatar" loading="lazy" decoding="async" />
                 <div>
                   <h6 class="review-name">Alex Johnson</h6>
                   <div class="review-stars">★★★★★</div>
@@ -2185,8 +2169,7 @@
                 src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
                 alt="Google"
                 class="me-2"
-                style="width: 20px"
-              />
+                style="width: 20px" loading="lazy" decoding="async" />
               Masuk dengan Google
             </button>
           </div>
@@ -2214,10 +2197,8 @@
               <div class="col-md-4 text-center border-end">
                 <img
                   id="profileAvatar"
-                  src=""
                   alt="Avatar"
-                  class="rounded-circle mb-3 profile-avatar"
-                />
+                  class="rounded-circle mb-3 profile-avatar" loading="lazy" decoding="async" />
                 <h5 id="profileName">User</h5>
                 <p class="text-muted small" id="profileEmail">user@email.com</p>
                 <div class="member-tier-badge" id="profileTierBadge">

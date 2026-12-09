@@ -483,7 +483,7 @@ img {
   height: 50vh;
   min-height: 400px;
   background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)),
-    url("https://images.unsplash.com/photo-1590490360182-c33d57733427?w=1920")
+    url("https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&q=75&w=1920")
       center/cover;
   display: flex;
   align-items: center;

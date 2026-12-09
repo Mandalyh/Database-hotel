@@ -10,14 +10,15 @@ function showLoginModal() {
   modal.show();
 }
 
-async function loginWithGoogle() {
-  try {
-    const provider = new firebase.auth.GoogleAuthProvider();
-    const result = await auth.signInWithPopup(provider);
-    const user = result.user;
+const userProfilePromises = new Map();
 
-    const userDoc = await db.collection("users").doc(user.uid).get();
+function initializeUserProfile(user) {
+  const cachedPromise = userProfilePromises.get(user.uid);
+  if (cachedPromise) return cachedPromise;
 
+  const userRef = db.collection("users").doc(user.uid);
+  const profilePromise = (async () => {
+    const userDoc = await userRef.get();
     if (!userDoc.exists) {
       const newUserData = {
         uid: user.uid,
@@ -36,10 +37,103 @@ async function loginWithGoogle() {
         pointsHistory: [],
         redeemedRewards: [],
       };
+      await userRef.set(newUserData);
+      return { data: newUserData, isNew: true };
+    }
 
-      await db.collection("users").doc(user.uid).set(newUserData);
-      userData = newUserData;
+    const data = userDoc.data();
+    const updateData = {};
 
+    if ((data.vouchers || []).includes("WELCOME5")) {
+      data.vouchers = data.vouchers
+        .filter((code) => code !== "WELCOME5")
+        .concat("WELCOME20");
+      updateData.vouchers = [...new Set(data.vouchers)];
+    }
+
+    if (!data.redeemedRewards) {
+      data.redeemedRewards = [];
+      updateData.redeemedRewards = [];
+    }
+
+    if (data.lifetimePoints === undefined) {
+      let calculatedLifetime = 0;
+      if (data.pointsHistory && data.pointsHistory.length > 0) {
+        data.pointsHistory.forEach((entry) => {
+          if (entry.type === "earn") {
+            calculatedLifetime += entry.amount || 0;
+          }
+        });
+      }
+      if (calculatedLifetime === 0) {
+        calculatedLifetime = data.points || 0;
+      }
+      data.lifetimePoints = calculatedLifetime;
+      updateData.lifetimePoints = calculatedLifetime;
+    }
+
+    if (Object.keys(updateData).length > 0) {
+      await userRef.update(updateData);
+    }
+
+    return { data, isNew: false };
+  })();
+
+  userProfilePromises.set(user.uid, profilePromise);
+  const clearProfilePromise = () => {
+    if (userProfilePromises.get(user.uid) === profilePromise) {
+      userProfilePromises.delete(user.uid);
+    }
+  };
+  profilePromise.then(clearProfilePromise, clearProfilePromise);
+  return profilePromise;
+}
+
+let isGoogleLoginInProgress = false;
+
+async function loginWithGoogle() {
+  if (isGoogleLoginInProgress) return;
+  isGoogleLoginInProgress = true;
+
+  const provider = new firebase.auth.GoogleAuthProvider();
+  let user;
+  try {
+    const result = await auth.signInWithPopup(provider);
+    user = result.user;
+  } catch (error) {
+    if (
+      error.code === "auth/popup-blocked" ||
+      error.code === "auth/operation-not-supported-in-this-environment"
+    ) {
+      try {
+        await auth.signInWithRedirect(provider);
+        isGoogleLoginInProgress = false;
+        return;
+      } catch (redirectError) {
+        error = redirectError;
+      }
+    }
+
+    console.error("Google sign-in failed:", error);
+    const message =
+      error.code === "auth/popup-closed-by-user"
+        ? "Jendela login ditutup sebelum proses selesai."
+        : error.message || "Silakan coba lagi.";
+    await Swal.fire({
+      icon: "error",
+      title: "Login Gagal",
+      text: message,
+    });
+    isGoogleLoginInProgress = false;
+    return;
+  }
+
+  currentUser = user;
+  try {
+    const profile = await initializeUserProfile(user);
+    userData = profile.data;
+
+    if (profile.isNew) {
       Swal.fire({
         icon: "success",
         title: "Selamat Datang!",
@@ -54,38 +148,6 @@ async function loginWithGoogle() {
         confetti({ particleCount: 150, spread: 90 });
       }
     } else {
-      userData = userDoc.data();
-
-      let needsUpdate = false;
-      const updateData = {};
-
-      if (!userData.redeemedRewards) {
-        userData.redeemedRewards = [];
-        updateData.redeemedRewards = [];
-        needsUpdate = true;
-      }
-
-      if (userData.lifetimePoints === undefined) {
-        let calculatedLifetime = 0;
-        if (userData.pointsHistory && userData.pointsHistory.length > 0) {
-          userData.pointsHistory.forEach((entry) => {
-            if (entry.type === "earn") {
-              calculatedLifetime += entry.amount || 0;
-            }
-          });
-        }
-        if (calculatedLifetime === 0) {
-          calculatedLifetime = userData.points || 0;
-        }
-        userData.lifetimePoints = calculatedLifetime;
-        updateData.lifetimePoints = calculatedLifetime;
-        needsUpdate = true;
-      }
-
-      if (needsUpdate) {
-        await db.collection("users").doc(user.uid).update(updateData);
-      }
-
       Swal.fire({
         icon: "success",
         title: "Selamat Datang Kembali!",
@@ -97,7 +159,6 @@ async function loginWithGoogle() {
       });
     }
 
-    currentUser = user;
     updateUIForLoggedInUser();
 
     if (
@@ -138,12 +199,14 @@ async function loginWithGoogle() {
       window.location.href = "index.html#booking";
     }
   } catch (error) {
-    console.error("Login error:", error);
-    Swal.fire({
-      icon: "error",
-      title: "Login Gagal",
-      text: error.message,
+    console.error("Google sign-in succeeded, but profile initialization failed:", error);
+    await Swal.fire({
+      icon: "warning",
+      title: "Login Berhasil, Profil Belum Dimuat",
+      text: "Akun Google sudah masuk, tetapi data profil belum bisa dimuat. Periksa koneksi lalu muat ulang halaman.",
     });
+  } finally {
+    isGoogleLoginInProgress = false;
   }
 }
 
@@ -200,62 +263,19 @@ function renderLoginRequired(root, message) {
       <button class="btn btn-luxury" id="loginRequiredBtn">Login dengan Google</button>
     </div>`;
   document.getElementById("loginRequiredBtn").onclick = async () => {
-    try {
-      await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
-      location.reload();
-    } catch (error) {
-      Swal.fire({ icon: "error", title: "Login Gagal", text: error.message });
-    }
+    await loginWithGoogle();
+    if (currentUser) location.reload();
   };
 }
 
-auth.onAuthStateChanged(async (user) => {
-  if (user) {
-    currentUser = user;
-    try {
-      const userDoc = await db.collection("users").doc(user.uid).get();
-      if (userDoc.exists) {
-        userData = userDoc.data();
-        if ((userData.vouchers || []).includes("WELCOME5")) {
-          userData.vouchers = userData.vouchers
-            .filter((code) => code !== "WELCOME5")
-            .concat("WELCOME20");
-          await db
-            .collection("users")
-            .doc(user.uid)
-            .update({ vouchers: [...new Set(userData.vouchers)] });
-        }
-
-        let needsUpdate = false;
-        const updateData = {};
-
-        if (!userData.redeemedRewards) {
-          userData.redeemedRewards = [];
-          updateData.redeemedRewards = [];
-          needsUpdate = true;
-        }
-
-        if (userData.lifetimePoints === undefined) {
-          let calculatedLifetime = 0;
-          if (userData.pointsHistory && userData.pointsHistory.length > 0) {
-            userData.pointsHistory.forEach((entry) => {
-              if (entry.type === "earn") {
-                calculatedLifetime += entry.amount || 0;
-              }
-            });
-          }
-          if (calculatedLifetime === 0) {
-            calculatedLifetime = userData.points || 0;
-          }
-          userData.lifetimePoints = calculatedLifetime;
-          updateData.lifetimePoints = calculatedLifetime;
-          needsUpdate = true;
-        }
-
-        if (needsUpdate) {
-          await db.collection("users").doc(user.uid).update(updateData);
-        }
-
+document.addEventListener("DOMContentLoaded", () => {
+  auth.onAuthStateChanged(async (user) => {
+    if (user) {
+      currentUser = user;
+      try {
+        const profile = await initializeUserProfile(user);
+        if (currentUser?.uid !== user.uid) return;
+        userData = profile.data;
         await checkAndUnlockVouchers();
         updateUIForLoggedInUser();
         renderAvailableRewardsInForm();
@@ -267,47 +287,17 @@ auth.onAuthStateChanged(async (user) => {
         ) {
           window.location.href = "admin-dashboard.html";
         }
-      } else {
-        const newUserData = {
-          uid: user.uid,
-          email: user.email,
-          displayName: user.displayName,
-          photoURL: user.photoURL,
-          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-          points: 0,
-          lifetimePoints: 0,
-          totalSpending: 0,
-          totalBookings: 0,
-          tier: "bronze",
-          vouchers: ["WELCOME20"],
-          usedVouchers: [],
-          bookingHistory: [],
-          pointsHistory: [],
-          redeemedRewards: [],
-        };
-        await db.collection("users").doc(user.uid).set(newUserData);
-        userData = newUserData;
-        updateUIForLoggedInUser();
-        renderAvailableRewardsInForm();
-        if (
-          user.email === ADMIN_EMAIL &&
-          !window.location.pathname.includes("admin-dashboard.html") &&
-          !window.location.pathname.includes("ballroom-admin.html") &&
-          !window.location.pathname.includes("ballroom-payment.html")
-        ) {
-          window.location.href = "admin-dashboard.html";
-        }
+      } catch (error) {
+        console.error("Error loading user data:", error);
+        showNotification("Gagal memuat data pengguna", "error");
       }
-    } catch (error) {
-      console.error("Error loading user data:", error);
-      showNotification("Gagal memuat data pengguna", "error");
+    } else {
+      currentUser = null;
+      userData = null;
+      updateUIForGuest();
+      renderAvailableRewardsInForm();
     }
-  } else {
-    currentUser = null;
-    userData = null;
-    updateUIForGuest();
-    renderAvailableRewardsInForm();
-  }
+  });
 });
 
 // ============================================================

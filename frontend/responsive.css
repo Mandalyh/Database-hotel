@@ -1,0 +1,294 @@
+html {
+  scroll-padding-top: 5rem;
+  overflow-x: clip;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+.section-title,
+.section-header h2 {
+  font-size: clamp(1.75rem, 4vw, 2.8rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.page-header h1 {
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+.section-subtitle {
+  font-size: clamp(.68rem, 1.5vw, .85rem);
+  letter-spacing: clamp(.1em, .5vw, .3em);
+}
+
+.hero-title,
+.ballroom-hero h1,
+.admin-hero h1,
+.payment-hero h1,
+.room-detail-hero h1 {
+  font-size: clamp(2rem, 7vw, 4.8rem);
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767.98px) {
+  .container {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .section-padding,
+  .ballroom-cards-section,
+  .ballroom-form-section,
+  .ballroom-confirmation-section,
+  .ballroom-admin-section,
+  .ballroom-payment-section,
+  .room-detail-section {
+    padding-top: clamp(2.75rem, 8vw, 4rem);
+    padding-bottom: clamp(2.75rem, 8vw, 4rem);
+  }
+
+  .section-header {
+    margin-bottom: 2rem;
+  }
+
+  .section-title,
+  .section-header h2 {
+    font-size: clamp(1.6rem, 6.5vw, 2.2rem);
+  }
+
+  .page-header h1,
+  .admin-topbar h1,
+  .inbox-page-heading h1 {
+    font-size: clamp(1.8rem, 8vw, 2.8rem);
+  }
+
+  .hero-section {
+    height: auto;
+    min-height: 600px;
+    min-height: min(100svh, 700px);
+    padding: 7rem 0 5rem;
+    background-attachment: scroll;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 10vw, 3.25rem);
+    letter-spacing: clamp(2px, 1vw, 5px);
+  }
+
+  .hero-subtitle {
+    font-size: clamp(.85rem, 4vw, 1.15rem);
+    letter-spacing: .12em;
+  }
+
+  .hero-description {
+    font-size: 1rem;
+  }
+
+  .hero-buttons,
+  .event-actions {
+    gap: .75rem;
+  }
+
+  .hero-buttons .btn,
+  .event-actions .btn {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .ballroom-hero,
+  .admin-hero,
+  .payment-hero {
+    min-height: 340px;
+    padding: 4rem 0 2rem;
+  }
+
+  .ballroom-hero h1,
+  .admin-hero h1,
+  .payment-hero h1,
+  .room-detail-hero h1 {
+    font-size: clamp(2rem, 9vw, 3.25rem);
+  }
+
+  .room-detail-hero {
+    min-height: 390px;
+  }
+
+  .booking-form,
+  .contact-info,
+  .booking-details,
+  .room-detail-card,
+  .room-booking-card,
+  .ballroom-form-card,
+  .confirmation-card,
+  .payment-card,
+  .admin-form-card {
+    padding: 1.25rem;
+  }
+
+  .room-booking-card {
+    position: static;
+  }
+
+  .price-line,
+  .detail-row {
+    gap: .5rem;
+  }
+
+  .price-line > *,
+  .detail-row > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .confirmation-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .table-responsive {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .table-responsive > table {
+    min-width: 36rem;
+  }
+
+  .form-control,
+  .form-select,
+  .form-check-input {
+    font-size: 16px;
+  }
+
+  .btn,
+  button {
+    min-height: 44px;
+  }
+
+  .modal-dialog {
+    width: calc(100% - 1rem);
+    max-width: 34rem;
+    margin: .5rem auto;
+  }
+
+  .swal2-container .swal2-popup {
+    max-width: calc(100vw - 1rem);
+  }
+
+  .notification-toast {
+    top: .75rem;
+    right: .75rem;
+    left: .75rem;
+    max-width: none;
+  }
+
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .navbar-brand {
+    font-size: 1.45rem;
+    letter-spacing: 2px;
+  }
+
+  .nav-link {
+    margin-right: 4px;
+    margin-left: 4px;
+    font-size: .82rem;
+  }
+
+  .btn-book {
+    margin-left: 6px !important;
+    padding-right: 14px !important;
+    padding-left: 14px !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .container {
+    padding-right: .875rem;
+    padding-left: .875rem;
+  }
+
+  .section-title,
+  .section-header h2 {
+    font-size: clamp(1.5rem, 7vw, 1.9rem);
+  }
+
+  .section-subtitle {
+    letter-spacing: .1em;
+  }
+
+  .hero-section {
+    min-height: 560px;
+    min-height: min(100svh, 650px);
+    padding-top: 6rem;
+  }
+
+  .hero-content {
+    padding-right: .5rem;
+    padding-left: .5rem;
+  }
+
+  .ballroom-form-card,
+  .confirmation-card,
+  .payment-card,
+  .room-detail-card,
+  .room-booking-card,
+  .booking-form,
+  .contact-info,
+  .booking-details {
+    padding: 1rem;
+  }
+
+  .confirmation-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .detail-row > * {
+    width: 100%;
+    text-align: left;
+  }
+
+  .room-footer {
+    align-items: stretch;
+    flex-direction: column;
+    gap: .75rem;
+  }
+
+  .room-footer .btn {
+    width: 100%;
+  }
+
+  .ballroom-card-content {
+    padding: 1.125rem;
+  }
+
+  .ballroom-card-content p {
+    min-height: 0;
+  }
+
+  .payment-methods {
+    grid-template-columns: 1fr;
+  }
+
+  .swal2-container .swal2-styled {
+    min-width: 0;
+    padding: .7rem .9rem;
+  }
+}

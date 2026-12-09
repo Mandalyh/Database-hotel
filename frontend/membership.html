@@ -20,6 +20,7 @@
     />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="membership.css" />
+    <link rel="stylesheet" href="responsive.css" />
 
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
@@ -90,11 +91,9 @@
               >
                 <img
                   id="userAvatar"
-                  src=""
                   alt="Avatar"
                   class="rounded-circle me-2"
-                  style="width: 32px; height: 32px; object-fit: cover"
-                />
+                  style="width: 32px; height: 32px; object-fit: cover" loading="lazy" decoding="async" />
                 <span id="userName">User</span>
                 <span class="user-tier-badge ms-2" id="navTierBadge"
                   >Bronze</span
@@ -179,11 +178,9 @@
             <div class="col-md-3 text-center border-end">
               <img
                 id="statusAvatar"
-                src=""
                 alt="Avatar"
                 class="rounded-circle mb-2"
-                style="width: 80px; height: 80px; object-fit: cover"
-              />
+                style="width: 80px; height: 80px; object-fit: cover" loading="lazy" decoding="async" />
               <h5 id="statusName" class="text-white mb-1">User</h5>
               <div class="member-tier-badge" id="statusTierBadge">Bronze</div>
             </div>
@@ -396,8 +393,7 @@
           <span class="section-subtitle">VOUCHER EKSKLUSIF</span>
           <h2 class="section-title">Voucher Berhadiah dari Total Belanja</h2>
           <p class="section-description">
-            Setiap pencapaian total spending akan membuka voucher berbeda.
-            Titik hijau pada garis menunjukkan pencapaian yang sudah aktif.
+            Setiap pencapaian belanja membuka voucher dengan diskon yang semakin besar.
           </p>
         </div>
 
@@ -625,8 +621,7 @@
                 src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
                 alt="Google"
                 class="me-2"
-                style="width: 20px"
-              />
+                style="width: 20px" loading="lazy" decoding="async" />
               Masuk dengan Google
             </button>
           </div>
@@ -653,10 +648,8 @@
               <div class="col-md-4 text-center border-end">
                 <img
                   id="profileAvatar"
-                  src=""
                   alt="Avatar"
-                  class="rounded-circle mb-3 profile-avatar"
-                />
+                  class="rounded-circle mb-3 profile-avatar" loading="lazy" decoding="async" />
                 <h5 id="profileName">User</h5>
                 <p class="text-muted small" id="profileEmail">user@email.com</p>
                 <div class="member-tier-badge" id="profileTierBadge">
@@ -976,16 +969,6 @@
 
         // Update spending voucher milestones
         const spending = userData.totalSpending || 0;
-        const timeline = document.querySelector(".spending-timeline");
-        if (timeline) {
-          const maxSpending = 50000000;
-          const progress = Math.min(100, (spending / maxSpending) * 100);
-          const desktopProgress = progress * 0.9;
-          timeline.style.setProperty(
-            "--spending-progress",
-            `${desktopProgress}%`
-          );
-        }
 
         document.querySelectorAll(".spending-milestone").forEach((milestone) => {
           const threshold = parseInt(milestone.dataset.threshold, 10);
@@ -993,9 +976,7 @@
           milestone.classList.toggle("reached", reached);
           const status = milestone.querySelector(".milestone-status");
           if (status) {
-            status.textContent = reached
-              ? `Aktif • ${milestone.dataset.voucher}`
-              : `Belum tercapai • ${formatCurrency(threshold)}`;
+            status.textContent = reached ? "Voucher terbuka" : "Belum tercapai";
           }
         });
 
@@ -1039,32 +1020,19 @@
         if (user) {
           currentUser = user;
           try {
-            const userDoc = await db.collection("users").doc(user.uid).get();
-            if (userDoc.exists) {
-              userData = userDoc.data();
-              if ((userData.vouchers || []).includes("WELCOME5")) {
-                userData.vouchers = userData.vouchers
-                  .filter((code) => code !== "WELCOME5")
-                  .concat("WELCOME20");
-                await db
-                  .collection("users")
-                  .doc(user.uid)
-                  .update({ vouchers: [...new Set(userData.vouchers)] });
-              }
+            const profile = await initializeUserProfile(user);
+            if (currentUser?.uid !== user.uid) return;
+            userData = profile.data;
 
-              // Update navbar
-              updateUIForLoggedInUser();
+            updateUIForLoggedInUser();
+            updateMembershipPageUI();
 
-              // Update membership page specific UI
-              updateMembershipPageUI();
-
-              console.log("✅ User data loaded:", {
-                points: userData.points,
-                tier: getUserTier(),
-                spending: userData.totalSpending,
-                bookings: userData.totalBookings,
-              });
-            }
+            console.log("✅ User data loaded:", {
+              points: userData.points,
+              tier: getUserTier(),
+              spending: userData.totalSpending,
+              bookings: userData.totalBookings,
+            });
           } catch (error) {
             console.error("Error loading user data:", error);
           }
