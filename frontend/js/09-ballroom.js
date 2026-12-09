@@ -749,40 +749,48 @@ async function initBallroomPaymentPage() {
         <h1>${request.ballroomName}</h1>
         <p>${formatDateID(request.eventDate)} • ${request.startTime} - ${request.endTime}</p>
         <div class="payment-total">${formatCurrency(request.finalPrice || request.estimatedTotal)}</div>
-        <div class="payment-methods">
-          <button type="button" data-method="Virtual Account">Virtual Account</button>
-          <button type="button" data-method="E-Wallet">E-Wallet</button>
-          <button type="button" data-method="Kartu Kredit">Kartu Kredit</button>
-        </div>
-        <button type="button" id="dummyPayButton" class="btn btn-luxury w-100 mt-3">Bayar Sekarang</button>
+        <p>Pilih metode untuk melihat nomor/kode pembayaran simulasi, petunjuk, dan batas waktunya.</p>
+        <button type="button" id="dummyPayButton" class="btn btn-luxury w-100 mt-3">Pilih Metode &amp; Bayar</button>
       </div>
     `;
 
-    document.querySelectorAll(".payment-methods button").forEach((button) => {
-      button.addEventListener("click", () => {
-        document.querySelectorAll(".payment-methods button").forEach((item) => item.classList.remove("active"));
-        button.classList.add("active");
-        document.getElementById("dummyPayButton").dataset.method = button.dataset.method;
-      });
-    });
-
-    document.querySelector(".payment-methods button")?.click();
     document.getElementById("dummyPayButton").addEventListener("click", async () => {
       const button = document.getElementById("dummyPayButton");
       button.disabled = true;
-      const updated = {
-        ...request,
-        status: "Terkonfirmasi",
-        paymentStatus: "Sudah Dibayar",
-        paymentMethod: button.dataset.method,
-        paidAt: new Date().toISOString(),
-      };
-      await db.collection("ballroomReservations").doc(code).set(updated, { merge: true });
-      if (request.userId) {
-        await db.collection("users").doc(request.userId).collection("ballroomReservations").doc(code).set(updated, { merge: true });
+      try {
+        const paymentDetails = await showPaymentDialog(
+          request.finalPrice || request.estimatedTotal,
+          { deadline: request.paymentDeadline }
+        );
+        if (!paymentDetails) {
+          button.disabled = false;
+          return;
+        }
+        const updated = {
+          ...request,
+          status: "Terkonfirmasi",
+          paymentStatus: "Sudah Dibayar",
+          paymentMethod: paymentDetails.method,
+          paymentProvider: paymentDetails.provider,
+          paymentReference: paymentDetails.reference,
+          paymentDeadline: paymentDetails.deadline,
+          paidAt: new Date().toISOString(),
+        };
+        await db.collection("ballroomReservations").doc(code).set(updated, { merge: true });
+        if (request.userId) {
+          await db.collection("users").doc(request.userId).collection("ballroomReservations").doc(code).set(updated, { merge: true });
+        }
+        localStorage.setItem("lastBallroomPayment", JSON.stringify(updated));
+        window.location.href = `ballroom-confirmation.html?code=${encodeURIComponent(code)}&paid=true`;
+      } catch (error) {
+        console.error("Ballroom payment error:", error);
+        button.disabled = false;
+        Swal.fire({
+          icon: "error",
+          title: "Pembayaran Gagal",
+          text: error.message || "Tidak dapat menyimpan pembayaran saat ini.",
+        });
       }
-      localStorage.setItem("lastBallroomPayment", JSON.stringify(updated));
-      window.location.href = `ballroom-confirmation.html?code=${encodeURIComponent(code)}&paid=true`;
     });
   }).catch(() => {
     paymentRoot.innerHTML =
@@ -835,9 +843,13 @@ async function initBallroomConfirmationPage() {
         <div><small>Tanggal</small><strong>${formatDateID(request.eventDate)}</strong></div>
         <div><small>Waktu</small><strong>${request.startTime} - ${request.endTime}</strong></div>
         <div><small>Tamu</small><strong>${request.guests} pax</strong></div>
-        <div><small>Status</small><strong>${request.status}</strong></div>
+        <div><small>Status</small><strong>${Validator.sanitize(request.status || "-")}</strong></div>
+        ${paid ? `<div><small>Metode</small><strong>${Validator.sanitize(request.paymentMethod || "-")} - ${Validator.sanitize(request.paymentProvider || "-")}</strong></div>` : ""}
+        ${paid && request.paymentReference ? `<div><small>Kode pembayaran</small><strong>${Validator.sanitize(request.paymentReference)}</strong></div>` : ""}
+        ${paid && request.paymentDeadline ? `<div><small>Batas waktu</small><strong>${Validator.sanitize(new Date(request.paymentDeadline).toLocaleString("id-ID", { dateStyle: "long", timeStyle: "short", timeZone: "Asia/Jakarta" }))} WIB</strong></div>` : ""}
       </div>
       <div class="confirmation-total">${formatCurrency(paid ? request.finalPrice : request.estimatedTotal)}</div>
+      ${paid ? '<p class="payment-security-note">Pembayaran ini merupakan simulasi dan tidak memproses transaksi sungguhan.</p>' : ""}
       <a href="index.html" class="btn btn-luxury">Kembali ke Beranda</a>
     </div>
   `;

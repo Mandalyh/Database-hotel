@@ -1,0 +1,227 @@
+.payment-dialog {
+  width: min(680px, calc(100% - 24px)) !important;
+}
+
+.payment-dialog-content {
+  color: #333;
+  text-align: left;
+}
+
+.payment-demo-note {
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  border: 1px solid #f1d48b;
+  border-radius: 10px;
+  background: #fff8e7;
+  color: #73560b;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.payment-demo-note i {
+  margin-right: 6px;
+}
+
+.payment-type-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 16px;
+}
+
+.payment-type-option {
+  display: flex;
+  min-height: 74px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #fff;
+  color: #555;
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+
+.payment-type-option i {
+  font-size: 1.2rem;
+}
+
+.payment-type-option.active,
+.payment-brand-choice.active {
+  border-color: #c9a227;
+  background: #fff9e8;
+  color: #46380f;
+  box-shadow: 0 0 0 1px #c9a227;
+}
+
+.payment-provider-wrap {
+  margin-bottom: 14px;
+}
+
+.payment-provider-wrap label {
+  display: block;
+  margin-bottom: 6px;
+  color: #555;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.payment-card-choices {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 14px;
+}
+
+.payment-brand-choice {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #fff;
+  color: #555;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.payment-card-visual {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 66px;
+  align-items: flex-end;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding: 8px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #17345c, #246aa4);
+  color: #fff;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+.payment-card-visual.mastercard {
+  background: linear-gradient(135deg, #242424, #555);
+}
+
+.payment-card-visual.jcb {
+  background: linear-gradient(135deg, #293d75, #168a9a);
+}
+
+.payment-card-chip {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 17px;
+  height: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 3px;
+  background: linear-gradient(135deg, #f8e6a8, #c9a227);
+}
+
+.payment-card-visual.mastercard::before,
+.payment-card-visual.mastercard::after {
+  position: absolute;
+  top: 11px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  content: "";
+}
+
+.payment-card-visual.mastercard::before {
+  right: 24px;
+  background: #eb001b;
+}
+
+.payment-card-visual.mastercard::after {
+  right: 12px;
+  background: #f79e1b;
+  opacity: 0.9;
+}
+
+.payment-instructions {
+  padding: 15px;
+  border: 1px solid #e8e3d6;
+  border-radius: 10px;
+  background: #fbfaf7;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.payment-instructions h4 {
+  margin: 0 0 10px;
+  color: #2b2b2b;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.payment-instructions ol {
+  margin: 10px 0 0;
+  padding-left: 21px;
+}
+
+.payment-instructions li + li {
+  margin-top: 5px;
+}
+
+.payment-reference-label {
+  margin: 0 0 3px;
+  color: #777;
+  font-size: 0.78rem;
+}
+
+.payment-reference {
+  display: block;
+  overflow-wrap: anywhere;
+  color: #2b2b2b;
+  font-family: "Courier New", monospace;
+  font-size: clamp(1.05rem, 4vw, 1.45rem);
+  letter-spacing: 0.06em;
+}
+
+.payment-deadline {
+  margin: 10px 0 0;
+  color: #8a6411;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.payment-security-note {
+  margin: 10px 0 0;
+  color: #666;
+  font-size: 0.8rem;
+}
+
+.payment-amount {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #eee;
+  font-size: 0.9rem;
+}
+
+.payment-amount strong {
+  color: #9c791c;
+}
+
+@media (max-width: 480px) {
+  .payment-type-option {
+    font-size: 0.72rem;
+  }
+
+  .payment-card-choices {
+    gap: 6px;
+  }
+
+  .payment-brand-choice {
+    padding: 5px;
+  }
+}

@@ -923,6 +923,28 @@
               </div>
             </div>
 
+            <div class="info-section" id="paymentDetails" style="display: none">
+              <div class="section-title">
+                <i class="fas fa-credit-card"></i>
+                <span>Detail Pembayaran</span>
+              </div>
+              <div class="guest-info">
+                <div class="guest-item">
+                  <label>Metode</label>
+                  <span id="displayPaymentMethod">-</span>
+                </div>
+                <div class="guest-item">
+                  <label>Kode / Nomor Pembayaran</label>
+                  <span id="displayPaymentReference">-</span>
+                </div>
+                <div class="guest-item">
+                  <label>Batas Waktu</label>
+                  <span id="displayPaymentDeadline">-</span>
+                </div>
+              </div>
+              <p class="payment-security-note">Pembayaran pada halaman ini merupakan simulasi dan tidak memproses transaksi sungguhan.</p>
+            </div>
+
             <!-- Points Earned -->
             <div class="points-earned-box" id="pointsBox" style="display: none">
               <span><i class="fas fa-coins me-2"></i>Poin yang Didapat</span>
@@ -1208,6 +1230,22 @@
         document.getElementById("displayTotalPrice").textContent = `Rp ${(
           data.totalPrice || 0
         ).toLocaleString("id-ID")}`;
+
+        if (data.paymentMethod) {
+          document.getElementById("paymentDetails").style.display = "block";
+          document.getElementById("displayPaymentMethod").textContent =
+            `${data.paymentMethod} - ${data.paymentProvider || "-"}`;
+          document.getElementById("displayPaymentReference").textContent =
+            data.paymentReference || "Tidak diperlukan untuk kartu kredit";
+          document.getElementById("displayPaymentDeadline").textContent =
+            data.paymentDeadline
+              ? new Date(data.paymentDeadline).toLocaleString("id-ID", {
+                  dateStyle: "long",
+                  timeStyle: "short",
+                  timeZone: "Asia/Jakarta",
+                }) + " WIB"
+              : "-";
+        }
 
         // Points
         if (data.pointsEarned > 0) {

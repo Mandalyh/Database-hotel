@@ -543,12 +543,25 @@ async function handleReservationSubmit(e) {
     userId: currentUser?.uid || null,
   };
 
-  console.log("📝 Booking data:", bookingData);
+  try {
+    const paymentDetails = await showPaymentDialog(currentTotalPrice);
+    if (!paymentDetails) return;
 
-  // Show loading
-  Swal.fire({
-    title: "Memproses Reservasi...",
-    html: `
+    Object.assign(bookingData, {
+      paymentStatus: "Sudah Dibayar",
+      paymentMethod: paymentDetails.method,
+      paymentProvider: paymentDetails.provider,
+      paymentReference: paymentDetails.reference,
+      paymentDeadline: paymentDetails.deadline,
+      paidAt: new Date().toISOString(),
+    });
+
+    console.log("📝 Booking data:", bookingData);
+
+    // Show loading
+    Swal.fire({
+      title: "Memproses Reservasi...",
+      html: `
       <div class="d-flex flex-column align-items-center">
         <div class="spinner-border text-warning mb-3" role="status">
           <span class="visually-hidden">Loading...</span>
@@ -556,11 +569,10 @@ async function handleReservationSubmit(e) {
         <p>Menyimpan data dan mengirim konfirmasi...</p>
       </div>
     `,
-    allowOutsideClick: false,
-    showConfirmButton: false,
-  });
+      allowOutsideClick: false,
+      showConfirmButton: false,
+    });
 
-  try {
     let unlockedVouchers = [];
 
     // If logged in, update user data
@@ -643,6 +655,12 @@ async function handleReservationSubmit(e) {
       voucherDiscountAmount: bookingData.voucherDiscountAmount,
       usedRewards: bookingData.usedRewards,
       rewardDiscountAmount: bookingData.rewardDiscountAmount,
+      paymentStatus: bookingData.paymentStatus,
+      paymentMethod: bookingData.paymentMethod,
+      paymentProvider: bookingData.paymentProvider,
+      paymentReference: bookingData.paymentReference,
+      paymentDeadline: bookingData.paymentDeadline,
+      paidAt: bookingData.paidAt,
       totalPrice: bookingData.totalPrice,
       pointsEarned: bookingData.pointsEarned,
       unlockedVouchers: unlockedVouchers,
@@ -670,6 +688,7 @@ async function handleReservationSubmit(e) {
       title: "Reservasi Berhasil!",
       html: `
         <p>Kode Booking: <strong>${bookingCode}</strong></p>
+        <p>Pembayaran simulasi: <strong>${bookingData.paymentMethod} - ${bookingData.paymentProvider}</strong></p>
         <p>${emailStatus}</p>
       `,
       confirmButtonColor: "#c9a227",
